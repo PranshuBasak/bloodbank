@@ -1,0 +1,47 @@
+/// Pure matcher for `bloodbank transfuse` (equivalent to `rustyard oxidize`).
+/// Maps locally discovered executable names to Blood catalog replacements.
+namespace bloodbank_core
+
+pub struct TransfuseMatch {
+    pub command: str
+    pub incumbent_id: str
+    pub app_id: str
+    pub relation: Relation
+}
+
+priv fn incumbent_owns_command(inc: Incumbent, cmd: str) -> bool {
+    for c in inc.commands.view_of() {
+        if c == cmd {
+            return true
+        }
+    }
+    false
+}
+
+pub fn match_installed_commands(
+    commands: Vec<str>,
+    incumbents: Vec<Incumbent>,
+    apps: Vec<AppEntry>,
+) -> Vec<TransfuseMatch> {
+    let matches: Vec<TransfuseMatch> = []
+    for cmd in commands.view_of() {
+        for inc in incumbents.view_of() {
+            if !incumbent_owns_command(inc, cmd) {
+                continue
+            }
+            for app in apps.view_of() {
+                for rep in app.replaces.view_of() {
+                    if rep.id == inc.id {
+                        matches.push(TransfuseMatch {
+                            command: cmd.clone(),
+                            incumbent_id: inc.id.clone(),
+                            app_id: app.id.clone(),
+                            relation: rep.relation,
+                        })
+                    }
+                }
+            }
+        }
+    }
+    matches
+}

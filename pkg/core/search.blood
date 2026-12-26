@@ -1,0 +1,125 @@
+/// Deterministic, zero-AI search and filtering over BloodBank catalog entries.
+/// Keeps ranking consistent across CLI, MCP stdio, and future WASM builds.
+namespace bloodbank_core
+
+pub struct SearchQuery {
+    pub text: str
+    pub category: str
+    pub need_features: Vec<str>
+    pub include_unknown: bool
+    pub gui_only: bool
+    pub cli_only: bool
+}
+
+pub fn empty_query(text: str) -> SearchQuery {
+    SearchQuery {
+        text: text,
+        category: "",
+        need_features: [],
+        include_unknown: false,
+        gui_only: false,
+        cli_only: false,
+    }
+}
+
+priv fn score_token(app: AppEntry, token: str) -> u64 {
+    if token.is_empty() {
+        return 0
+    }
+    let score: u64 = 0
+    if app.id == token || app.name == token {
+        score += 100
+    } else if app.id.contains(token) || app.name.contains(token) {
+        score += 45
+    }
+    for rep in app.replaces.view_of() {
+        if rep.id == token {
+            score += 80
+        } else if rep.id.contains(token) {
+            score += 30
+        }
+    }
+    if app.category == token {
+        score += 20
+    }
+    if app.description.contains(token) {
+        score += 15
+    }
+    for feat in app.features.view_of() {
+        if feat == token {
+            score += 25
+        }
+    }
+    score
+}
+
+priv fn matches_required_features(app: AppEntry, required: Vec<str>) -> bool {
+    for need in required.view_of() {
+        if !app_has_feature(app, need) {
+            return false
+        }
+    }
+    true
+}
+
+pub fn search_apps(apps: Vec<AppEntry>, query: SearchQuery) -> Vec<SearchResult> {
+    let trimmed: str = query.text.trim()
+    let tokens: Vec<str> = if trimmed.is_empty() { [] } else { trimmed.split(" ") }
+    let hits: Vec<SearchResult> = []
+
+    for app in apps.view_of() {
+        if !query.category.is_empty() && app.category != query.category {
+            continue
+        }
+        if query.gui_only && !app.gui {
+            continue
+        }
+        if query.cli_only && app.gui {
+            continue
+        }
+        if !query.include_unknown && !matches_required_features(app, query.need_features) {
+            continue
+        }
+
+        let total: u64 = 0
+        let matched_all: bool = true
+        for tok in tokens.view_of() {
+            let s: u64 = score_token(app, tok)
+            if s == 0 {
+                matched_all = false
+            }
+            total += s
+        }
+        if !tokens.is_empty() && !matched_all {
+            continue
+        }
+        if app.official {
+            total += 10
+        }
+        if app.stars > 0 {
+            total += 5
+        }
+        if query.include_unknown && !matches_required_features(app, query.need_features) {
+            if total >= 1 {
+                total = total - 1
+            }
+        }
+        hits.push(SearchResult {
+            id: app.id.clone(),
+            name: app.name.clone(),
+            score: total,
+            relation_hint: if app.official { "official" } else { "community" },
+        })
+    }
+
+    hits.sort_by { a, b =>
+        if a.score > b.score {
+            .Less
+        } else if a.score < b.score {
+            .Greater
+        } else {
+            .Equal
+        }
+    }
+    hits
+}

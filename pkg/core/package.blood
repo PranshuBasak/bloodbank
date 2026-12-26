@@ -1,0 +1,18 @@
+/// `bloodbank_core`: pure-Blood, zero-unsafe, capability-free core library for BloodBank.
+/// Holds catalog types, deterministic search/feature ranking, and `transfuse` incumbent matching.
+Package {
+    name: "bloodbank_core"
+    src: "."
+    caps: []
+    batches: [
+        Batch {
+            name: "core"
+            include: ["types.blood", "search.blood", "transfuse.blood"]
+        }
+        Batch {
+            name: "tests"
+            marks: [.Test, .Leaf]
+            include: ["*_tests.blood"]
+        }
+    ]
+}

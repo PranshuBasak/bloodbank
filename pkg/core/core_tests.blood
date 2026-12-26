@@ -1,0 +1,67 @@
+/// Unit tests for `bloodbank_core`.
+/// Status: awaiting execution via `blood test` once Blood 0.0.24+ and Clang 16+ are installed.
+namespace bloodbank_core
+
+priv fn sample_apps() -> Vec<AppEntry> {
+    [
+        AppEntry {
+            id: "bgrep",
+            name: "bgrep",
+            repository: "https://github.com/anomalyco/blood",
+            category: "terminal",
+            kind: "application",
+            description: "Recursive line-oriented searcher with ripgrep-compatible output.",
+            license: "MIT",
+            stars: 0,
+            official: true,
+            gui: false,
+            binaries: ["bgrep"],
+            features: ["gitignore-aware", "json-output", "pure-blood", "simd"],
+            replaces: [Replacement { id: "grep", relation: .Direct, note: "ripgrep compatible" }],
+            checksum_verified: false,
+        },
+        AppEntry {
+            id: "leech",
+            name: "leech",
+            repository: "https://github.com/cyriltovena/leech",
+            category: "desktop",
+            kind: "application",
+            description: "Native macOS disk explorer built with Blood and Metal.",
+            license: "MIT",
+            stars: 391,
+            official: false,
+            gui: true,
+            binaries: [],
+            features: ["gui", "gpu"],
+            replaces: [Replacement { id: "du", relation: .Partial, note: "macOS Metal UI" }],
+            checksum_verified: false,
+        },
+    ]
+}
+
+test "search matches incumbent id and ranks official entries" {
+    let results: Vec<SearchResult> = search_apps(sample_apps(), empty_query("grep"))
+    assert results.len() == 1
+    assert results[0].id == "bgrep"
+}
+
+test "unknown feature claim never reports no" {
+    let apps: Vec<AppEntry> = sample_apps()
+    assert feature_state_for(apps[0], "simd") is .Yes
+    assert feature_state_for(apps[0], "gui") is .Unknown
+}
+
+test "transfuse matches local commands against incumbent registry" {
+    let incumbents: Vec<Incumbent> = [
+        Incumbent {
+            id: "grep",
+            name: "grep / ripgrep",
+            aliases: ["rg"],
+            commands: ["grep", "rg"],
+        },
+    ]
+    let found: Vec<TransfuseMatch> = match_installed_commands(["rg"], incumbents, sample_apps())
+    assert found.len() == 1
+    assert found[0].app_id == "bgrep"
+    assert found[0].incumbent_id == "grep"
+}

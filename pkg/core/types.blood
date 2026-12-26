@@ -1,0 +1,79 @@
+/// Core data types shared by the BloodBank CLI, MCP server, and future WASM catalog.
+/// Mirrors the declarative JSON schema emitted by `tools/build_registry.py` (`schema: 1`).
+namespace bloodbank_core
+
+pub enum Relation {
+    Direct
+    Partial
+    Similar
+}
+
+pub enum FeatureState {
+    Yes
+    Partial
+    No
+    Unknown
+}
+
+pub struct Replacement {
+    pub id: str
+    pub relation: Relation
+    pub note: str
+}
+
+pub struct AppEntry {
+    pub id: str
+    pub name: str
+    pub repository: str
+    pub category: str
+    pub kind: str
+    pub description: str
+    pub license: str
+    pub stars: u64
+    pub official: bool
+    pub gui: bool
+    pub binaries: Vec<str>
+    pub features: Vec<str>
+    pub replaces: Vec<Replacement>
+    pub checksum_verified: bool
+}
+
+pub struct Incumbent {
+    pub id: str
+    pub name: str
+    pub aliases: Vec<str>
+    pub commands: Vec<str>
+}
+
+pub struct SearchResult {
+    pub id: str
+    pub name: str
+    pub score: u64
+    pub relation_hint: str
+}
+
+pub fn relation_label(rel: Relation) -> str {
+    match rel {
+        .Direct => "direct",
+        .Partial => "partial",
+        .Similar => "similar",
+    }
+}
+
+pub fn app_has_feature(app: AppEntry, feature_id: str) -> bool {
+    for f in app.features.view_of() {
+        if f == feature_id {
+            return true
+        }
+    }
+    false
+}
+
+/// Follows the "unknown is never no" rule: an omitted feature reports `.Unknown`.
+pub fn feature_state_for(app: AppEntry, feature_id: str) -> FeatureState {
+    if app_has_feature(app, feature_id) {
+        .Yes
+    } else {
+        .Unknown
+    }
+}
