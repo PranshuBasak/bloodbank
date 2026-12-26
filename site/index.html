@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-theme="suspense-dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0B0E14">
+  <title>BLOOD [BANK] — App Store &amp; CLI for Blood Software</title>
+  <meta name="description" content="Open-source app store, CLI, MCP catalog, and static JSON registry for software written in Blood.">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./blood-sheet.css">
+</head>
+<body>
+  <div class="blood-root">
+    <svg width="0" height="0" class="bs-ink-defs" aria-hidden="true">
+      <filter id="bs-ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025 0.0325" numOctaves="2" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="bs-stamp-ink" x="-12%" y="-25%" width="124%" height="150%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055 0.085" numOctaves="2" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="bs-stamp-ink-2" x="-12%" y="-25%" width="124%" height="150%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055 0.085" numOctaves="2" seed="19" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="bs-stamp-ink-3" x="-12%" y="-25%" width="124%" height="150%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055 0.085" numOctaves="2" seed="31" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="bs-stamp-ink-4" x="-12%" y="-25%" width="124%" height="150%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055 0.085" numOctaves="2" seed="43" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+
+    <div class="bs-ink-grain" aria-hidden="true"></div>
+    <div class="bs-ink-grain bs-ink-paper" aria-hidden="true"></div>
+
+    <div class="blood-sheet">
+      <main class="bs-main">
+        <header class="bs-hero">
+          <nav class="bs-topbar" aria-label="Navigation and palette">
+            <a href="#catalog">catalog</a>
+            <a href="#cli">cli &amp; mcp</a>
+            <a href="#data">open data</a>
+            <span class="bs-topbar-sep" aria-hidden="true"></span>
+            <div class="bs-theme-switch" role="group" aria-label="Palette preset">
+              <button type="button" data-set-theme="suspense-dark" aria-pressed="true">suspense</button>
+              <button type="button" data-set-theme="didatico-m3" aria-pressed="false">didatico</button>
+              <button type="button" data-set-theme="espresso" aria-pressed="false">espresso</button>
+              <button type="button" data-set-theme="blood" aria-pressed="false">blood</button>
+            </div>
+          </nav>
+
+          <div class="bs-lockup">
+            <svg class="bs-lockup-drop" viewBox="354 297.48 316 450.54" fill="currentColor" aria-hidden="true">
+              <path d="M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z"/>
+            </svg>
+            <svg class="bs-lockup-word" viewBox="16.267 0 969.971 347.19" preserveAspectRatio="none" aria-hidden="true">
+              <text x="0" y="347.19" textLength="1000" lengthAdjust="spacingAndGlyphs" font-size="404" fill="currentColor">BLOOD</text>
+            </svg>
+            <svg class="bs-lockup-stamp" viewBox="-52 -34 720 415.19" preserveAspectRatio="none" role="img" aria-label="BANK">
+              <defs>
+                <mask id="bs-bank-knockout">
+                  <rect x="-52" y="-34" width="720" height="415.19" fill="#fff"/>
+                  <text x="0" y="347.19" textLength="616" lengthAdjust="spacingAndGlyphs" font-size="404" fill="#000">BANK</text>
+                </mask>
+              </defs>
+              <rect x="-52" y="-34" width="720" height="415.19" rx="4" fill="currentColor" mask="url(#bs-bank-knockout)"/>
+            </svg>
+          </div>
+
+          <h1 class="bs-sr-only">BloodBank: App Store and CLI for software written in Blood</h1>
+
+          <div class="bs-hero-sub">
+            <p class="bs-hero-lead">
+              An open catalog of apps <span class="bs-stamp">written in blood</span>.
+              Search by the tool you use (<span class="bs-stamp">grep</span>, <span class="bs-stamp">jq</span>, <span class="bs-stamp">fd</span>, <span class="bs-stamp">du</span>),
+              compare verified claims, and keep unknown features honestly marked unknown.
+            </p>
+            <p class="bs-hero-note">
+              <strong>Early pre-alpha notice:</strong> Blood is pre-alpha (v0.0.24 snapshot) and its authors state that Blood crypto and TLS packages are unaudited and not for production. Nothing typed in this search bar leaves your browser.
+            </p>
+            <div class="bs-search-shell">
+              <input id="search-input" class="bs-search-input" type="search" placeholder="Search apps or tools to replace (e.g. grep, jq, du, diff, tui)..." autocomplete="off" aria-label="Search Blood apps">
+              <select id="sort-select" class="bs-select" aria-label="Sort apps">
+                <option value="relevance">Sort: Relevance</option>
+                <option value="stars">Sort: GitHub stars</option>
+                <option value="name">Sort: Name</option>
+              </select>
+            </div>
+            <div id="stats-row" class="bs-stats-row">Loading registry snapshot...</div>
+          </div>
+        </header>
+
+        <section id="catalog" class="bs-band" aria-label="Application catalog">
+          <aside class="bs-rail">
+            <h2>Filters</h2>
+            <p>Categories and capabilities are sourced strictly from declarative TOML manifests. Unknown is never treated as missing.</p>
+            <div>
+              <p><strong>Category</strong></p>
+              <div id="category-chips" class="bs-chip-group"></div>
+            </div>
+            <div>
+              <p><strong>Required features</strong></p>
+              <div id="feature-chips" class="bs-chip-group"></div>
+            </div>
+            <label class="bs-toggle">
+              <input id="official-only" type="checkbox">
+              <span>Official anomalyco apps only</span>
+            </label>
+            <label class="bs-toggle">
+              <input id="gui-only" type="checkbox">
+              <span>Graphical apps only</span>
+            </label>
+            <label class="bs-toggle">
+              <input id="include-unknown" type="checkbox">
+              <span>Include unknown feature claims</span>
+            </label>
+            <button id="clear-filters" class="bs-btn" type="button">Reset filters</button>
+          </aside>
+
+          <div>
+            <div class="bs-toolbar">
+              <span id="result-count">Loading apps...</span>
+              <span id="unknown-note"></span>
+            </div>
+            <div id="apps-grid" class="bs-grid"></div>
+            <div id="compare-bar" class="bs-compare-bar" hidden>
+              <span id="compare-summary"></span>
+              <div>
+                <button id="compare-open" class="bs-btn" type="button">Compare side by side</button>
+                <button id="compare-clear" class="bs-btn" type="button">Clear</button>
+              </div>
+            </div>
+            <div id="compare-panel" class="bs-table-wrap" hidden></div>
+          </div>
+        </section>
+
+        <section id="cli" class="bs-band" aria-label="CLI and MCP">
+          <div class="bs-rail">
+            <h2>CLI &amp; MCP</h2>
+            <p>Same deterministic ranking contract in <code>pkg/core</code> (pure Blood, zero unsafe). Remote installs require system <code>curl</code> and <code>sha256sum</code>.</p>
+          </div>
+          <div>
+            <pre class="bs-cmd-box"><code>bloodbank search grep --need simd
+bloodbank transfuse                 # scan PATH for Blood replacements
+bloodbank replace bgrep             # reversible PATH shim in ~/.blood/shims
+bloodbank restore bgrep             # undo shim; keep app installed
+bloodbank mcp                       # local stdio MCP server (approval-gated)</code></pre>
+          </div>
+        </section>
+
+        <section id="data" class="bs-band" aria-label="Open data endpoints">
+          <div class="bs-rail">
+            <h2>Open data</h2>
+            <p>Zero accounts, zero cookies, zero tracking. Every JSON file below is built reproducibly by <code>tools/build_registry.py</code>.</p>
+          </div>
+          <div class="bs-badges">
+            <a class="bs-btn" href="./api/v1/index.json">index.json</a>
+            <a class="bs-btn" href="./api/v1/apps.json">apps.json</a>
+            <a class="bs-btn" href="./api/v1/incumbents.json">incumbents.json</a>
+            <a class="bs-btn" href="./api/v1/features.json">features.json</a>
+            <a class="bs-btn" href="./api/v1/categories.json">categories.json</a>
+            <a class="bs-btn" href="./api/v1/security.json">security.json</a>
+            <a class="bs-btn" href="./badge.svg">badge.svg</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="bs-footer">
+        <span>BloodBank · written in Blood · printed sheet adapted from <a href="https://blood-lang.org/">blood-lang.org</a></span>
+        <span>Independent community project. Not affiliated with Anomaly or Rustyard.</span>
+      </footer>
+    </div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
