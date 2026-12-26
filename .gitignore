@@ -1,3 +1,9 @@
+# Devenv / Direnv
+.devenv/
+.devenv.*
+.direnv/
+result
+
 # Blood compiler artifacts and cache
 .blood/
 build/
