@@ -1,0 +1,8 @@
+/// `bloodbank`: CLI and local stdio MCP entrypoint written in Blood.
+/// Model B manifest: authority flows strictly from explicit `needs { ... }` effects.
+Package {
+    name: "bloodbank"
+    src: "."
+    entry: "bloodbank.main"
+    deps: [Dep { name: "bloodbank_core" }]
+}

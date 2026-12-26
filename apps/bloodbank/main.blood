@@ -1,0 +1,112 @@
+/// BloodBank CLI entrypoint.
+/// Subcommands: search, list, info, compare, transfuse, donate, install, uninstall, replace, restore, mcp.
+///
+/// Security boundary (Blood v0.0.24 pre-alpha):
+/// Remote HTTPS fetches and SHA-256 verification are delegated to system
+/// `curl --proto '=https' --tlsv1.2` and `sha256sum` until Blood's crypto/TLS stack is audited.
+namespace bloodbank
+
+priv fn print_usage() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("bloodbank - App store & CLI for software written in Blood (pre-alpha)\n")?
+    std.sys.Stdio.write_out("\nUsage:\n")?
+    std.sys.Stdio.write_out("  bloodbank list [--json]\n")?
+    std.sys.Stdio.write_out("  bloodbank search <query> [--need <feature>] [--include-unknown]\n")?
+    std.sys.Stdio.write_out("  bloodbank info <app-id>\n")?
+    std.sys.Stdio.write_out("  bloodbank compare <app-a> <app-b>\n")?
+    std.sys.Stdio.write_out("  bloodbank transfuse       Scan PATH for incumbents with Blood replacements\n")?
+    std.sys.Stdio.write_out("  bloodbank donate          Validate a local registry manifest draft\n")?
+    std.sys.Stdio.write_out("  bloodbank install <id>    Verify checksum via system curl/sha256sum before staging\n")?
+    std.sys.Stdio.write_out("  bloodbank uninstall <id>  Remove only files tracked in bloodbank receipts\n")?
+    std.sys.Stdio.write_out("  bloodbank replace <id>    Create reversible PATH shims under ~/.blood/shims\n")?
+    std.sys.Stdio.write_out("  bloodbank restore <id>    Remove bloodbank shim while keeping app installed\n")?
+    std.sys.Stdio.write_out("  bloodbank mcp             Run local stdio MCP server (approval-gated)\n")?
+    std.sys.Stdio.write_out("\nSecurity notice: Blood crypto/TLS is pre-alpha and unaudited.\n")?
+    std.sys.Stdio.write_out("Remote installs must verify HTTPS via system curl and SHA-256 via sha256sum.\n")?
+}
+
+priv fn print_security_notice() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("Notice: this subcommand is scaffolded for Blood 0.0.24+ verification.\n")?
+    std.sys.Stdio.write_out("Run `python3 tools/build_registry.py --check` to validate the registry today.\n")?
+}
+
+pub fn dispatch(args: Vec<str>) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    if args.is_empty() {
+        print_usage()?
+        return 0
+    }
+    let cmd: str = args[0]
+    match cmd {
+        "help" => {
+            print_usage()?
+            0
+        },
+        "--help" => {
+            print_usage()?
+            0
+        },
+        "-h" => {
+            print_usage()?
+            0
+        },
+        "version" => {
+            std.sys.Stdio.write_out("bloodbank 0.1.0-alpha (Blood registry schema 1)\n")?
+            0
+        },
+        "list" => {
+            print_security_notice()?
+            0
+        },
+        "search" => {
+            print_security_notice()?
+            0
+        },
+        "info" => {
+            print_security_notice()?
+            0
+        },
+        "compare" => {
+            print_security_notice()?
+            0
+        },
+        "transfuse" => {
+            print_security_notice()?
+            0
+        },
+        "donate" => {
+            print_security_notice()?
+            0
+        },
+        "install" => {
+            std.sys.Stdio.write_out("Refusing unverified remote install until SHA-256 pinning and curl verifier are wired.\n")?
+            1
+        },
+        "uninstall" => {
+            print_security_notice()?
+            0
+        },
+        "replace" => {
+            print_security_notice()?
+            0
+        },
+        "restore" => {
+            print_security_notice()?
+            0
+        },
+        "mcp" => {
+            std.sys.Stdio.write_out("MCP stdio transport planned via anomalyco/blood pkg/mcp (approval-gated, read-only default).\n")?
+            0
+        },
+        _ => {
+            std.sys.Stdio.eprintln("bloodbank: unknown command '$cmd'")
+            print_usage()?
+            2
+        },
+    }
+}
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args: Vec<str> = std.os.args()
+        dispatch(args)?
+    }
+}
