@@ -4,22 +4,24 @@ Portuguese version: [PROGRESS.pt-BR.md](./PROGRESS.pt-BR.md)
 
 ## Status
 
-Initial foundation in progress (2026-12-26).
+Foundation scaffold complete (2026-12-26). Registry, static catalog, pure-Blood core scaffold, Blood CLI scaffold, and CI workflow are committed in short auditable commits. Compiler execution of `.blood` files awaits user-approved installation of Clang 16+ and Blood `v0.0.24`.
 
 ## Milestones
 
 - [x] Reverse engineering of `blood-lang.org` design system and `studio`/`espresso` palettes.
 - [x] Reverse engineering of Rustyard (`v0.53.3`) architecture, registry schema, security model, and MCP/REST contracts.
-- [ ] Workspace initialization and bilingual docs.
-- [ ] Registry schema (`incumbents.toml`, `features.toml`, `security.toml`), verified seed manifests, and validator/generator script.
-- [ ] Pure Blood core package (`pkg/core`) for types, search, and `transfuse` matching.
-- [ ] Blood CLI and local stdio MCP scaffold (`apps/bloodbank`).
-- [ ] Static `blood-sheet` web catalog (`site/`) with strict CSP and 4 palette presets.
-- [ ] GitHub Actions CI workflow.
-- [ ] Install Blood `v0.0.24` + Clang 16+ (awaiting user approval) and run `blood check`, `blood test`, `blood lint`, and `blood build`.
+- [x] Workspace initialization and bilingual docs (`workspace.blood`, `AGENTS*.md`, `README*.md`, `PROGRESS*.md`, `HANDOFF.md`).
+- [x] Registry schema (`incumbents.toml`, `features.toml`, `security.toml`), 48 verified Blood app manifests, and stdlib validator/generator (`tools/build_registry.py`).
+- [x] Pure Blood core package scaffold (`pkg/core`: `types.blood`, `search.blood`, `transfuse.blood`, `core_tests.blood`).
+- [x] Blood CLI entrypoint scaffold (`apps/bloodbank`: `main.blood`, fail-closed notice on unverified remote installs).
+- [x] Static `blood-sheet` web catalog (`site/`: strict CSP, 4 palette presets, search, feature chips, unknown-is-never-no counter, compare table).
+- [x] GitHub Actions CI workflow (`.github/workflows/ci.yml`).
+- [ ] Install Clang 16+ and Blood `v0.0.24` (awaiting user approval) and run `blood check`, `blood test`, `blood lint`, and `blood build`.
+- [ ] Wire real `curl --proto '=https' --tlsv1.2` + `sha256sum` download verification, receipt-tracked uninstall, and `~/.blood/shims` `replace`/`restore`.
+- [ ] Implement local stdio MCP server via `anomalyco/blood` `pkg/mcp` with approval gate and prompt-injection sanitization.
 
 ## Open Questions
 
 - Preferred way to install Clang 16+ on this WSL2 host (Nix flake devShell vs apt package) before installing Blood `v0.0.24`.
 - Whether to host BloodBank on GitHub Pages under a personal account or dedicated org.
-- Future Blood-to-WASM compilation of `pkg/core` to replace `site/app.js` search logic.
+- When Blood WASM output is stable, replace `site/app.js` search logic with `pkg/core` compiled to WASM.
