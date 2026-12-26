@@ -1,0 +1,21 @@
+id = "bgrep"
+name = "bgrep"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bgrep"
+category = "terminal"
+kind = "application"
+description = "Recursive line-oriented searcher with ripgrep-compatible output."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bgrep"]
+platforms = ["linux", "macos"]
+features = ["gitignore-aware", "json-output", "pure-blood", "simd"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "grep"
+relation = "direct"
+note = "Official Blood monorepo app targeting ripgrep compatibility."

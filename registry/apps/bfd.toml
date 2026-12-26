@@ -1,0 +1,21 @@
+id = "bfd"
+name = "bfd"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bfd"
+category = "terminal"
+kind = "application"
+description = "File finder with fd-compatible CLI."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bfd"]
+platforms = ["linux", "macos"]
+features = ["gitignore-aware", "pure-blood"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "fd"
+relation = "direct"
+note = "Official Blood monorepo app targeting fd CLI compatibility."

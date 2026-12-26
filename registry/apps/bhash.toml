@@ -1,0 +1,21 @@
+id = "bhash"
+name = "bhash"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bhash"
+category = "system"
+kind = "application"
+description = "Streaming BLAKE3 and SHA-256 checksum printer and verifier."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bhash"]
+platforms = ["linux", "macos"]
+features = ["pure-blood", "streaming"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "sha256sum"
+relation = "partial"
+note = "Note Blood upstream caveat: BLAKE3/crypto is unaudited pre-alpha."

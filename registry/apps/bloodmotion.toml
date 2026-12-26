@@ -1,0 +1,13 @@
+id = "bloodmotion"
+name = "bloodmotion"
+repository = "https://github.com/bikinmotion/bloodmotion"
+homepage = "https://bikinmotion.id/motion-engine"
+category = "desktop"
+kind = "tool"
+description = "Hyperframes alternative, written in blood language, HTML to video engine, without a browser"
+license = "Apache-2.0"
+stars = 77
+official = false
+gui = false
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"

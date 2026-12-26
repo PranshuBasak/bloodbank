@@ -1,0 +1,17 @@
+id = "burl"
+name = "burl"
+repository = "https://github.com/maria-rcks/burl"
+category = "server"
+kind = "application"
+description = "curl, but faster for everyday downloads"
+license = "MIT"
+stars = 3
+official = false
+gui = false
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "curl"
+relation = "partial"
+note = "Review pre-alpha Blood TLS caveats for production HTTPS."

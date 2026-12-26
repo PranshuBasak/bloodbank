@@ -1,0 +1,20 @@
+id = "leech"
+name = "leech"
+repository = "https://github.com/cyriltovena/leech"
+homepage = "https://leech-mac.vercel.app/"
+category = "desktop"
+kind = "application"
+description = "A native macOS disk explorer built with Blood and Metal. Find large files, review worktrees and clear build caches."
+license = "MIT"
+stars = 391
+official = false
+gui = true
+platforms = ["macos"]
+features = ["gpu", "gui"]
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "du"
+relation = "partial"
+note = "Native macOS Metal disk explorer."

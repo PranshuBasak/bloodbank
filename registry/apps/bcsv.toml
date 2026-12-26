@@ -1,0 +1,21 @@
+id = "bcsv"
+name = "bcsv"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bcsv"
+category = "data"
+kind = "application"
+description = "RFC 4180 CSV/TSV counter, filter, selector, stats, and converter."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bcsv"]
+platforms = ["linux", "macos"]
+features = ["pure-blood"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "qsv"
+relation = "partial"
+note = "Covers CSV/TSV counting, filtering, stats, and conversion."

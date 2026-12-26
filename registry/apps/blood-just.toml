@@ -1,0 +1,17 @@
+id = "blood-just"
+name = "blood-just"
+repository = "https://github.com/adonm/blood-just"
+category = "development"
+kind = "tool"
+description = "Pure-Blood implementation of just 1.60.0"
+license = "Apache-2.0"
+stars = 0
+official = false
+gui = false
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "just"
+relation = "direct"
+note = "Command runner inspired by just."

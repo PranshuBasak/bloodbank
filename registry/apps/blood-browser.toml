@@ -1,0 +1,18 @@
+id = "blood-browser"
+name = "blood-browser"
+repository = "https://github.com/context-dot-dev/blood-browser"
+homepage = "https://bloodbrowser.context.dev"
+category = "ai"
+kind = "application"
+description = "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file"
+license = "MIT"
+stars = 1979
+official = false
+gui = false
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "playwright"
+relation = "partial"
+note = "Headless browser built from scratch in Blood."

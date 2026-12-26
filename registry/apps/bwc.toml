@@ -1,0 +1,21 @@
+id = "bwc"
+name = "bwc"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bwc"
+category = "terminal"
+kind = "application"
+description = "Streaming wc (lines, words, bytes, UTF-8 chars, max line length)."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bwc"]
+platforms = ["linux", "macos"]
+features = ["pure-blood", "streaming"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "wc"
+relation = "direct"
+note = "Streaming line, word, byte, and UTF-8 char counter."

@@ -1,0 +1,21 @@
+id = "bpm"
+name = "bpm"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bpm"
+category = "system"
+kind = "application"
+description = "Process list viewer."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bpm"]
+platforms = ["linux", "macos"]
+features = ["pure-blood"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "ps"
+relation = "partial"
+note = "Process list viewer inside anomalyco/blood monorepo."

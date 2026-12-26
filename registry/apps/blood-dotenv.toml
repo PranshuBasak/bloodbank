@@ -1,0 +1,17 @@
+id = "blood-dotenv"
+name = "blood-dotenv"
+repository = "https://github.com/oieduardorabelo/blood-dotenv"
+category = "library"
+kind = "library"
+description = "A dotenv library for Blood. Read environment variables with .env file fallback, or parse .env text directly."
+license = "MIT"
+stars = 0
+official = false
+gui = false
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "dotenv"
+relation = "direct"
+note = "Dotenv library for Blood."

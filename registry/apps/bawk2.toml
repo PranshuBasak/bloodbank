@@ -1,0 +1,21 @@
+id = "bawk2"
+name = "bawk2"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bawk2"
+category = "terminal"
+kind = "application"
+description = "POSIX awk interpreter with typed register bytecode and pkg/regex ERE matching."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bawk2"]
+platforms = ["linux", "macos"]
+features = ["pure-blood"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "awk"
+relation = "direct"
+note = "POSIX awk interpreter in anomalyco/blood."

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-26",
+  "counts": {
+    "apps": 48,
+    "incumbents": 34,
+    "features": 15,
+    "categories": 9
+  },
+  "endpoints": {
+    "apps": "./api/v1/apps.json",
+    "incumbents": "./api/v1/incumbents.json",
+    "features": "./api/v1/features.json",
+    "categories": "./api/v1/categories.json",
+    "security": "./api/v1/security.json"
+  }
+}

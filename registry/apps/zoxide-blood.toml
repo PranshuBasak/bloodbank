@@ -1,0 +1,17 @@
+id = "zoxide-blood"
+name = "zoxide-blood"
+repository = "https://github.com/Siemko/zoxide-blood"
+category = "terminal"
+kind = "application"
+description = "zoxide, the smarter cd command, in Blood"
+license = "MIT"
+stars = 0
+official = false
+gui = false
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "zoxide"
+relation = "direct"
+note = "Smarter cd command in Blood."

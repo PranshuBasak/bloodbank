@@ -1,0 +1,18 @@
+id = "eda"
+name = "eda"
+repository = "https://github.com/ashaney/eda"
+category = "terminal"
+kind = "application"
+description = "eda (枝) — Miller-columns terminal file manager written in Blood"
+license = "MIT"
+stars = 0
+official = false
+gui = false
+features = ["tui"]
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "lf"
+relation = "similar"
+note = "Miller-columns terminal file manager."

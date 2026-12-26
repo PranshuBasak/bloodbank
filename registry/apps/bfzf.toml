@@ -1,0 +1,21 @@
+id = "bfzf"
+name = "bfzf"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bfzf"
+category = "terminal"
+kind = "application"
+description = "Non-interactive stdin-to-stdout fuzzy filter."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bfzf"]
+platforms = ["linux", "macos"]
+features = ["pure-blood", "streaming"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "fzf"
+relation = "partial"
+note = "Non-interactive filter; pair with bite for interactive TUI picking."

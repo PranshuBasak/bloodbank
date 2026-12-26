@@ -1,0 +1,13 @@
+id = "blooddb"
+name = "BloodDB"
+repository = "https://github.com/0xkernveil/BloodDB"
+category = "data"
+kind = "application"
+description = "Git for local data & AI agent memory — single-file versioned database with branches, 3-way merge, exact SIMD vector search & WASM, built in Blood."
+license = "MIT"
+stars = 96
+official = false
+gui = false
+features = ["offline"]
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"

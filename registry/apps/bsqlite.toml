@@ -1,0 +1,21 @@
+id = "bsqlite"
+name = "bsqlite"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bsqlite"
+category = "data"
+kind = "application"
+description = "SQL script runner for SQLite .db files (with -wal)."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bsqlite"]
+platforms = ["linux", "macos"]
+features = ["pure-blood"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "sqlite3"
+relation = "partial"
+note = "SQL script runner supporting WAL files."

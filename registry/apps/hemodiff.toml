@@ -1,0 +1,17 @@
+id = "hemodiff"
+name = "hemodiff"
+repository = "https://github.com/drobson03/hemodiff"
+category = "development"
+kind = "application"
+description = "A diff that understands syntax: difftastic, ported to Blood"
+license = "MIT"
+stars = 0
+official = false
+gui = false
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "diff"
+relation = "partial"
+note = "Syntax-aware diff ported from difftastic."

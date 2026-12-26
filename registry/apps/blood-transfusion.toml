@@ -1,0 +1,18 @@
+id = "blood-transfusion"
+name = "blood-transfusion"
+repository = "https://github.com/robzilla1738/blood-transfusion"
+category = "system"
+kind = "application"
+description = "Send files between two computers with a short code. End-to-end encrypted, no accounts. Written in Blood, with a small desktop window in Rust."
+license = "MIT"
+stars = 47
+official = false
+gui = false
+features = ["encrypted"]
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "wormhole"
+relation = "direct"
+note = "Review Blood pre-alpha crypto caveat before sensitive transfers."

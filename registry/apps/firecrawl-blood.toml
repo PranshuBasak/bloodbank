@@ -1,0 +1,17 @@
+id = "firecrawl-blood"
+name = "firecrawl-blood"
+repository = "https://github.com/kllymx/firecrawl-blood"
+category = "server"
+kind = "application"
+description = "Firecrawl Local, rebuilt in Blood. A personal experiment with scrape, crawl, map and serve."
+license = "AGPL-3.0"
+stars = 120
+official = false
+gui = false
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "firecrawl"
+relation = "partial"
+note = "Local scrape, crawl, map, and serve rebuild."

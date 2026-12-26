@@ -1,0 +1,14 @@
+id = "sap"
+name = "sap"
+repository = "https://github.com/rtzll/sap"
+category = "development"
+kind = "tool"
+description = "Lightweight Git worktrees for Apple Silicon Macs. Written in Blood, with copy-on-write file sharing on APFS."
+license = "MIT"
+stars = 66
+official = false
+gui = false
+platforms = ["macos"]
+features = ["git-integration"]
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"

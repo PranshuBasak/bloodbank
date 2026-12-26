@@ -1,0 +1,21 @@
+id = "bjq"
+name = "bjq"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bjq"
+category = "data"
+kind = "application"
+description = "jq-style JSON filter processor."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bjq"]
+platforms = ["linux", "macos"]
+features = ["json-output", "pure-blood", "streaming"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "jq"
+relation = "direct"
+note = "Official Blood monorepo jq-style processor."

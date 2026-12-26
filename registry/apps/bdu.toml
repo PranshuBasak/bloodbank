@@ -1,0 +1,21 @@
+id = "bdu"
+name = "bdu"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bdu"
+category = "terminal"
+kind = "application"
+description = "Interactive and scriptable disk usage analyzer."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bdu"]
+platforms = ["linux", "macos"]
+features = ["pure-blood", "tui"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "du"
+relation = "direct"
+note = "Interactive and scriptable disk usage tool in anomalyco/blood."

@@ -1,0 +1,21 @@
+id = "btoml"
+name = "btoml"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/btoml"
+category = "data"
+kind = "application"
+description = "Comment-preserving TOML 1.1/1.0 query, edit, and formatter."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["btoml"]
+platforms = ["linux", "macos"]
+features = ["pure-blood"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "taplo"
+relation = "partial"
+note = "Query, edit, and format TOML while preserving comments."

@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-26",
+  "items": [
+    {
+      "id": "encrypted",
+      "name": "End-to-end encrypted",
+      "aliases": [
+        "e2e",
+        "e2ee"
+      ],
+      "description": "Claims encryption for transfers (note: review pre-alpha Blood crypto caveats).",
+      "apps": 1
+    },
+    {
+      "id": "git-integration",
+      "name": "Git integration",
+      "aliases": [
+        "git worktrees",
+        "git marks",
+        "git diff"
+      ],
+      "description": "Integrates directly with Git repositories, diffs, or worktrees.",
+      "apps": 2
+    },
+    {
+      "id": "gitignore-aware",
+      "name": "Gitignore-aware",
+      "aliases": [
+        "gitignore",
+        "respects gitignore",
+        "ignore files"
+      ],
+      "description": "Skips files excluded by .gitignore rules by default.",
+      "apps": 2
+    },
+    {
+      "id": "gpu",
+      "name": "GPU accelerated",
+      "aliases": [
+        "metal",
+        "cuda",
+        "gpu rendering"
+      ],
+      "description": "Uses GPU compute or rendering APIs (Metal, CUDA, or shader pipelines).",
+      "apps": 2
+    },
+    {
+      "id": "gui",
+      "name": "Graphical UI",
+      "aliases": [
+        "desktop app",
+        "native window",
+        "windowed"
+      ],
+      "description": "Runs as a native windowed graphical application.",
+      "apps": 5
+    },
+    {
+      "id": "json-output",
+      "name": "JSON output",
+      "aliases": [
+        "json",
+        "machine readable",
+        "structured output"
+      ],
+      "description": "Emits machine-readable JSON output for scripts and agents.",
+      "apps": 4
+    },
+    {
+      "id": "mcp",
+      "name": "MCP server",
+      "aliases": [
+        "model context protocol",
+        "agent tools"
+      ],
+      "description": "Exposes tools to AI coding agents over the Model Context Protocol.",
+      "apps": 1
+    },
+    {
+      "id": "no-telemetry",
+      "name": "Telemetry-free",
+      "aliases": [
+        "no telemetry",
+        "no tracking",
+        "privacy-first"
+      ],
+      "description": "States that it collects no usage analytics or telemetry.",
+      "apps": 0
+    },
+    {
+      "id": "offline",
+      "name": "Works offline",
+      "aliases": [
+        "local-first",
+        "no cloud"
+      ],
+      "description": "Operates locally without requiring an account or cloud service.",
+      "apps": 1
+    },
+    {
+      "id": "pure-blood",
+      "name": "Pure Blood",
+      "aliases": [
+        "dependency-free blood",
+        "zero c"
+      ],
+      "description": "Explicitly states it is implemented purely in Blood.",
+      "apps": 21
+    },
+    {
+      "id": "simd",
+      "name": "SIMD accelerated",
+      "aliases": [
+        "avx2",
+        "vectorized"
+      ],
+      "description": "Uses SIMD vector instructions in hot scanning or parsing loops.",
+      "apps": 1
+    },
+    {
+      "id": "single-binary",
+      "name": "Single binary",
+      "aliases": [
+        "standalone",
+        "portable binary"
+      ],
+      "description": "Ships or compiles as a standalone native executable.",
+      "apps": 0
+    },
+    {
+      "id": "streaming",
+      "name": "Streaming",
+      "aliases": [
+        "low memory",
+        "pipeline"
+      ],
+      "description": "Processes input incrementally without buffering the whole payload.",
+      "apps": 5
+    },
+    {
+      "id": "syntax-highlighting",
+      "name": "Syntax highlighting",
+      "aliases": [
+        "syntax highlight",
+        "colored code"
+      ],
+      "description": "Highlights source code tokens with color.",
+      "apps": 1
+    },
+    {
+      "id": "tui",
+      "name": "Terminal UI",
+      "aliases": [
+        "text user interface",
+        "terminal interface",
+        "interactive terminal"
+      ],
+      "description": "Provides an interactive interface inside the terminal.",
+      "apps": 5
+    }
+  ]
+}

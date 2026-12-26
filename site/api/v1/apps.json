@@ -1,0 +1,1565 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-26",
+  "items": [
+    {
+      "id": "blood-browser",
+      "name": "blood-browser",
+      "repository": "https://github.com/context-dot-dev/blood-browser",
+      "subpath": "",
+      "url": "https://github.com/context-dot-dev/blood-browser",
+      "homepage": "https://bloodbrowser.context.dev",
+      "category": "ai",
+      "kind": "application",
+      "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+      "license": "MIT",
+      "stars": 1979,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "playwright",
+          "relation": "partial",
+          "note": "Headless browser built from scratch in Blood."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "leech",
+      "name": "leech",
+      "repository": "https://github.com/cyriltovena/leech",
+      "subpath": "",
+      "url": "https://github.com/cyriltovena/leech",
+      "homepage": "https://leech-mac.vercel.app/",
+      "category": "desktop",
+      "kind": "application",
+      "description": "A native macOS disk explorer built with Blood and Metal. Find large files, review worktrees and clear build caches.",
+      "license": "MIT",
+      "stars": 391,
+      "official": false,
+      "gui": true,
+      "binaries": [],
+      "platforms": [
+        "macos"
+      ],
+      "features": [
+        "gpu",
+        "gui"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "du",
+          "relation": "partial",
+          "note": "Native macOS Metal disk explorer."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "thorn",
+      "name": "thorn",
+      "repository": "https://github.com/anomalyco/thorn",
+      "subpath": "",
+      "url": "https://github.com/anomalyco/thorn",
+      "homepage": "",
+      "category": "development",
+      "kind": "tool",
+      "description": "a package manager and build system with JavaScript recipes, written in Blood",
+      "license": "",
+      "stars": 143,
+      "official": true,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "llama-blood",
+      "name": "llama.blood",
+      "repository": "https://github.com/Heman10x-NGU/llama.blood",
+      "subpath": "",
+      "url": "https://github.com/Heman10x-NGU/llama.blood",
+      "homepage": "https://heman10x-ngu.github.io/llama.blood/",
+      "category": "ai",
+      "kind": "application",
+      "description": "llama.cpp, rebuilt in Blood — Apple Metal & NVIDIA CUDA, up to 3.92x faster shared-prefix agents, 685 KB zero-network CLI, OpenAI & Anthropic APIs",
+      "license": "MIT",
+      "stars": 135,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [
+        "gpu"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "llama-cpp",
+          "relation": "direct",
+          "note": "Apple Metal and NVIDIA CUDA inference rebuild."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "firecrawl-blood",
+      "name": "firecrawl-blood",
+      "repository": "https://github.com/kllymx/firecrawl-blood",
+      "subpath": "",
+      "url": "https://github.com/kllymx/firecrawl-blood",
+      "homepage": "",
+      "category": "server",
+      "kind": "application",
+      "description": "Firecrawl Local, rebuilt in Blood. A personal experiment with scrape, crawl, map and serve.",
+      "license": "AGPL-3.0",
+      "stars": 120,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "firecrawl",
+          "relation": "partial",
+          "note": "Local scrape, crawl, map, and serve rebuild."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "blooddb",
+      "name": "BloodDB",
+      "repository": "https://github.com/0xkernveil/BloodDB",
+      "subpath": "",
+      "url": "https://github.com/0xkernveil/BloodDB",
+      "homepage": "",
+      "category": "data",
+      "kind": "application",
+      "description": "Git for local data & AI agent memory — single-file versioned database with branches, 3-way merge, exact SIMD vector search & WASM, built in Blood.",
+      "license": "MIT",
+      "stars": 96,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [
+        "offline"
+      ],
+      "keywords": [],
+      "replaces": [],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "clot",
+      "name": "clot",
+      "repository": "https://github.com/isthisben/clot",
+      "subpath": "",
+      "url": "https://github.com/isthisben/clot",
+      "homepage": "",
+      "category": "desktop",
+      "kind": "application",
+      "description": "350 KB native macOS screen recorder + MCP server in Blood & Objective-C",
+      "license": "MIT",
+      "stars": 94,
+      "official": false,
+      "gui": true,
+      "binaries": [],
+      "platforms": [
+        "macos"
+      ],
+      "features": [
+        "gui",
+        "mcp"
+      ],
+      "keywords": [],
+      "replaces": [],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "batatui",
+      "name": "batatui",
+      "repository": "https://github.com/orhun/batatui",
+      "subpath": "",
+      "url": "https://github.com/orhun/batatui",
+      "homepage": "",
+      "category": "library",
+      "kind": "library",
+      "description": "A Blood library for cooking up terminal user interfaces (rewrite of Ratatui)",
+      "license": "MIT",
+      "stars": 93,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [
+        "tui"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "ratatui",
+          "relation": "direct",
+          "note": "Blood TUI library inspired by Ratatui."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bloodmotion",
+      "name": "bloodmotion",
+      "repository": "https://github.com/bikinmotion/bloodmotion",
+      "subpath": "",
+      "url": "https://github.com/bikinmotion/bloodmotion",
+      "homepage": "https://bikinmotion.id/motion-engine",
+      "category": "desktop",
+      "kind": "tool",
+      "description": "Hyperframes alternative, written in blood language, HTML to video engine, without a browser",
+      "license": "Apache-2.0",
+      "stars": 77,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "thermite",
+      "name": "thermite",
+      "repository": "https://github.com/anomalyco/thermite",
+      "subpath": "",
+      "url": "https://github.com/anomalyco/thermite",
+      "homepage": "",
+      "category": "system",
+      "kind": "tool",
+      "description": "Infrastructure as code for agents",
+      "license": "MIT",
+      "stars": 68,
+      "official": true,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "sap",
+      "name": "sap",
+      "repository": "https://github.com/rtzll/sap",
+      "subpath": "",
+      "url": "https://github.com/rtzll/sap",
+      "homepage": "",
+      "category": "development",
+      "kind": "tool",
+      "description": "Lightweight Git worktrees for Apple Silicon Macs. Written in Blood, with copy-on-write file sharing on APFS.",
+      "license": "MIT",
+      "stars": 66,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [
+        "macos"
+      ],
+      "features": [
+        "git-integration"
+      ],
+      "keywords": [],
+      "replaces": [],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bloodcast",
+      "name": "Bloodcast",
+      "repository": "https://github.com/ChloeVPin/Bloodcast",
+      "subpath": "",
+      "url": "https://github.com/ChloeVPin/Bloodcast",
+      "homepage": "",
+      "category": "desktop",
+      "kind": "application",
+      "description": "A small macOS launcher written in Blood, with native Liquid Glass.",
+      "license": "MIT",
+      "stars": 60,
+      "official": false,
+      "gui": true,
+      "binaries": [],
+      "platforms": [
+        "macos"
+      ],
+      "features": [
+        "gui"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "raycast",
+          "relation": "partial",
+          "note": "Lightweight macOS launcher."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "blood-transfusion",
+      "name": "blood-transfusion",
+      "repository": "https://github.com/robzilla1738/blood-transfusion",
+      "subpath": "",
+      "url": "https://github.com/robzilla1738/blood-transfusion",
+      "homepage": "",
+      "category": "system",
+      "kind": "application",
+      "description": "Send files between two computers with a short code. End-to-end encrypted, no accounts. Written in Blood, with a small desktop window in Rust.",
+      "license": "MIT",
+      "stars": 47,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [
+        "encrypted"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "wormhole",
+          "relation": "direct",
+          "note": "Review Blood pre-alpha crypto caveat before sensitive transfers."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bloodlings",
+      "name": "bloodlings",
+      "repository": "https://github.com/mcncl/bloodlings",
+      "subpath": "",
+      "url": "https://github.com/mcncl/bloodlings",
+      "homepage": "https://bloodlings.dev",
+      "category": "learning",
+      "kind": "application",
+      "description": "A guide for learning the Blood programming language 🩸",
+      "license": "MIT",
+      "stars": 6,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "rustlings",
+          "relation": "direct",
+          "note": "Interactive exercises targeting Blood 0.0.24."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "blooddisk",
+      "name": "blooddisk",
+      "repository": "https://github.com/TibixDev/blooddisk",
+      "subpath": "",
+      "url": "https://github.com/TibixDev/blooddisk",
+      "homepage": "",
+      "category": "system",
+      "kind": "application",
+      "description": "A fast, native disk usage analyzer for Linux. Find large files and folders with an interactive treemap.",
+      "license": "",
+      "stars": 5,
+      "official": false,
+      "gui": true,
+      "binaries": [],
+      "platforms": [
+        "linux"
+      ],
+      "features": [
+        "gui"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "du",
+          "relation": "partial",
+          "note": "Native Linux disk usage analyzer."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "burl",
+      "name": "burl",
+      "repository": "https://github.com/maria-rcks/burl",
+      "subpath": "",
+      "url": "https://github.com/maria-rcks/burl",
+      "homepage": "",
+      "category": "server",
+      "kind": "application",
+      "description": "curl, but faster for everyday downloads",
+      "license": "MIT",
+      "stars": 3,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "curl",
+          "relation": "partial",
+          "note": "Review pre-alpha Blood TLS caveats for production HTTPS."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "matsilva-bloodlings",
+      "name": "bloodlings",
+      "repository": "https://github.com/matsilva/bloodlings",
+      "subpath": "",
+      "url": "https://github.com/matsilva/bloodlings",
+      "homepage": "",
+      "category": "learning",
+      "kind": "application",
+      "description": "Rustlings-style exercises for the Blood programming language: 117 small exercises in 24 modules, with a watch-mode runner.",
+      "license": "MIT",
+      "stars": 1,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "rustlings",
+          "relation": "direct",
+          "note": "Blood-native exercise runner with error cards."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bawk2",
+      "name": "bawk2",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bawk2",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bawk2",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "POSIX awk interpreter with typed register bytecode and pkg/regex ERE matching.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bawk2"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "awk",
+          "relation": "direct",
+          "note": "POSIX awk interpreter in anomalyco/blood."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bbat",
+      "name": "bbat",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bbat",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bbat",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "Syntax-highlighting cat clone with git change marks.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bbat"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "git-integration",
+        "pure-blood",
+        "syntax-highlighting"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "cat",
+          "relation": "partial",
+          "note": "Syntax highlighting and git marks; inspect upstream flags vs bat."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bbench",
+      "name": "bbench",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bbench",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bbench",
+      "homepage": "",
+      "category": "development",
+      "kind": "application",
+      "description": "CLI and systems benchmarking tool.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bbench"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "hyperfine",
+          "relation": "partial",
+          "note": "Benchmarking tool inside anomalyco/blood monorepo."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bcsv",
+      "name": "bcsv",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bcsv",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bcsv",
+      "homepage": "",
+      "category": "data",
+      "kind": "application",
+      "description": "RFC 4180 CSV/TSV counter, filter, selector, stats, and converter.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bcsv"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "qsv",
+          "relation": "partial",
+          "note": "Covers CSV/TSV counting, filtering, stats, and conversion."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bdiff",
+      "name": "bdiff",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bdiff",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bdiff",
+      "homepage": "",
+      "category": "development",
+      "kind": "application",
+      "description": "Diff and unified-patch tool (normal, unified, context, side-by-side, --apply).",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bdiff"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "diff",
+          "relation": "direct",
+          "note": "Supports unified, context, side-by-side, and --apply."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bdu",
+      "name": "bdu",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bdu",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bdu",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "Interactive and scriptable disk usage analyzer.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bdu"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood",
+        "tui"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "du",
+          "relation": "direct",
+          "note": "Interactive and scriptable disk usage tool in anomalyco/blood."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bfd",
+      "name": "bfd",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bfd",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bfd",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "File finder with fd-compatible CLI.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bfd"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "gitignore-aware",
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "fd",
+          "relation": "direct",
+          "note": "Official Blood monorepo app targeting fd CLI compatibility."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bfzf",
+      "name": "bfzf",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bfzf",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bfzf",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "Non-interactive stdin-to-stdout fuzzy filter.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bfzf"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood",
+        "streaming"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "fzf",
+          "relation": "partial",
+          "note": "Non-interactive filter; pair with bite for interactive TUI picking."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bgrep",
+      "name": "bgrep",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bgrep",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bgrep",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "Recursive line-oriented searcher with ripgrep-compatible output.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bgrep"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "gitignore-aware",
+        "json-output",
+        "pure-blood",
+        "simd"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "grep",
+          "relation": "direct",
+          "note": "Official Blood monorepo app targeting ripgrep compatibility."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bhash",
+      "name": "bhash",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bhash",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bhash",
+      "homepage": "",
+      "category": "system",
+      "kind": "application",
+      "description": "Streaming BLAKE3 and SHA-256 checksum printer and verifier.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bhash"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood",
+        "streaming"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "sha256sum",
+          "relation": "partial",
+          "note": "Note Blood upstream caveat: BLAKE3/crypto is unaudited pre-alpha."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bjq",
+      "name": "bjq",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bjq",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bjq",
+      "homepage": "",
+      "category": "data",
+      "kind": "application",
+      "description": "jq-style JSON filter processor.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bjq"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "json-output",
+        "pure-blood",
+        "streaming"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "jq",
+          "relation": "direct",
+          "note": "Official Blood monorepo jq-style processor."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "blood-loc",
+      "name": "blood-loc",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/blood-loc",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/blood-loc",
+      "homepage": "",
+      "category": "development",
+      "kind": "application",
+      "description": "Code line counter with language breakdown and JSON output.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "blood-loc"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "json-output",
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "tokei",
+          "relation": "direct",
+          "note": "Language breakdown and JSON output."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "blood-sd",
+      "name": "blood-sd",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/blood-sd",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/blood-sd",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "Find-and-replace CLI over stdin or files (atomic in-place rename).",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "blood-sd"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "sd",
+          "relation": "direct",
+          "note": "Atomic in-place find-and-replace CLI in anomalyco/blood."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bmd",
+      "name": "bmd",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bmd",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bmd",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "Markdown renderer for terminal ANSI or semantic HTML5.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bmd"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "glow",
+          "relation": "partial",
+          "note": "Terminal ANSI and HTML5 Markdown renderer."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bpm",
+      "name": "bpm",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bpm",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bpm",
+      "homepage": "",
+      "category": "system",
+      "kind": "application",
+      "description": "Process list viewer.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bpm"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "ps",
+          "relation": "partial",
+          "note": "Process list viewer inside anomalyco/blood monorepo."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bproto",
+      "name": "bproto",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bproto",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bproto",
+      "homepage": "",
+      "category": "development",
+      "kind": "application",
+      "description": "Protobuf v3 schema binding generator (.pb.blood).",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bproto"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "protoc",
+          "relation": "partial",
+          "note": "Generates Blood bindings (.pb.blood) for Protobuf v3."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bsed",
+      "name": "bsed",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bsed",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bsed",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "POSIX and GNU sed stream editor.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bsed"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood",
+        "streaming"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "sed",
+          "relation": "direct",
+          "note": "POSIX and GNU sed stream editor in anomalyco/blood."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bsort",
+      "name": "bsort",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bsort",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bsort",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "C-locale text and binary record sorter.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bsort"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "sort",
+          "relation": "direct",
+          "note": "C-locale text and binary record sorter."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bsqlite",
+      "name": "bsqlite",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bsqlite",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bsqlite",
+      "homepage": "",
+      "category": "data",
+      "kind": "application",
+      "description": "SQL script runner for SQLite .db files (with -wal).",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bsqlite"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "sqlite3",
+          "relation": "partial",
+          "note": "SQL script runner supporting WAL files."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "btoml",
+      "name": "btoml",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/btoml",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/btoml",
+      "homepage": "",
+      "category": "data",
+      "kind": "application",
+      "description": "Comment-preserving TOML 1.1/1.0 query, edit, and formatter.",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "btoml"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "taplo",
+          "relation": "partial",
+          "note": "Query, edit, and format TOML while preserving comments."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bwc",
+      "name": "bwc",
+      "repository": "https://github.com/anomalyco/blood",
+      "subpath": "apps/bwc",
+      "url": "https://github.com/anomalyco/blood/tree/dev/apps/bwc",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "Streaming wc (lines, words, bytes, UTF-8 chars, max line length).",
+      "license": "MIT",
+      "stars": 0,
+      "official": true,
+      "gui": false,
+      "binaries": [
+        "bwc"
+      ],
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "features": [
+        "pure-blood",
+        "streaming"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "wc",
+          "relation": "direct",
+          "note": "Streaming line, word, byte, and UTF-8 char counter."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "anomalyco-blood-apps-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bite",
+      "name": "bite",
+      "repository": "https://github.com/weskor/bite",
+      "subpath": "",
+      "url": "https://github.com/weskor/bite",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "A fast fuzzy picker for the terminal, written in Blood",
+      "license": "MIT",
+      "stars": 0,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [
+        "tui"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "fzf",
+          "relation": "direct",
+          "note": "Terminal fuzzy picker in Blood."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bless",
+      "name": "bless",
+      "repository": "https://github.com/hyein-cbio/bless",
+      "subpath": "",
+      "url": "https://github.com/hyein-cbio/bless",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "A terminal pager written in Blood for fast navigation of large text files.",
+      "license": "MIT",
+      "stars": 0,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [
+        "tui"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "less",
+          "relation": "partial",
+          "note": "Terminal pager written in Blood."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "blood-dotenv",
+      "name": "blood-dotenv",
+      "repository": "https://github.com/oieduardorabelo/blood-dotenv",
+      "subpath": "",
+      "url": "https://github.com/oieduardorabelo/blood-dotenv",
+      "homepage": "",
+      "category": "library",
+      "kind": "library",
+      "description": "A dotenv library for Blood. Read environment variables with .env file fallback, or parse .env text directly.",
+      "license": "MIT",
+      "stars": 0,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "dotenv",
+          "relation": "direct",
+          "note": "Dotenv library for Blood."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "blood-just",
+      "name": "blood-just",
+      "repository": "https://github.com/adonm/blood-just",
+      "subpath": "",
+      "url": "https://github.com/adonm/blood-just",
+      "homepage": "",
+      "category": "development",
+      "kind": "tool",
+      "description": "Pure-Blood implementation of just 1.60.0",
+      "license": "Apache-2.0",
+      "stars": 0,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "just",
+          "relation": "direct",
+          "note": "Command runner inspired by just."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bq",
+      "name": "bq",
+      "repository": "https://github.com/maria-rcks/bq",
+      "subpath": "",
+      "url": "https://github.com/maria-rcks/bq",
+      "homepage": "",
+      "category": "data",
+      "kind": "application",
+      "description": "jq, but faster",
+      "license": "MIT",
+      "stars": 0,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [
+        "json-output"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "jq",
+          "relation": "direct",
+          "note": "Community jq implementation in Blood."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "eda",
+      "name": "eda",
+      "repository": "https://github.com/ashaney/eda",
+      "subpath": "",
+      "url": "https://github.com/ashaney/eda",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "eda (枝) — Miller-columns terminal file manager written in Blood",
+      "license": "MIT",
+      "stars": 0,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [
+        "tui"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "lf",
+          "relation": "similar",
+          "note": "Miller-columns terminal file manager."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "hemocount",
+      "name": "hemocount",
+      "repository": "https://github.com/drobson03/hemocount",
+      "subpath": "",
+      "url": "https://github.com/drobson03/hemocount",
+      "homepage": "",
+      "category": "development",
+      "kind": "application",
+      "description": "Counts your code, quickly: tokei, ported to Blood",
+      "license": "MIT",
+      "stars": 0,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "tokei",
+          "relation": "direct",
+          "note": "Code counter ported from tokei."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "hemodiff",
+      "name": "hemodiff",
+      "repository": "https://github.com/drobson03/hemodiff",
+      "subpath": "",
+      "url": "https://github.com/drobson03/hemodiff",
+      "homepage": "",
+      "category": "development",
+      "kind": "application",
+      "description": "A diff that understands syntax: difftastic, ported to Blood",
+      "license": "MIT",
+      "stars": 0,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "diff",
+          "relation": "partial",
+          "note": "Syntax-aware diff ported from difftastic."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "shinku",
+      "name": "shinku",
+      "repository": "https://github.com/denizguzel/shinku",
+      "subpath": "",
+      "url": "https://github.com/denizguzel/shinku",
+      "homepage": "",
+      "category": "system",
+      "kind": "application",
+      "description": "See what fills your disk. A native disk explorer for Windows, written in Blood.",
+      "license": "MIT",
+      "stars": 0,
+      "official": false,
+      "gui": true,
+      "binaries": [],
+      "platforms": [
+        "windows"
+      ],
+      "features": [
+        "gui"
+      ],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "du",
+          "relation": "partial",
+          "note": "Native Windows disk explorer."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "zoxide-blood",
+      "name": "zoxide-blood",
+      "repository": "https://github.com/Siemko/zoxide-blood",
+      "subpath": "",
+      "url": "https://github.com/Siemko/zoxide-blood",
+      "homepage": "",
+      "category": "terminal",
+      "kind": "application",
+      "description": "zoxide, the smarter cd command, in Blood",
+      "license": "MIT",
+      "stars": 0,
+      "official": false,
+      "gui": false,
+      "binaries": [],
+      "platforms": [],
+      "features": [],
+      "keywords": [],
+      "replaces": [
+        {
+          "id": "zoxide",
+          "relation": "direct",
+          "note": "Smarter cd command in Blood."
+        }
+      ],
+      "checksum_verified": false,
+      "verified_source": "awesome-blood-2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+id = "bless"
+name = "bless"
+repository = "https://github.com/hyein-cbio/bless"
+category = "terminal"
+kind = "application"
+description = "A terminal pager written in Blood for fast navigation of large text files."
+license = "MIT"
+stars = 0
+official = false
+gui = false
+features = ["tui"]
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "less"
+relation = "partial"
+note = "Terminal pager written in Blood."

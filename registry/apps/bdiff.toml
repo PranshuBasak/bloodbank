@@ -1,0 +1,21 @@
+id = "bdiff"
+name = "bdiff"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bdiff"
+category = "development"
+kind = "application"
+description = "Diff and unified-patch tool (normal, unified, context, side-by-side, --apply)."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bdiff"]
+platforms = ["linux", "macos"]
+features = ["pure-blood"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "diff"
+relation = "direct"
+note = "Supports unified, context, side-by-side, and --apply."

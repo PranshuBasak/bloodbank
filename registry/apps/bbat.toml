@@ -1,0 +1,21 @@
+id = "bbat"
+name = "bbat"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bbat"
+category = "terminal"
+kind = "application"
+description = "Syntax-highlighting cat clone with git change marks."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bbat"]
+platforms = ["linux", "macos"]
+features = ["git-integration", "pure-blood", "syntax-highlighting"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "cat"
+relation = "partial"
+note = "Syntax highlighting and git marks; inspect upstream flags vs bat."

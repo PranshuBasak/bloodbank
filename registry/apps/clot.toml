@@ -1,0 +1,14 @@
+id = "clot"
+name = "clot"
+repository = "https://github.com/isthisben/clot"
+category = "desktop"
+kind = "application"
+description = "350 KB native macOS screen recorder + MCP server in Blood & Objective-C"
+license = "MIT"
+stars = 94
+official = false
+gui = true
+platforms = ["macos"]
+features = ["gui", "mcp"]
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"

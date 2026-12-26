@@ -1,0 +1,732 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-26",
+  "items": [
+    {
+      "id": "awk",
+      "name": "awk / gawk / mawk",
+      "aliases": [
+        "gawk",
+        "mawk"
+      ],
+      "commands": [
+        "awk",
+        "gawk",
+        "mawk"
+      ],
+      "alternatives": [
+        {
+          "id": "bawk2",
+          "name": "bawk2",
+          "relation": "direct",
+          "note": "POSIX awk interpreter in anomalyco/blood."
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "cat / bat",
+      "aliases": [
+        "bat",
+        "batcat"
+      ],
+      "commands": [
+        "cat",
+        "bat",
+        "batcat"
+      ],
+      "alternatives": [
+        {
+          "id": "bbat",
+          "name": "bbat",
+          "relation": "partial",
+          "note": "Syntax highlighting and git marks; inspect upstream flags vs bat."
+        }
+      ]
+    },
+    {
+      "id": "curl",
+      "name": "curl / httpie",
+      "aliases": [
+        "httpie",
+        "http",
+        "xh"
+      ],
+      "commands": [
+        "curl",
+        "http",
+        "xh"
+      ],
+      "alternatives": [
+        {
+          "id": "burl",
+          "name": "burl",
+          "relation": "partial",
+          "note": "Review pre-alpha Blood TLS caveats for production HTTPS."
+        }
+      ]
+    },
+    {
+      "id": "diff",
+      "name": "diff / difftastic",
+      "aliases": [
+        "difft",
+        "difftastic",
+        "colordiff"
+      ],
+      "commands": [
+        "diff",
+        "difft"
+      ],
+      "alternatives": [
+        {
+          "id": "bdiff",
+          "name": "bdiff",
+          "relation": "direct",
+          "note": "Supports unified, context, side-by-side, and --apply."
+        },
+        {
+          "id": "hemodiff",
+          "name": "hemodiff",
+          "relation": "partial",
+          "note": "Syntax-aware diff ported from difftastic."
+        }
+      ]
+    },
+    {
+      "id": "dotenv",
+      "name": "dotenv",
+      "aliases": [
+        "env-loader"
+      ],
+      "commands": [],
+      "alternatives": [
+        {
+          "id": "blood-dotenv",
+          "name": "blood-dotenv",
+          "relation": "direct",
+          "note": "Dotenv library for Blood."
+        }
+      ]
+    },
+    {
+      "id": "du",
+      "name": "du / ncdu / dust",
+      "aliases": [
+        "ncdu",
+        "dust",
+        "dua",
+        "daisydisk"
+      ],
+      "commands": [
+        "du",
+        "ncdu",
+        "dust",
+        "dua"
+      ],
+      "alternatives": [
+        {
+          "id": "leech",
+          "name": "leech",
+          "relation": "partial",
+          "note": "Native macOS Metal disk explorer."
+        },
+        {
+          "id": "blooddisk",
+          "name": "blooddisk",
+          "relation": "partial",
+          "note": "Native Linux disk usage analyzer."
+        },
+        {
+          "id": "bdu",
+          "name": "bdu",
+          "relation": "direct",
+          "note": "Interactive and scriptable disk usage tool in anomalyco/blood."
+        },
+        {
+          "id": "shinku",
+          "name": "shinku",
+          "relation": "partial",
+          "note": "Native Windows disk explorer."
+        }
+      ]
+    },
+    {
+      "id": "fd",
+      "name": "find / fd",
+      "aliases": [
+        "find",
+        "fdfind"
+      ],
+      "commands": [
+        "find",
+        "fd",
+        "fdfind"
+      ],
+      "alternatives": [
+        {
+          "id": "bfd",
+          "name": "bfd",
+          "relation": "direct",
+          "note": "Official Blood monorepo app targeting fd CLI compatibility."
+        }
+      ]
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "aliases": [
+        "crawler",
+        "scraper"
+      ],
+      "commands": [
+        "firecrawl"
+      ],
+      "alternatives": [
+        {
+          "id": "firecrawl-blood",
+          "name": "firecrawl-blood",
+          "relation": "partial",
+          "note": "Local scrape, crawl, map, and serve rebuild."
+        }
+      ]
+    },
+    {
+      "id": "fzf",
+      "name": "fzf",
+      "aliases": [
+        "fuzzy-finder",
+        "skim",
+        "sk"
+      ],
+      "commands": [
+        "fzf",
+        "sk"
+      ],
+      "alternatives": [
+        {
+          "id": "bfzf",
+          "name": "bfzf",
+          "relation": "partial",
+          "note": "Non-interactive filter; pair with bite for interactive TUI picking."
+        },
+        {
+          "id": "bite",
+          "name": "bite",
+          "relation": "direct",
+          "note": "Terminal fuzzy picker in Blood."
+        }
+      ]
+    },
+    {
+      "id": "glow",
+      "name": "glow / mdcat",
+      "aliases": [
+        "mdcat",
+        "markdown-viewer"
+      ],
+      "commands": [
+        "glow",
+        "mdcat"
+      ],
+      "alternatives": [
+        {
+          "id": "bmd",
+          "name": "bmd",
+          "relation": "partial",
+          "note": "Terminal ANSI and HTML5 Markdown renderer."
+        }
+      ]
+    },
+    {
+      "id": "grep",
+      "name": "grep / ripgrep",
+      "aliases": [
+        "rg",
+        "ripgrep",
+        "ag",
+        "ack"
+      ],
+      "commands": [
+        "grep",
+        "rg",
+        "ag",
+        "ack"
+      ],
+      "alternatives": [
+        {
+          "id": "bgrep",
+          "name": "bgrep",
+          "relation": "direct",
+          "note": "Official Blood monorepo app targeting ripgrep compatibility."
+        }
+      ]
+    },
+    {
+      "id": "hyperfine",
+      "name": "hyperfine",
+      "aliases": [
+        "bench",
+        "benchmark"
+      ],
+      "commands": [
+        "hyperfine"
+      ],
+      "alternatives": [
+        {
+          "id": "bbench",
+          "name": "bbench",
+          "relation": "partial",
+          "note": "Benchmarking tool inside anomalyco/blood monorepo."
+        }
+      ]
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "aliases": [
+        "json-query"
+      ],
+      "commands": [
+        "jq"
+      ],
+      "alternatives": [
+        {
+          "id": "bjq",
+          "name": "bjq",
+          "relation": "direct",
+          "note": "Official Blood monorepo jq-style processor."
+        },
+        {
+          "id": "bq",
+          "name": "bq",
+          "relation": "direct",
+          "note": "Community jq implementation in Blood."
+        }
+      ]
+    },
+    {
+      "id": "just",
+      "name": "just / make",
+      "aliases": [
+        "make",
+        "gmake"
+      ],
+      "commands": [
+        "just",
+        "make"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-just",
+          "name": "blood-just",
+          "relation": "direct",
+          "note": "Command runner inspired by just."
+        }
+      ]
+    },
+    {
+      "id": "less",
+      "name": "less / more",
+      "aliases": [
+        "more",
+        "pager"
+      ],
+      "commands": [
+        "less",
+        "more"
+      ],
+      "alternatives": [
+        {
+          "id": "bless",
+          "name": "bless",
+          "relation": "partial",
+          "note": "Terminal pager written in Blood."
+        }
+      ]
+    },
+    {
+      "id": "lf",
+      "name": "ranger / lf / yazi",
+      "aliases": [
+        "ranger",
+        "yazi",
+        "nnn"
+      ],
+      "commands": [
+        "ranger",
+        "lf",
+        "yazi",
+        "nnn"
+      ],
+      "alternatives": [
+        {
+          "id": "eda",
+          "name": "eda",
+          "relation": "similar",
+          "note": "Miller-columns terminal file manager."
+        }
+      ]
+    },
+    {
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "aliases": [
+        "llamacpp",
+        "ollama"
+      ],
+      "commands": [
+        "llama-cli",
+        "llama-server",
+        "ollama"
+      ],
+      "alternatives": [
+        {
+          "id": "llama-blood",
+          "name": "llama.blood",
+          "relation": "direct",
+          "note": "Apple Metal and NVIDIA CUDA inference rebuild."
+        }
+      ]
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright / Puppeteer",
+      "aliases": [
+        "puppeteer",
+        "headless-chrome",
+        "chromium"
+      ],
+      "commands": [
+        "playwright"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-browser",
+          "name": "blood-browser",
+          "relation": "partial",
+          "note": "Headless browser built from scratch in Blood."
+        }
+      ]
+    },
+    {
+      "id": "protoc",
+      "name": "protoc",
+      "aliases": [
+        "protobuf"
+      ],
+      "commands": [
+        "protoc"
+      ],
+      "alternatives": [
+        {
+          "id": "bproto",
+          "name": "bproto",
+          "relation": "partial",
+          "note": "Generates Blood bindings (.pb.blood) for Protobuf v3."
+        }
+      ]
+    },
+    {
+      "id": "ps",
+      "name": "ps / procs",
+      "aliases": [
+        "procs"
+      ],
+      "commands": [
+        "ps",
+        "procs"
+      ],
+      "alternatives": [
+        {
+          "id": "bpm",
+          "name": "bpm",
+          "relation": "partial",
+          "note": "Process list viewer inside anomalyco/blood monorepo."
+        }
+      ]
+    },
+    {
+      "id": "qsv",
+      "name": "qsv / xsv / miller",
+      "aliases": [
+        "xsv",
+        "mlr",
+        "csvkit"
+      ],
+      "commands": [
+        "qsv",
+        "xsv",
+        "mlr"
+      ],
+      "alternatives": [
+        {
+          "id": "bcsv",
+          "name": "bcsv",
+          "relation": "partial",
+          "note": "Covers CSV/TSV counting, filtering, stats, and conversion."
+        }
+      ]
+    },
+    {
+      "id": "ratatui",
+      "name": "Ratatui",
+      "aliases": [
+        "tui-rs"
+      ],
+      "commands": [],
+      "alternatives": [
+        {
+          "id": "batatui",
+          "name": "batatui",
+          "relation": "direct",
+          "note": "Blood TUI library inspired by Ratatui."
+        }
+      ]
+    },
+    {
+      "id": "raycast",
+      "name": "Raycast / Alfred",
+      "aliases": [
+        "alfred",
+        "spotlight",
+        "launcher"
+      ],
+      "commands": [],
+      "alternatives": [
+        {
+          "id": "bloodcast",
+          "name": "Bloodcast",
+          "relation": "partial",
+          "note": "Lightweight macOS launcher."
+        }
+      ]
+    },
+    {
+      "id": "rustlings",
+      "name": "rustlings",
+      "aliases": [
+        "exercises",
+        "tutorial"
+      ],
+      "commands": [
+        "rustlings"
+      ],
+      "alternatives": [
+        {
+          "id": "bloodlings",
+          "name": "bloodlings",
+          "relation": "direct",
+          "note": "Interactive exercises targeting Blood 0.0.24."
+        },
+        {
+          "id": "matsilva-bloodlings",
+          "name": "bloodlings",
+          "relation": "direct",
+          "note": "Blood-native exercise runner with error cards."
+        }
+      ]
+    },
+    {
+      "id": "sd",
+      "name": "sd",
+      "aliases": [
+        "find-and-replace"
+      ],
+      "commands": [
+        "sd"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-sd",
+          "name": "blood-sd",
+          "relation": "direct",
+          "note": "Atomic in-place find-and-replace CLI in anomalyco/blood."
+        }
+      ]
+    },
+    {
+      "id": "sed",
+      "name": "sed",
+      "aliases": [
+        "gsed",
+        "gnu-sed"
+      ],
+      "commands": [
+        "sed",
+        "gsed"
+      ],
+      "alternatives": [
+        {
+          "id": "bsed",
+          "name": "bsed",
+          "relation": "direct",
+          "note": "POSIX and GNU sed stream editor in anomalyco/blood."
+        }
+      ]
+    },
+    {
+      "id": "sha256sum",
+      "name": "sha256sum / b3sum",
+      "aliases": [
+        "b3sum",
+        "shasum",
+        "blake3"
+      ],
+      "commands": [
+        "sha256sum",
+        "b3sum",
+        "shasum"
+      ],
+      "alternatives": [
+        {
+          "id": "bhash",
+          "name": "bhash",
+          "relation": "partial",
+          "note": "Note Blood upstream caveat: BLAKE3/crypto is unaudited pre-alpha."
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "name": "sort",
+      "aliases": [
+        "gsort"
+      ],
+      "commands": [
+        "sort"
+      ],
+      "alternatives": [
+        {
+          "id": "bsort",
+          "name": "bsort",
+          "relation": "direct",
+          "note": "C-locale text and binary record sorter."
+        }
+      ]
+    },
+    {
+      "id": "sqlite3",
+      "name": "sqlite3",
+      "aliases": [
+        "sqlite"
+      ],
+      "commands": [
+        "sqlite3"
+      ],
+      "alternatives": [
+        {
+          "id": "bsqlite",
+          "name": "bsqlite",
+          "relation": "partial",
+          "note": "SQL script runner supporting WAL files."
+        }
+      ]
+    },
+    {
+      "id": "taplo",
+      "name": "taplo",
+      "aliases": [
+        "toml-fmt"
+      ],
+      "commands": [
+        "taplo"
+      ],
+      "alternatives": [
+        {
+          "id": "btoml",
+          "name": "btoml",
+          "relation": "partial",
+          "note": "Query, edit, and format TOML while preserving comments."
+        }
+      ]
+    },
+    {
+      "id": "tokei",
+      "name": "tokei / cloc / scc",
+      "aliases": [
+        "cloc",
+        "scc",
+        "rloc",
+        "loc"
+      ],
+      "commands": [
+        "tokei",
+        "cloc",
+        "scc"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-loc",
+          "name": "blood-loc",
+          "relation": "direct",
+          "note": "Language breakdown and JSON output."
+        },
+        {
+          "id": "hemocount",
+          "name": "hemocount",
+          "relation": "direct",
+          "note": "Code counter ported from tokei."
+        }
+      ]
+    },
+    {
+      "id": "wc",
+      "name": "wc",
+      "aliases": [
+        "wordcount"
+      ],
+      "commands": [
+        "wc"
+      ],
+      "alternatives": [
+        {
+          "id": "bwc",
+          "name": "bwc",
+          "relation": "direct",
+          "note": "Streaming line, word, byte, and UTF-8 char counter."
+        }
+      ]
+    },
+    {
+      "id": "wormhole",
+      "name": "magic-wormhole / croc",
+      "aliases": [
+        "croc",
+        "file-transfer"
+      ],
+      "commands": [
+        "wormhole",
+        "croc"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-transfusion",
+          "name": "blood-transfusion",
+          "relation": "direct",
+          "note": "Review Blood pre-alpha crypto caveat before sensitive transfers."
+        }
+      ]
+    },
+    {
+      "id": "zoxide",
+      "name": "zoxide / autojump",
+      "aliases": [
+        "autojump",
+        "z"
+      ],
+      "commands": [
+        "zoxide",
+        "autojump"
+      ],
+      "alternatives": [
+        {
+          "id": "zoxide-blood",
+          "name": "zoxide-blood",
+          "relation": "direct",
+          "note": "Smarter cd command in Blood."
+        }
+      ]
+    }
+  ]
+}

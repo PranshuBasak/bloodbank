@@ -1,0 +1,21 @@
+id = "blood-loc"
+name = "blood-loc"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/blood-loc"
+category = "development"
+kind = "application"
+description = "Code line counter with language breakdown and JSON output."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["blood-loc"]
+platforms = ["linux", "macos"]
+features = ["json-output", "pure-blood"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "tokei"
+relation = "direct"
+note = "Language breakdown and JSON output."

@@ -1,0 +1,19 @@
+id = "blooddisk"
+name = "blooddisk"
+repository = "https://github.com/TibixDev/blooddisk"
+category = "system"
+kind = "application"
+description = "A fast, native disk usage analyzer for Linux. Find large files and folders with an interactive treemap."
+license = ""
+stars = 5
+official = false
+gui = true
+platforms = ["linux"]
+features = ["gui"]
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "du"
+relation = "partial"
+note = "Native Linux disk usage analyzer."

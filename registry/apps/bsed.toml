@@ -1,0 +1,21 @@
+id = "bsed"
+name = "bsed"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bsed"
+category = "terminal"
+kind = "application"
+description = "POSIX and GNU sed stream editor."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bsed"]
+platforms = ["linux", "macos"]
+features = ["pure-blood", "streaming"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "sed"
+relation = "direct"
+note = "POSIX and GNU sed stream editor in anomalyco/blood."

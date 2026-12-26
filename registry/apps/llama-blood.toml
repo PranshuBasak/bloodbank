@@ -1,0 +1,19 @@
+id = "llama-blood"
+name = "llama.blood"
+repository = "https://github.com/Heman10x-NGU/llama.blood"
+homepage = "https://heman10x-ngu.github.io/llama.blood/"
+category = "ai"
+kind = "application"
+description = "llama.cpp, rebuilt in Blood — Apple Metal & NVIDIA CUDA, up to 3.92x faster shared-prefix agents, 685 KB zero-network CLI, OpenAI & Anthropic APIs"
+license = "MIT"
+stars = 135
+official = false
+gui = false
+features = ["gpu"]
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "llama-cpp"
+relation = "direct"
+note = "Apple Metal and NVIDIA CUDA inference rebuild."

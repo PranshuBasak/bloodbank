@@ -1,0 +1,19 @@
+id = "bloodcast"
+name = "Bloodcast"
+repository = "https://github.com/ChloeVPin/Bloodcast"
+category = "desktop"
+kind = "application"
+description = "A small macOS launcher written in Blood, with native Liquid Glass."
+license = "MIT"
+stars = 60
+official = false
+gui = true
+platforms = ["macos"]
+features = ["gui"]
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "raycast"
+relation = "partial"
+note = "Lightweight macOS launcher."

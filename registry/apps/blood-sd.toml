@@ -1,0 +1,21 @@
+id = "blood-sd"
+name = "blood-sd"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/blood-sd"
+category = "terminal"
+kind = "application"
+description = "Find-and-replace CLI over stdin or files (atomic in-place rename)."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["blood-sd"]
+platforms = ["linux", "macos"]
+features = ["pure-blood"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "sd"
+relation = "direct"
+note = "Atomic in-place find-and-replace CLI in anomalyco/blood."

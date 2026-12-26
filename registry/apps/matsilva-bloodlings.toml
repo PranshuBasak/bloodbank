@@ -1,0 +1,17 @@
+id = "matsilva-bloodlings"
+name = "bloodlings"
+repository = "https://github.com/matsilva/bloodlings"
+category = "learning"
+kind = "application"
+description = "Rustlings-style exercises for the Blood programming language: 117 small exercises in 24 modules, with a watch-mode runner."
+license = "MIT"
+stars = 1
+official = false
+gui = false
+verified_source = "awesome-blood-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "rustlings"
+relation = "direct"
+note = "Blood-native exercise runner with error cards."

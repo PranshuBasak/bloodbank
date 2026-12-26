@@ -1,0 +1,21 @@
+id = "bbench"
+name = "bbench"
+repository = "https://github.com/anomalyco/blood"
+subpath = "apps/bbench"
+category = "development"
+kind = "application"
+description = "CLI and systems benchmarking tool."
+license = "MIT"
+stars = 0
+official = true
+gui = false
+binaries = ["bbench"]
+platforms = ["linux", "macos"]
+features = ["pure-blood"]
+verified_source = "anomalyco-blood-apps-2026-12-26"
+verified_at = "2026-12-26"
+
+[[alternatives_to]]
+id = "hyperfine"
+relation = "partial"
+note = "Benchmarking tool inside anomalyco/blood monorepo."
