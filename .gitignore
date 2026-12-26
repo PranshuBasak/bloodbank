@@ -1,0 +1,21 @@
+# Blood compiler artifacts and cache
+.blood/
+build/
+dist/
+target/
+*.k2
+*.o
+*.out
+
+# Local state and staging
+.tmp/
+*.tmp
+__pycache__/
+*.pyc
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
