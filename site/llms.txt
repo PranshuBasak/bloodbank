@@ -19,6 +19,7 @@ Blood is early pre-alpha (v0.0.24 snapshot). Upstream warns that Blood's crypto 
 - `/api/v1/categories.json` - Category counts.
 - `/api/v1/orgs.json` - Verified organizations registry (e.g. `Anomaly`) and verification methods.
 - `/api/v1/rankings.json` - Rankings (`top_all_time`, `top_year`, `new_this_week`, `new_this_month`, `rising_week`, `rising_month`, `top_by_category`) built from live GitHub snapshots; monorepo sub-apps are never ranked by monorepo stars.
+- `/api/v1/history.json` - Daily star-history time series per standalone repo (append-only snapshots, never synthesized).
 - `/api/v1/security.json` - Governance ledger and pre-alpha crypto notice.
 - `/badge/apps.json` - Shields.io endpoint badge data.
 - `/badge.svg` - Compact static SVG badge.

@@ -9,7 +9,11 @@
       "id": "traylit",
       "name": "Traylit",
       "category": "desktop",
-      "stars": 0,
+      "stars": 1,
+      "blood_pct": 63.8,
+      "platforms": [
+        "windows"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "pranshubasak",
@@ -27,7 +31,9 @@
       "id": "bloodmotion",
       "name": "bloodmotion",
       "category": "desktop",
-      "stars": 111,
+      "stars": 112,
+      "blood_pct": 24.5,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "bikinmotion",
@@ -45,7 +51,9 @@
       "id": "blood-browser",
       "name": "blood-browser",
       "category": "ai",
-      "stars": 2921,
+      "stars": 2951,
+      "blood_pct": 85.7,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "context-dot-dev",
@@ -63,7 +71,9 @@
       "id": "llama-blood",
       "name": "llama.blood",
       "category": "ai",
-      "stars": 207,
+      "stars": 209,
+      "blood_pct": 53.6,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "heman10x-ngu",
@@ -82,6 +92,10 @@
       "name": "clot",
       "category": "desktop",
       "stars": 131,
+      "blood_pct": 5.4,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "isthisben",
@@ -100,6 +114,10 @@
       "name": "Bloodcast",
       "category": "desktop",
       "stars": 70,
+      "blood_pct": 85.0,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "chloevpin",
@@ -118,6 +136,10 @@
       "name": "sap",
       "category": "development",
       "stars": 66,
+      "blood_pct": 95.3,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "rtzll",
@@ -136,6 +158,10 @@
       "name": "blooddisk",
       "category": "system",
       "stars": 8,
+      "blood_pct": 78.3,
+      "platforms": [
+        "linux"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "tibixdev",
@@ -154,6 +180,10 @@
       "name": "shinku",
       "category": "system",
       "stars": 0,
+      "blood_pct": 81.8,
+      "platforms": [
+        "windows"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "denizguzel",
@@ -172,6 +202,8 @@
       "name": "hemocount",
       "category": "development",
       "stars": 0,
+      "blood_pct": 92.5,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "drobson03",
@@ -190,6 +222,8 @@
       "name": "bq",
       "category": "data",
       "stars": 0,
+      "blood_pct": 92.5,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "maria-rcks",
@@ -208,6 +242,8 @@
       "name": "blood-just",
       "category": "development",
       "stars": 0,
+      "blood_pct": 99.4,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "adonm",
@@ -227,7 +263,11 @@
       "id": "traylit",
       "name": "Traylit",
       "category": "desktop",
-      "stars": 0,
+      "stars": 1,
+      "blood_pct": 63.8,
+      "platforms": [
+        "windows"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "pranshubasak",
@@ -245,7 +285,9 @@
       "id": "bloodmotion",
       "name": "bloodmotion",
       "category": "desktop",
-      "stars": 111,
+      "stars": 112,
+      "blood_pct": 24.5,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "bikinmotion",
@@ -263,7 +305,9 @@
       "id": "blood-browser",
       "name": "blood-browser",
       "category": "ai",
-      "stars": 2921,
+      "stars": 2951,
+      "blood_pct": 85.7,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "context-dot-dev",
@@ -281,7 +325,9 @@
       "id": "llama-blood",
       "name": "llama.blood",
       "category": "ai",
-      "stars": 207,
+      "stars": 209,
+      "blood_pct": 53.6,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "heman10x-ngu",
@@ -300,6 +346,10 @@
       "name": "clot",
       "category": "desktop",
       "stars": 131,
+      "blood_pct": 5.4,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "isthisben",
@@ -318,6 +368,10 @@
       "name": "Bloodcast",
       "category": "desktop",
       "stars": 70,
+      "blood_pct": 85.0,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "chloevpin",
@@ -336,6 +390,10 @@
       "name": "sap",
       "category": "development",
       "stars": 66,
+      "blood_pct": 95.3,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "rtzll",
@@ -354,6 +412,10 @@
       "name": "blooddisk",
       "category": "system",
       "stars": 8,
+      "blood_pct": 78.3,
+      "platforms": [
+        "linux"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "tibixdev",
@@ -372,6 +434,10 @@
       "name": "shinku",
       "category": "system",
       "stars": 0,
+      "blood_pct": 81.8,
+      "platforms": [
+        "windows"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "denizguzel",
@@ -390,6 +456,8 @@
       "name": "hemocount",
       "category": "development",
       "stars": 0,
+      "blood_pct": 92.5,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "drobson03",
@@ -408,6 +476,8 @@
       "name": "bq",
       "category": "data",
       "stars": 0,
+      "blood_pct": 92.5,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "maria-rcks",
@@ -426,6 +496,8 @@
       "name": "blood-just",
       "category": "development",
       "stars": 0,
+      "blood_pct": 99.4,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "adonm",
@@ -444,6 +516,8 @@
       "name": "bite",
       "category": "terminal",
       "stars": 0,
+      "blood_pct": 85.5,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "weskor",
@@ -461,7 +535,11 @@
       "id": "leech",
       "name": "leech",
       "category": "desktop",
-      "stars": 417,
+      "stars": 418,
+      "blood_pct": 77.1,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "cyriltovena",
@@ -480,6 +558,8 @@
       "name": "firecrawl-blood",
       "category": "server",
       "stars": 185,
+      "blood_pct": 94.3,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "kllymx",
@@ -498,6 +578,8 @@
       "name": "BloodDB",
       "category": "data",
       "stars": 118,
+      "blood_pct": 31.8,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "0xkernveil",
@@ -516,6 +598,8 @@
       "name": "batatui",
       "category": "library",
       "stars": 98,
+      "blood_pct": 87.0,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "orhun",
@@ -534,6 +618,8 @@
       "name": "bloodlings",
       "category": "learning",
       "stars": 9,
+      "blood_pct": 96.5,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "matsilva",
@@ -552,6 +638,8 @@
       "name": "bloodlings",
       "category": "learning",
       "stars": 6,
+      "blood_pct": 88.0,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "mcncl",
@@ -570,6 +658,8 @@
       "name": "burl",
       "category": "server",
       "stars": 3,
+      "blood_pct": 53.3,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "maria-rcks",
@@ -601,7 +691,9 @@
       "id": "blood-browser",
       "name": "blood-browser",
       "category": "ai",
-      "stars": 2921,
+      "stars": 2951,
+      "blood_pct": 85.7,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "context-dot-dev",
@@ -619,7 +711,11 @@
       "id": "leech",
       "name": "leech",
       "category": "desktop",
-      "stars": 417,
+      "stars": 418,
+      "blood_pct": 77.1,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "cyriltovena",
@@ -637,7 +733,9 @@
       "id": "llama-blood",
       "name": "llama.blood",
       "category": "ai",
-      "stars": 207,
+      "stars": 209,
+      "blood_pct": 53.6,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "heman10x-ngu",
@@ -656,6 +754,8 @@
       "name": "firecrawl-blood",
       "category": "server",
       "stars": 185,
+      "blood_pct": 94.3,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "kllymx",
@@ -674,6 +774,8 @@
       "name": "thorn",
       "category": "development",
       "stars": 143,
+      "blood_pct": 30.7,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "anomalyco",
@@ -692,6 +794,10 @@
       "name": "clot",
       "category": "desktop",
       "stars": 131,
+      "blood_pct": 5.4,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "isthisben",
@@ -710,6 +816,8 @@
       "name": "BloodDB",
       "category": "data",
       "stars": 118,
+      "blood_pct": 31.8,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "0xkernveil",
@@ -727,7 +835,9 @@
       "id": "bloodmotion",
       "name": "bloodmotion",
       "category": "desktop",
-      "stars": 111,
+      "stars": 112,
+      "blood_pct": 24.5,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "bikinmotion",
@@ -746,6 +856,8 @@
       "name": "batatui",
       "category": "library",
       "stars": 98,
+      "blood_pct": 87.0,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "orhun",
@@ -764,6 +876,8 @@
       "name": "thermite",
       "category": "system",
       "stars": 71,
+      "blood_pct": 60.7,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "anomalyco",
@@ -782,6 +896,10 @@
       "name": "Bloodcast",
       "category": "desktop",
       "stars": 70,
+      "blood_pct": 85.0,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "chloevpin",
@@ -800,6 +918,10 @@
       "name": "sap",
       "category": "development",
       "stars": 66,
+      "blood_pct": 95.3,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "rtzll",
@@ -818,6 +940,8 @@
       "name": "blood-transfusion",
       "category": "system",
       "stars": 50,
+      "blood_pct": 82.2,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "robzilla1738",
@@ -836,6 +960,8 @@
       "name": "bloodlings",
       "category": "learning",
       "stars": 9,
+      "blood_pct": 96.5,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "matsilva",
@@ -854,6 +980,10 @@
       "name": "blooddisk",
       "category": "system",
       "stars": 8,
+      "blood_pct": 78.3,
+      "platforms": [
+        "linux"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "tibixdev",
@@ -873,7 +1003,9 @@
       "id": "blood-browser",
       "name": "blood-browser",
       "category": "ai",
-      "stars": 2921,
+      "stars": 2951,
+      "blood_pct": 85.7,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "context-dot-dev",
@@ -891,7 +1023,11 @@
       "id": "leech",
       "name": "leech",
       "category": "desktop",
-      "stars": 417,
+      "stars": 418,
+      "blood_pct": 77.1,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "cyriltovena",
@@ -909,7 +1045,9 @@
       "id": "llama-blood",
       "name": "llama.blood",
       "category": "ai",
-      "stars": 207,
+      "stars": 209,
+      "blood_pct": 53.6,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "heman10x-ngu",
@@ -928,6 +1066,8 @@
       "name": "firecrawl-blood",
       "category": "server",
       "stars": 185,
+      "blood_pct": 94.3,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "kllymx",
@@ -946,6 +1086,8 @@
       "name": "thorn",
       "category": "development",
       "stars": 143,
+      "blood_pct": 30.7,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "anomalyco",
@@ -964,6 +1106,10 @@
       "name": "clot",
       "category": "desktop",
       "stars": 131,
+      "blood_pct": 5.4,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "isthisben",
@@ -982,6 +1128,8 @@
       "name": "BloodDB",
       "category": "data",
       "stars": 118,
+      "blood_pct": 31.8,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "0xkernveil",
@@ -999,7 +1147,9 @@
       "id": "bloodmotion",
       "name": "bloodmotion",
       "category": "desktop",
-      "stars": 111,
+      "stars": 112,
+      "blood_pct": 24.5,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "bikinmotion",
@@ -1018,6 +1168,8 @@
       "name": "batatui",
       "category": "library",
       "stars": 98,
+      "blood_pct": 87.0,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "orhun",
@@ -1036,6 +1188,8 @@
       "name": "thermite",
       "category": "system",
       "stars": 71,
+      "blood_pct": 60.7,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "anomalyco",
@@ -1054,6 +1208,10 @@
       "name": "Bloodcast",
       "category": "desktop",
       "stars": 70,
+      "blood_pct": 85.0,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "chloevpin",
@@ -1072,6 +1230,10 @@
       "name": "sap",
       "category": "development",
       "stars": 66,
+      "blood_pct": 95.3,
+      "platforms": [
+        "macos"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "rtzll",
@@ -1090,6 +1252,8 @@
       "name": "blood-transfusion",
       "category": "system",
       "stars": 50,
+      "blood_pct": 82.2,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "robzilla1738",
@@ -1108,6 +1272,8 @@
       "name": "bloodlings",
       "category": "learning",
       "stars": 9,
+      "blood_pct": 96.5,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "matsilva",
@@ -1126,6 +1292,10 @@
       "name": "blooddisk",
       "category": "system",
       "stars": 8,
+      "blood_pct": 78.3,
+      "platforms": [
+        "linux"
+      ],
       "is_monorepo_subpath": false,
       "org": {
         "id": "tibixdev",
@@ -1145,13 +1315,13 @@
       {
         "id": "blood-browser",
         "name": "blood-browser",
-        "stars": 2921,
+        "stars": 2951,
         "rank": 1
       },
       {
         "id": "llama-blood",
         "name": "llama.blood",
-        "stars": 207,
+        "stars": 209,
         "rank": 2
       }
     ],
@@ -1173,7 +1343,7 @@
       {
         "id": "leech",
         "name": "leech",
-        "stars": 417,
+        "stars": 418,
         "rank": 1
       },
       {
@@ -1185,7 +1355,7 @@
       {
         "id": "bloodmotion",
         "name": "bloodmotion",
-        "stars": 111,
+        "stars": 112,
         "rank": 3
       },
       {
@@ -1197,7 +1367,7 @@
       {
         "id": "traylit",
         "name": "Traylit",
-        "stars": 0,
+        "stars": 1,
         "rank": 5
       }
     ],
@@ -1334,6 +1504,8 @@
       "name": "thorn",
       "category": "development",
       "stars": 143,
+      "blood_pct": 30.7,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "anomalyco",
@@ -1352,6 +1524,8 @@
       "name": "thermite",
       "category": "system",
       "stars": 71,
+      "blood_pct": 60.7,
+      "platforms": [],
       "is_monorepo_subpath": false,
       "org": {
         "id": "anomalyco",
@@ -1370,6 +1544,11 @@
       "name": "bawk2",
       "category": "terminal",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1388,6 +1567,11 @@
       "name": "bbat",
       "category": "terminal",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1406,6 +1590,11 @@
       "name": "bbench",
       "category": "development",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1424,6 +1613,11 @@
       "name": "bcsv",
       "category": "data",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1442,6 +1636,11 @@
       "name": "bdiff",
       "category": "development",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1460,6 +1659,11 @@
       "name": "bdu",
       "category": "terminal",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1478,6 +1682,11 @@
       "name": "bfd",
       "category": "terminal",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1496,6 +1705,11 @@
       "name": "bfzf",
       "category": "terminal",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1514,6 +1728,11 @@
       "name": "bgrep",
       "category": "terminal",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1532,6 +1751,11 @@
       "name": "bhash",
       "category": "system",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1550,6 +1774,11 @@
       "name": "bjq",
       "category": "data",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1568,6 +1797,11 @@
       "name": "blood-loc",
       "category": "development",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1586,6 +1820,11 @@
       "name": "blood-sd",
       "category": "terminal",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1604,6 +1843,11 @@
       "name": "bmd",
       "category": "terminal",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1622,6 +1866,11 @@
       "name": "bpm",
       "category": "system",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1640,6 +1889,11 @@
       "name": "bproto",
       "category": "development",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1658,6 +1912,11 @@
       "name": "bsed",
       "category": "terminal",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1676,6 +1935,11 @@
       "name": "bsort",
       "category": "terminal",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1694,6 +1958,11 @@
       "name": "bsqlite",
       "category": "data",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1712,6 +1981,11 @@
       "name": "btoml",
       "category": "data",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",
@@ -1730,6 +2004,11 @@
       "name": "bwc",
       "category": "terminal",
       "stars": 0,
+      "blood_pct": 100.0,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
       "is_monorepo_subpath": true,
       "org": {
         "id": "anomalyco",

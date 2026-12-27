@@ -452,6 +452,30 @@ def validate_apps(
                 "kind": "community",
             }
 
+        raw_bstats = None
+        if is_monorepo_subpath:
+            sub_map = repo_metrics.get("subpaths") or {}
+            if isinstance(sub_map, dict):
+                raw_bstats = sub_map.get(subpath.strip("/"))
+        elif isinstance(repo_metrics.get("blood_stats"), dict):
+            raw_bstats = repo_metrics.get("blood_stats")
+        blood_pct = (
+            float(raw_bstats["blood_pct"])
+            if isinstance(raw_bstats, dict) and raw_bstats.get("blood_pct") is not None
+            else None
+        )
+        blood_files = (
+            int(raw_bstats.get("blood_files", 0))
+            if isinstance(raw_bstats, dict)
+            else None
+        )
+        code_files = (
+            int(raw_bstats.get("code_files", 0))
+            if isinstance(raw_bstats, dict)
+            else None
+        )
+        blood_method = "github-tree-source-bytes" if blood_pct is not None else ""
+
         page_url = f"{repo}/tree/dev/{subpath}" if subpath else repo
         apps.append(
             {
@@ -472,6 +496,10 @@ def validate_apps(
                 "monorepo_stars": monorepo_stars,
                 "stars_delta_7d": None,
                 "stars_delta_30d": None,
+                "blood_pct": blood_pct,
+                "blood_files": blood_files,
+                "code_files": code_files,
+                "blood_method": blood_method,
                 "official": bool(data.get("official", False)),
                 "org": org_summary,
                 "gui": bool(data.get("gui", False)),
@@ -659,6 +687,8 @@ def enrich_rankings(
             "name": a["name"],
             "category": a["category"],
             "stars": a["stars"],
+            "blood_pct": a["blood_pct"],
+            "platforms": a["platforms"],
             "is_monorepo_subpath": a["is_monorepo_subpath"],
             "org": a["org"],
             "added_at": a["added_at"],
@@ -797,6 +827,28 @@ def build_outputs(
         '<text x="95" y="14" font-weight="700">BloodBank</text></g></svg>\n'
     )
 
+    history_dates = [d.isoformat() for d, _ in history]
+    standalone_keys = sorted(
+        {a["repo_key"] for a in apps if not a["is_monorepo_subpath"]}
+    )
+    monorepo_keys = sorted({a["repo_key"] for a in apps if a["is_monorepo_subpath"]})
+    standalone_series = {
+        k: [repos.get(k) for _, repos in history] for k in standalone_keys
+    }
+    monorepo_series = {k: [repos.get(k) for _, repos in history] for k in monorepo_keys}
+    total_standalone_stars = [
+        sum(int(repos.get(k, 0)) for k in standalone_keys) for _, repos in history
+    ]
+    history_payload = {
+        "schema": 1,
+        "snapshot": snapshot,
+        "days": len(history_dates),
+        "dates": history_dates,
+        "total_standalone_stars": total_standalone_stars,
+        "standalone_repos": standalone_series,
+        "monorepo_repos": monorepo_series,
+    }
+
     outputs: dict[Path, str] = {
         API_DIR / "apps.json": dump({"schema": 1, "snapshot": snapshot, "items": apps}),
         API_DIR / "incumbents.json": dump(
@@ -817,6 +869,7 @@ def build_outputs(
                 **rankings,
             }
         ),
+        API_DIR / "history.json": dump(history_payload),
         API_DIR / "security.json": dump(
             {"schema": 1, "snapshot": snapshot, "policy": policy}
         ),
@@ -840,6 +893,7 @@ def build_outputs(
                     "categories": "./api/v1/categories.json",
                     "orgs": "./api/v1/orgs.json",
                     "rankings": "./api/v1/rankings.json",
+                    "history": "./api/v1/history.json",
                     "security": "./api/v1/security.json",
                 },
             }

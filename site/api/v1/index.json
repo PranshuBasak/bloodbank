@@ -17,6 +17,7 @@
     "categories": "./api/v1/categories.json",
     "orgs": "./api/v1/orgs.json",
     "rankings": "./api/v1/rankings.json",
+    "history": "./api/v1/history.json",
     "security": "./api/v1/security.json"
   }
 }

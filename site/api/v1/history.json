@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-27",
+  "days": 1,
+  "dates": [
+    "2026-12-27"
+  ],
+  "total_standalone_stars": [
+    4649
+  ],
+  "standalone_repos": {
+    "0xkernveil/blooddb": [
+      118
+    ],
+    "adonm/blood-just": [
+      0
+    ],
+    "anomalyco/thermite": [
+      71
+    ],
+    "anomalyco/thorn": [
+      143
+    ],
+    "ashaney/eda": [
+      0
+    ],
+    "bikinmotion/bloodmotion": [
+      112
+    ],
+    "chloevpin/bloodcast": [
+      70
+    ],
+    "context-dot-dev/blood-browser": [
+      2951
+    ],
+    "cyriltovena/leech": [
+      418
+    ],
+    "denizguzel/shinku": [
+      0
+    ],
+    "drobson03/hemocount": [
+      0
+    ],
+    "drobson03/hemodiff": [
+      0
+    ],
+    "heman10x-ngu/llama.blood": [
+      209
+    ],
+    "hyein-cbio/bless": [
+      0
+    ],
+    "isthisben/clot": [
+      131
+    ],
+    "kllymx/firecrawl-blood": [
+      185
+    ],
+    "maria-rcks/bq": [
+      0
+    ],
+    "maria-rcks/burl": [
+      3
+    ],
+    "matsilva/bloodlings": [
+      9
+    ],
+    "mcncl/bloodlings": [
+      6
+    ],
+    "oieduardorabelo/blood-dotenv": [
+      0
+    ],
+    "orhun/batatui": [
+      98
+    ],
+    "pranshubasak/traylit": [
+      1
+    ],
+    "robzilla1738/blood-transfusion": [
+      50
+    ],
+    "rtzll/sap": [
+      66
+    ],
+    "siemko/zoxide-blood": [
+      0
+    ],
+    "tibixdev/blooddisk": [
+      8
+    ],
+    "weskor/bite": [
+      0
+    ]
+  },
+  "monorepo_repos": {
+    "anomalyco/blood": [
+      15333
+    ]
+  }
+}

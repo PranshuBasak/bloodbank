@@ -25,15 +25,132 @@ METRICS_PATH = ROOT / "registry" / "metrics.json"
 HISTORY_DIR = ROOT / "registry" / "history"
 REPO_RE = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)$")
 
+# Source-code extensions measured when computing Blood % (GitHub Linguist does not index .blood yet).
+CODE_EXTS = {
+    ".blood",
+    ".rs",
+    ".go",
+    ".c",
+    ".h",
+    ".cc",
+    ".cpp",
+    ".cxx",
+    ".hpp",
+    ".hh",
+    ".zig",
+    ".py",
+    ".js",
+    ".jsx",
+    ".mjs",
+    ".cjs",
+    ".ts",
+    ".tsx",
+    ".mts",
+    ".cts",
+    ".css",
+    ".scss",
+    ".html",
+    ".sh",
+    ".bash",
+    ".zsh",
+    ".ps1",
+    ".bat",
+    ".cmd",
+    ".sql",
+    ".wgsl",
+    ".glsl",
+    ".swift",
+    ".kt",
+    ".kts",
+    ".java",
+    ".rb",
+    ".php",
+    ".lua",
+    ".nix",
+    ".pl",
+    ".r",
+    ".cs",
+    ".m",
+    ".mm",
+    ".dart",
+    ".scala",
+    ".ex",
+    ".exs",
+    ".hs",
+    ".ml",
+    ".mli",
+    ".svelte",
+    ".vue",
+    ".astro",
+    ".asm",
+    ".s",
+    ".ll",
+}
+IGNORED_PARTS = {
+    ".git",
+    "node_modules",
+    "vendor",
+    "dist",
+    "build",
+    "target",
+    ".next",
+    "out",
+    "__pycache__",
+}
 
-def unique_repos() -> list[str]:
-    repos: set[str] = set()
+
+def repo_targets() -> dict[str, set[str]]:
+    targets: dict[str, set[str]] = {}
     for path in sorted(APPS_DIR.glob("*.toml")):
         data = tomllib.loads(path.read_text(encoding="utf-8"))
         match = REPO_RE.match(str(data.get("repository", "")))
-        if match:
-            repos.add(match.group(1))
-    return sorted(repos, key=str.lower)
+        if not match:
+            continue
+        slug = match.group(1)
+        subpaths = targets.setdefault(slug, set())
+        sub = str(data.get("subpath") or "").strip().strip("/")
+        if sub:
+            subpaths.add(sub)
+    return dict(sorted(targets.items(), key=lambda kv: kv[0].lower()))
+
+
+def compute_blood_stats(tree_items: list[dict], prefix: str = "") -> dict:
+    norm_prefix = f"{prefix.strip('/')}/" if prefix.strip("/") else ""
+    blood_bytes = 0
+    code_bytes = 0
+    blood_files = 0
+    code_files = 0
+    for item in tree_items:
+        if item.get("type") != "blob":
+            continue
+        rel = str(item.get("path") or "")
+        if norm_prefix and not rel.startswith(norm_prefix):
+            continue
+        local_rel = rel[len(norm_prefix) :] if norm_prefix else rel
+        parts = local_rel.split("/")
+        if any(part in IGNORED_PARTS for part in parts[:-1]):
+            continue
+        name = parts[-1]
+        dot = name.rfind(".")
+        if dot <= 0:
+            continue
+        ext = name[dot:].lower()
+        if ext not in CODE_EXTS:
+            continue
+        size = int(item.get("size") or 0)
+        code_bytes += size
+        code_files += 1
+        if ext == ".blood":
+            blood_bytes += size
+            blood_files += 1
+    pct = round((blood_bytes / code_bytes) * 100.0, 1) if code_bytes > 0 else None
+    return {
+        "blood_pct": pct,
+        "blood_files": blood_files,
+        "code_files": code_files,
+        "blood_bytes": blood_bytes,
+        "code_bytes": code_bytes,
+    }
 
 
 def fetch_json_urllib(url: str, token: str | None) -> tuple[int, dict | list | None]:
@@ -131,6 +248,11 @@ def main() -> int:
         action="store_true",
         help="Skip fetching /releases/latest for each repository.",
     )
+    parser.add_argument(
+        "--skip-trees",
+        action="store_true",
+        help="Skip fetching recursive git trees for Blood source percentage.",
+    )
     args = parser.parse_args()
 
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", args.date):
@@ -138,7 +260,8 @@ def main() -> int:
         return 1
 
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or None
-    repos = unique_repos()
+    targets = repo_targets()
+    repos = list(targets.keys())
     existing: dict[str, dict] = {}
     if METRICS_PATH.exists():
         old = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
@@ -148,7 +271,7 @@ def main() -> int:
     out_repos: dict[str, dict] = {}
     failures: list[str] = []
 
-    for slug in repos:
+    for slug, subpaths in targets.items():
         key = slug.lower()
         code, data = fetch_json(
             f"https://api.github.com/repos/{slug}", token, args.http_client
@@ -181,7 +304,33 @@ def main() -> int:
             rel_tag = str(existing[key].get("latest_release_tag") or "")
             rel_at = str(existing[key].get("latest_release_at") or "")
 
-        out_repos[key] = {
+        default_branch = str(data.get("default_branch") or "main")
+        blood_stats = existing.get(key, {}).get("blood_stats")
+        subpath_stats = existing.get(key, {}).get("subpaths") or {}
+        tree_truncated = bool(existing.get(key, {}).get("tree_truncated", False))
+        if not args.skip_trees:
+            tcode, tdata = fetch_json(
+                f"https://api.github.com/repos/{slug}/git/trees/{default_branch}?recursive=1",
+                token,
+                args.http_client,
+            )
+            if (
+                tcode == 200
+                and isinstance(tdata, dict)
+                and isinstance(tdata.get("tree"), list)
+            ):
+                tree_truncated = bool(tdata.get("truncated", False))
+                tree_items = tdata["tree"]
+                blood_stats = compute_blood_stats(tree_items)
+                if subpaths:
+                    subpath_stats = {
+                        sub: compute_blood_stats(tree_items, sub)
+                        for sub in sorted(subpaths)
+                    }
+                else:
+                    subpath_stats = {}
+
+        entry: dict = {
             "repo": slug,
             "stars": int(data.get("stargazers_count") or 0),
             "forks": int(data.get("forks_count") or 0),
@@ -190,10 +339,16 @@ def main() -> int:
             "created_at": iso_date(data.get("created_at")),
             "pushed_at": iso_date(data.get("pushed_at")),
             "license": spdx,
-            "default_branch": str(data.get("default_branch") or "main"),
+            "default_branch": default_branch,
             "latest_release_tag": rel_tag,
             "latest_release_at": rel_at,
+            "tree_truncated": tree_truncated,
         }
+        if isinstance(blood_stats, dict):
+            entry["blood_stats"] = blood_stats
+        if subpath_stats:
+            entry["subpaths"] = subpath_stats
+        out_repos[key] = entry
 
     # Abort only if every repo failed (e.g. outage/rate limit); keep partial successes.
     if not out_repos or (len(failures) == len(repos)):
