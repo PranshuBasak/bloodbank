@@ -6,11 +6,11 @@
     "2026-12-27"
   ],
   "total_standalone_stars": [
-    4649
+    4669
   ],
   "standalone_repos": {
     "0xkernveil/blooddb": [
-      118
+      119
     ],
     "adonm/blood-just": [
       0
@@ -31,7 +31,7 @@
       70
     ],
     "context-dot-dev/blood-browser": [
-      2951
+      2967
     ],
     "cyriltovena/leech": [
       418
@@ -46,7 +46,7 @@
       0
     ],
     "heman10x-ngu/llama.blood": [
-      209
+      211
     ],
     "hyein-cbio/bless": [
       0
@@ -79,7 +79,7 @@
       1
     ],
     "robzilla1738/blood-transfusion": [
-      50
+      51
     ],
     "rtzll/sap": [
       66
@@ -96,7 +96,7 @@
   },
   "monorepo_repos": {
     "anomalyco/blood": [
-      15333
+      15369
     ]
   }
 }

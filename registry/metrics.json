@@ -5,7 +5,7 @@
   "repos": {
     "0xkernveil/blooddb": {
       "repo": "0xkernveil/BloodDB",
-      "stars": 118,
+      "stars": 119,
       "forks": 7,
       "open_issues": 0,
       "archived": false,
@@ -47,9 +47,9 @@
     },
     "anomalyco/blood": {
       "repo": "anomalyco/blood",
-      "stars": 15333,
-      "forks": 628,
-      "open_issues": 2873,
+      "stars": 15369,
+      "forks": 630,
+      "open_issues": 2875,
       "archived": false,
       "created_at": "2026-12-12",
       "pushed_at": "2026-12-27",
@@ -60,10 +60,10 @@
       "tree_truncated": false,
       "blood_stats": {
         "blood_pct": 95.9,
-        "blood_files": 6339,
-        "code_files": 6684,
-        "blood_bytes": 224286966,
-        "code_bytes": 233877644
+        "blood_files": 6342,
+        "code_files": 6687,
+        "blood_bytes": 224398739,
+        "code_bytes": 233993792
       },
       "subpaths": {
         "apps/bawk2": {
@@ -322,9 +322,9 @@
     },
     "context-dot-dev/blood-browser": {
       "repo": "context-dot-dev/blood-browser",
-      "stars": 2951,
-      "forks": 193,
-      "open_issues": 67,
+      "stars": 2967,
+      "forks": 195,
+      "open_issues": 68,
       "archived": false,
       "created_at": "2026-12-25",
       "pushed_at": "2026-12-27",
@@ -345,7 +345,7 @@
       "repo": "cyriltovena/leech",
       "stars": 418,
       "forks": 36,
-      "open_issues": 28,
+      "open_issues": 29,
       "archived": false,
       "created_at": "2026-12-23",
       "pushed_at": "2026-12-27",
@@ -376,11 +376,11 @@
       "latest_release_at": "2026-12-27",
       "tree_truncated": false,
       "blood_stats": {
-        "blood_pct": 81.8,
+        "blood_pct": 81.2,
         "blood_files": 122,
-        "code_files": 146,
+        "code_files": 158,
         "blood_bytes": 532642,
-        "code_bytes": 651291
+        "code_bytes": 656167
       }
     },
     "drobson03/hemocount": {
@@ -427,7 +427,7 @@
     },
     "heman10x-ngu/llama.blood": {
       "repo": "Heman10x-NGU/llama.blood",
-      "stars": 209,
+      "stars": 211,
       "forks": 25,
       "open_issues": 14,
       "archived": false,
@@ -658,7 +658,7 @@
     },
     "robzilla1738/blood-transfusion": {
       "repo": "robzilla1738/blood-transfusion",
-      "stars": 50,
+      "stars": 51,
       "forks": 5,
       "open_issues": 0,
       "archived": false,

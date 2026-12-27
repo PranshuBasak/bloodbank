@@ -51,7 +51,7 @@
       "id": "blood-browser",
       "name": "blood-browser",
       "category": "ai",
-      "stars": 2951,
+      "stars": 2967,
       "blood_pct": 85.7,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -71,7 +71,7 @@
       "id": "llama-blood",
       "name": "llama.blood",
       "category": "ai",
-      "stars": 209,
+      "stars": 211,
       "blood_pct": 53.6,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -180,7 +180,7 @@
       "name": "shinku",
       "category": "system",
       "stars": 0,
-      "blood_pct": 81.8,
+      "blood_pct": 81.2,
       "platforms": [
         "windows"
       ],
@@ -305,7 +305,7 @@
       "id": "blood-browser",
       "name": "blood-browser",
       "category": "ai",
-      "stars": 2951,
+      "stars": 2967,
       "blood_pct": 85.7,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -325,7 +325,7 @@
       "id": "llama-blood",
       "name": "llama.blood",
       "category": "ai",
-      "stars": 209,
+      "stars": 211,
       "blood_pct": 53.6,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -434,7 +434,7 @@
       "name": "shinku",
       "category": "system",
       "stars": 0,
-      "blood_pct": 81.8,
+      "blood_pct": 81.2,
       "platforms": [
         "windows"
       ],
@@ -577,7 +577,7 @@
       "id": "blooddb",
       "name": "BloodDB",
       "category": "data",
-      "stars": 118,
+      "stars": 119,
       "blood_pct": 31.8,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -691,7 +691,7 @@
       "id": "blood-browser",
       "name": "blood-browser",
       "category": "ai",
-      "stars": 2951,
+      "stars": 2967,
       "blood_pct": 85.7,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -733,7 +733,7 @@
       "id": "llama-blood",
       "name": "llama.blood",
       "category": "ai",
-      "stars": 209,
+      "stars": 211,
       "blood_pct": 53.6,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -815,7 +815,7 @@
       "id": "blooddb",
       "name": "BloodDB",
       "category": "data",
-      "stars": 118,
+      "stars": 119,
       "blood_pct": 31.8,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -939,7 +939,7 @@
       "id": "blood-transfusion",
       "name": "blood-transfusion",
       "category": "system",
-      "stars": 50,
+      "stars": 51,
       "blood_pct": 82.2,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -1003,7 +1003,7 @@
       "id": "blood-browser",
       "name": "blood-browser",
       "category": "ai",
-      "stars": 2951,
+      "stars": 2967,
       "blood_pct": 85.7,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -1045,7 +1045,7 @@
       "id": "llama-blood",
       "name": "llama.blood",
       "category": "ai",
-      "stars": 209,
+      "stars": 211,
       "blood_pct": 53.6,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -1127,7 +1127,7 @@
       "id": "blooddb",
       "name": "BloodDB",
       "category": "data",
-      "stars": 118,
+      "stars": 119,
       "blood_pct": 31.8,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -1251,7 +1251,7 @@
       "id": "blood-transfusion",
       "name": "blood-transfusion",
       "category": "system",
-      "stars": 50,
+      "stars": 51,
       "blood_pct": 82.2,
       "platforms": [],
       "is_monorepo_subpath": false,
@@ -1315,13 +1315,13 @@
       {
         "id": "blood-browser",
         "name": "blood-browser",
-        "stars": 2951,
+        "stars": 2967,
         "rank": 1
       },
       {
         "id": "llama-blood",
         "name": "llama.blood",
-        "stars": 209,
+        "stars": 211,
         "rank": 2
       }
     ],
@@ -1329,7 +1329,7 @@
       {
         "id": "blooddb",
         "name": "BloodDB",
-        "stars": 118,
+        "stars": 119,
         "rank": 1
       },
       {
@@ -1455,7 +1455,7 @@
       {
         "id": "blood-transfusion",
         "name": "blood-transfusion",
-        "stars": 50,
+        "stars": 51,
         "rank": 2
       },
       {
