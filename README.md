@@ -12,14 +12,14 @@
   <a href="https://github.com/pedrobrantes/bloodbank/actions/workflows/ci.yml"><img src="https://github.com/pedrobrantes/bloodbank/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/pedrobrantes/bloodbank/actions/workflows/pages.yml"><img src="https://github.com/pedrobrantes/bloodbank/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages"></a>
   <a href="https://github.com/pedrobrantes/bloodbank/releases"><img src="https://img.shields.io/github/v/release/pedrobrantes/bloodbank?include_prereleases&style=flat&labelColor=0A0A0A&color=DC1F3A" alt="Release"></a>
-  <a href="https://bloodbank.pedroherrique222.workers.dev/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fpedrobrantes.github.io%2Fbloodbank%2Fbadge%2Fapps.json&style=flat&labelColor=0A0A0A&color=DC1F3A" alt="Verified Blood Apps"></a>
+  <a href="https://pedrobrantes.github.io/bloodbank/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fpedrobrantes.github.io%2Fbloodbank%2Fbadge%2Fapps.json&style=flat&labelColor=0A0A0A&color=DC1F3A" alt="Verified Blood Apps"></a>
   <a href="https://github.com/anomalyco/blood"><img src="https://img.shields.io/badge/Blood-v0.0.24_pre--alpha-D1BC8C?style=flat&labelColor=0A0A0A" alt="Blood v0.0.24"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-F2F2F2?style=flat&labelColor=0A0A0A" alt="MIT License"></a>
 </p>
 
 <p align="center">
-  <a href="https://bloodbank.pedroherrique222.workers.dev/">Live (Cloudflare)</a> ·
-  <a href="https://pedrobrantes.github.io/bloodbank/">Mirror (GitHub Pages)</a> ·
+  <a href="https://pedrobrantes.github.io/bloodbank/">Live (GitHub Pages)</a> ·
+  <a href="https://bank.bloodpkgs.org/">bank.bloodpkgs.org (pending DNS PR)</a> ·
   <a href="https://pedrobrantes.github.io/bloodbank/llms.txt">llms.txt</a> ·
   <a href="./README.pt-BR.md">Portugues (BR)</a>
 </p>
@@ -53,7 +53,7 @@ flowchart LR
 
 ## Live Hosting Targets
 
-- Primary (Cloudflare Workers Static Assets, full HTTP security headers via `site/_headers`): `https://bloodbank.pedroherrique222.workers.dev/` (target custom domain `https://bank.bloodpkgs.org/` via PR to `infinitytmbots/packages.blood`)
+- Primary (Cloudflare Workers Static Assets, full HTTP security headers via `site/_headers`): target custom domain `https://bank.bloodpkgs.org/` (via PR to `infinitytmbots/packages.blood`)
 - Mirror (GitHub Pages, relative paths + `<meta>` CSP): `https://pedrobrantes.github.io/bloodbank/`
 - Deployment runbook: [docs/DEPLOY.md](./docs/DEPLOY.md)
 
