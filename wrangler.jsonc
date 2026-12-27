@@ -1,11 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "bloodbank",
+  "name": "bloodbank-api",
   "compatibility_date": "2026-11-23",
-  "observability": {
-    "enabled": true
-  },
-  "assets": {
-    "directory": "site"
-  }
+  "pages_build_output_dir": "site"
 }
