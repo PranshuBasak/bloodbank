@@ -746,6 +746,43 @@ body.is-locked {
 .bs-badge-img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
 .bs-badge-switch { display: inline-flex; gap: 4px; }
 
+/* Platform filter group, Blood % meter, and Star History chart */
+.bs-rail-group { display: flex; flex-direction: column; gap: 6px; }
+.bs-rail-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bs-ink-3);
+}
+.bs-blood-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--bs-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.bs-blood-svg { display: block; flex: none; }
+.bs-blood-track { fill: var(--bs-subtle); stroke: var(--bs-rule-soft); stroke-width: 1; }
+.bs-blood-fill { fill: var(--bs-accent); }
+.bs-star-history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bs-surface-2);
+  border: 1px solid var(--bs-rule-soft);
+  border-radius: 4px;
+}
+.bs-sh-svg { display: block; width: 100%; height: auto; }
+.bs-sh-grid { stroke: var(--bs-rule-soft); stroke-width: 1; stroke-dasharray: 3 3; }
+.bs-sh-area { fill: var(--bs-accent); fill-opacity: 0.14; }
+.bs-sh-line { fill: none; stroke: var(--bs-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bs-sh-dot { fill: var(--bs-accent); stroke: var(--bs-surface-2); stroke-width: 2; }
+.bs-sh-label { fill: var(--bs-ink-3); font-family: var(--bs-mono); font-size: 10.5px; }
+.bs-sh-val { fill: var(--bs-ink-1); font-family: var(--bs-mono); font-size: 12px; font-weight: 700; }
+
 .bs-btn {
   appearance: none;
   height: 32px;

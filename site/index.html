@@ -132,6 +132,10 @@
             <select id="category-select" class="bs-dd-native" aria-label="Filter by category">
               <option value="">All categories</option>
             </select>
+            <div class="bs-rail-group">
+              <span class="bs-rail-label">platform</span>
+              <div id="platform-chips" class="bs-chip-group" role="group" aria-label="Filter by platform"></div>
+            </div>
             <details class="bs-details">
               <summary>More filters</summary>
               <div class="bs-details-body">
@@ -180,6 +184,7 @@
               <button type="button" class="bs-tab" role="tab" aria-selected="true" data-chart="categories">categories</button>
               <button type="button" class="bs-tab" role="tab" aria-selected="false" data-chart="features">features</button>
               <button type="button" class="bs-tab" role="tab" aria-selected="false" data-chart="stars">stars</button>
+              <button type="button" class="bs-tab" role="tab" aria-selected="false" data-chart="history">star history</button>
               <button type="button" class="bs-tab" role="tab" aria-selected="false" data-chart="replacements">tools</button>
               <span class="bs-tab-indicator" aria-hidden="true"></span>
             </div>
@@ -314,6 +319,7 @@
               <a class="bs-btn" href="./api/v1/index.json">index.json</a>
               <a class="bs-btn" href="./api/v1/apps.json">apps.json</a>
               <a class="bs-btn" href="./api/v1/rankings.json">rankings.json</a>
+              <a class="bs-btn" href="./api/v1/history.json">history.json</a>
               <a class="bs-btn" href="./api/v1/orgs.json">orgs.json</a>
               <a class="bs-btn" href="./api/v1/incumbents.json">incumbents.json</a>
               <a class="bs-btn" href="./api/v1/features.json">features.json</a>
@@ -326,6 +332,7 @@
                 <option value="./llms.txt">llms.txt</option>
                 <option value="./api/v1/index.json">api/v1/index.json</option>
                 <option value="./api/v1/rankings.json">api/v1/rankings.json</option>
+                <option value="./api/v1/history.json">api/v1/history.json</option>
                 <option value="./api/v1/orgs.json">api/v1/orgs.json</option>
                 <option value="./api/v1/categories.json">api/v1/categories.json</option>
                 <option value="./api/v1/security.json">api/v1/security.json</option>

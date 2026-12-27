@@ -74,6 +74,14 @@
   var REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var dropdownRegistry = {};
 
+  var PLATFORM_LIST = [
+    ["linux", "Linux"],
+    ["macos", "macOS"],
+    ["windows", "Windows"],
+    ["android", "Android"],
+    ["ios", "iOS"]
+  ];
+
   var state = {
     apps: [],
     incumbents: [],
@@ -81,10 +89,12 @@
     categories: [],
     orgs: [],
     rankings: null,
+    history: null,
     snapshot: "",
     query: "",
     sort: "relevance",
     category: "",
+    platform: "",
     need: [],
     officialOnly: false,
     guiOnly: false,
@@ -393,6 +403,113 @@
     return Boolean(app && (app.is_monorepo_subpath || app.subpath));
   }
 
+  function makeBloodMeter(app) {
+    var wrap = el("div", { class: "bs-blood-meter" });
+    var pct = (typeof app.blood_pct === "number") ? Math.max(0, Math.min(100, app.blood_pct)) : null;
+    if (pct === null) {
+      wrap.appendChild(el("span", null, "Blood %: unknown"));
+      return wrap;
+    }
+    var ns = "http://www.w3.org/2000/svg";
+    var w = 68;
+    var h = 7;
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "bs-blood-svg");
+    svg.setAttribute("width", String(w));
+    svg.setAttribute("height", String(h));
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("aria-hidden", "true");
+    var track = document.createElementNS(ns, "rect");
+    track.setAttribute("class", "bs-blood-track");
+    track.setAttribute("x", "0.5");
+    track.setAttribute("y", "0.5");
+    track.setAttribute("width", String(w - 1));
+    track.setAttribute("height", String(h - 1));
+    track.setAttribute("rx", "2");
+    svg.appendChild(track);
+    var fill = document.createElementNS(ns, "rect");
+    fill.setAttribute("class", "bs-blood-fill");
+    fill.setAttribute("x", "0");
+    fill.setAttribute("y", "0");
+    fill.setAttribute("width", String(Math.max(2, Math.round((pct / 100) * w))));
+    fill.setAttribute("height", String(h));
+    fill.setAttribute("rx", "2");
+    svg.appendChild(fill);
+    wrap.appendChild(svg);
+    wrap.appendChild(el("span", null, "Blood " + pct.toFixed(1) + "%"));
+    return wrap;
+  }
+
+  function makeStarHistorySvg(dates, values, compact) {
+    var ns = "http://www.w3.org/2000/svg";
+    var W = compact ? 420 : 580;
+    var H = compact ? 112 : 196;
+    var padL = 48;
+    var padR = 20;
+    var padT = 18;
+    var padB = 26;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "bs-sh-svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "GitHub star history");
+
+    function sEl(tag, attrs, text) {
+      var node = document.createElementNS(ns, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) { node.setAttribute(k, String(attrs[k])); });
+      }
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    var pts = [];
+    for (var i = 0; i < dates.length; i++) {
+      if (typeof values[i] === "number") pts.push({ d: dates[i], v: values[i] });
+    }
+    if (!pts.length) {
+      svg.appendChild(sEl("text", { x: W / 2, y: H / 2, "text-anchor": "middle", class: "bs-sh-label" }, "No star snapshots yet."));
+      return svg;
+    }
+
+    for (var g = 0; g <= 2; g++) {
+      var gy = padT + (plotH * g) / 2;
+      svg.appendChild(sEl("line", { x1: padL, y1: gy, x2: W - padR, y2: gy, class: "bs-sh-grid" }));
+    }
+
+    if (pts.length === 1) {
+      var cx = padL + plotW / 2;
+      var cy = padT + plotH / 2;
+      svg.appendChild(sEl("circle", { cx: cx, cy: cy, r: 5, class: "bs-sh-dot" }));
+      svg.appendChild(sEl("text", { x: cx, y: cy - 12, "text-anchor": "middle", class: "bs-sh-val" }, pts[0].v.toLocaleString() + " ★"));
+      svg.appendChild(sEl("text", { x: cx, y: H - 8, "text-anchor": "middle", class: "bs-sh-label" }, pts[0].d + " (1st snapshot)"));
+      return svg;
+    }
+
+    var minV = pts[0].v;
+    var maxV = pts[0].v;
+    pts.forEach(function (p) { if (p.v < minV) minV = p.v; if (p.v > maxV) maxV = p.v; });
+    var span = Math.max(1, maxV - minV);
+    var coords = pts.map(function (p, idx) {
+      var x = padL + (plotW * idx) / (pts.length - 1);
+      var y = padT + plotH - ((p.v - minV) / span) * plotH;
+      return [x, y, p];
+    });
+    var lineD = coords.map(function (c, idx) { return (idx === 0 ? "M" : "L") + c[0].toFixed(1) + " " + c[1].toFixed(1); }).join(" ");
+    var areaD = lineD + " L" + coords[coords.length - 1][0].toFixed(1) + " " + (padT + plotH) + " L" + coords[0][0].toFixed(1) + " " + (padT + plotH) + " Z";
+    svg.appendChild(sEl("path", { d: areaD, class: "bs-sh-area" }));
+    svg.appendChild(sEl("path", { d: lineD, class: "bs-sh-line" }));
+    var last = coords[coords.length - 1];
+    svg.appendChild(sEl("circle", { cx: last[0].toFixed(1), cy: last[1].toFixed(1), r: 4.5, class: "bs-sh-dot" }));
+    svg.appendChild(sEl("text", { x: padL - 6, y: padT + 4, "text-anchor": "end", class: "bs-sh-label" }, maxV.toLocaleString()));
+    svg.appendChild(sEl("text", { x: padL - 6, y: padT + plotH + 3, "text-anchor": "end", class: "bs-sh-label" }, minV.toLocaleString()));
+    svg.appendChild(sEl("text", { x: padL, y: H - 8, "text-anchor": "start", class: "bs-sh-label" }, pts[0].d));
+    svg.appendChild(sEl("text", { x: W - padR, y: H - 8, "text-anchor": "end", class: "bs-sh-label" }, pts[pts.length - 1].d));
+    return svg;
+  }
+
   function siteOrigin() {
     return (window.location && window.location.origin && window.location.origin !== "null") ? window.location.origin : "https://bank.bloodpkgs.org";
   }
@@ -569,6 +686,22 @@
     var cap = document.getElementById("chart-caption");
     var tot = document.getElementById("chart-total");
     list.textContent = "";
+    if (state.activeChart === "history") {
+      var box = el("div", { class: "bs-star-history" });
+      if (state.history && state.history.dates && state.history.dates.length) {
+        box.appendChild(makeStarHistorySvg(state.history.dates, state.history.total_standalone_stars || [], false));
+        cap.textContent = state.history.days === 1
+          ? "1 daily snapshot recorded (" + state.history.dates[0] + "). Curve grows every 12h."
+          : "Combined stars across standalone repos (" + state.history.days + " days)";
+        tot.textContent = "monorepo excluded";
+      } else {
+        box.appendChild(el("p", { class: "bs-rail-note" }, "History unavailable."));
+        cap.textContent = "No snapshots";
+        tot.textContent = "";
+      }
+      list.appendChild(box);
+      return;
+    }
     var rows = [];
     if (state.activeChart === "categories") {
       rows = state.categories.slice().sort(function (a, b) { return b.apps - a.apps; }).map(function (c) {
@@ -726,6 +859,8 @@
       ["License", app.license || "None declared"],
       ["Stars", starsLabel],
       ["Ranking", rankLabel],
+      ["Blood %", typeof app.blood_pct === "number" ? (app.blood_pct.toFixed(1) + "% (" + app.blood_files + "/" + app.code_files + " files)") : "Unknown"],
+      ["Platforms", app.platforms && app.platforms.length ? app.platforms.join(", ") : "Unknown"],
       ["Release", app.latest_release_tag || (app.checksum_verified ? "SHA-256 pinned" : "No release tag")],
       ["Added", app.added_at || app.verified_at || "—"],
       ["Category", app.category]
@@ -736,6 +871,26 @@
       meta.appendChild(box);
     });
     body.appendChild(meta);
+    if (typeof app.blood_pct === "number") {
+      var bRow = el("div", { class: "bs-row-between" });
+      bRow.appendChild(makeBloodMeter(app));
+      bRow.appendChild(el("span", { class: "bs-rail-note" }, "Measured by source bytes (GitHub tree)"));
+      body.appendChild(bRow);
+    }
+
+    var shSec = el("div");
+    shSec.appendChild(el("h3", { class: "bs-drawer-section-title" }, "Star history"));
+    var shBox = el("div", { class: "bs-star-history" });
+    if (isMonorepoSubpath(app)) {
+      shBox.appendChild(el("span", { class: "bs-rail-note" }, "Monorepo sub-app: individual stars are not tracked separately from " + app.repo_key + "."));
+    } else if (state.history && state.history.dates && state.history.standalone_repos && state.history.standalone_repos[app.repo_key]) {
+      shBox.appendChild(makeStarHistorySvg(state.history.dates, state.history.standalone_repos[app.repo_key], true));
+      shBox.appendChild(el("span", { class: "bs-rail-note" }, state.history.days === 1 ? "First real snapshot saved; grows every 12h." : state.history.days + " daily snapshots."));
+    } else {
+      shBox.appendChild(el("span", { class: "bs-rail-note" }, "No star snapshots yet."));
+    }
+    shSec.appendChild(shBox);
+    body.appendChild(shSec);
 
     var actionRow = el("div", { class: "bs-badges" });
     actionRow.appendChild(el("a", { class: "bs-btn bs-btn-primary", href: app.url, target: "_blank", rel: "noopener noreferrer" }, "Open repository"));
@@ -878,6 +1033,7 @@
     var p = new URLSearchParams();
     if (state.query) p.set("q", state.query);
     if (state.category) p.set("cat", state.category);
+    if (state.platform) p.set("platform", state.platform);
     if (state.need.length) p.set("need", state.need.join(","));
     if (state.officialOnly) p.set("official", "1");
     if (state.guiOnly) p.set("gui", "1");
@@ -890,6 +1046,7 @@
       var p = new URLSearchParams(window.location.search);
       state.query = p.get("q") || "";
       state.category = p.get("cat") || "";
+      state.platform = p.get("platform") || "";
       state.need = p.get("need") ? p.get("need").split(",").filter(Boolean) : [];
       state.officialOnly = p.get("official") === "1";
       state.guiOnly = p.get("gui") === "1";
@@ -910,6 +1067,14 @@
       if (state.category && app.category !== state.category) return;
       if (state.officialOnly && !isVerifiedOrg(app)) return;
       if (state.guiOnly && !app.gui) return;
+      if (state.platform) {
+        var plats = app.platforms || [];
+        if (!plats.length) {
+          if (!state.includeUnknown) { unknownLeftOut += 1; return; }
+        } else if (plats.indexOf(state.platform) === -1) {
+          return;
+        }
+      }
       var sc = scoreApp(app, tokens, incMap);
       if (sc < 0) return;
       var hasAll = state.need.every(function (fid) { return app.features.indexOf(fid) !== -1; });
@@ -958,6 +1123,7 @@
       if (extra > 0) badges.appendChild(el("span", { class: "bs-badge" }, "+" + extra));
       if (row.missingClaim) badges.appendChild(el("span", { class: "bs-badge" }, "unknown"));
       card.appendChild(badges);
+      card.appendChild(makeBloodMeter(app));
 
       var foot = el("div", { class: "bs-card-foot" });
       foot.appendChild(el("span", null, isMonorepoSubpath(app) ? (app.license || "MIT") + " · monorepo" : (app.license || "—") + " · " + app.stars.toLocaleString() + " ★"));
@@ -990,6 +1156,28 @@
     state.categories.forEach(function (c) { sel.appendChild(el("option", { value: c.id }, c.id + " (" + c.apps + ")")); });
     sel.value = state.category;
     syncDropdown(sel);
+
+    var platWrap = document.getElementById("platform-chips");
+    if (platWrap) {
+      platWrap.textContent = "";
+      var allBtn = el("button", { type: "button", class: "bs-chip", "aria-pressed": !state.platform ? "true" : "false" }, "All");
+      allBtn.addEventListener("click", function () {
+        state.platform = "";
+        syncUrl(); renderFilterControls(); renderCatalog();
+      });
+      platWrap.appendChild(allBtn);
+      PLATFORM_LIST.forEach(function (pair) {
+        var pid = pair[0];
+        var label = pair[1];
+        var cnt = state.apps.filter(function (a) { return (a.platforms || []).indexOf(pid) !== -1; }).length;
+        var pbtn = el("button", { type: "button", class: "bs-chip", "aria-pressed": state.platform === pid ? "true" : "false" }, label + " (" + cnt + ")");
+        pbtn.addEventListener("click", function () {
+          state.platform = state.platform === pid ? "" : pid;
+          syncUrl(); renderFilterControls(); renderCatalog();
+        });
+        platWrap.appendChild(pbtn);
+      });
+    }
 
     var featWrap = document.getElementById("feature-chips");
     featWrap.textContent = "";
@@ -1044,6 +1232,8 @@
       ["License", function (a) { return a.license || "—"; }],
       ["Stars", function (a) { return isMonorepoSubpath(a) ? "Monorepo" : a.stars.toLocaleString(); }],
       ["Category rank", function (a) { return (!isMonorepoSubpath(a) && a.category_rank) ? ("#" + a.category_rank + " " + a.category) : "—"; }],
+      ["Blood %", function (a) { return typeof a.blood_pct === "number" ? a.blood_pct.toFixed(1) + "%" : "unknown"; }],
+      ["Platforms", function (a) { return a.platforms && a.platforms.length ? a.platforms.join(", ") : "unknown"; }],
       ["Checksum", function (a) { return a.checksum_verified ? "SHA-256 pinned" : "Unverified"; }],
       ["Replaces", function (a) { return a.replaces.map(function (r) { return r.id + " (" + r.relation + ")"; }).join(", ") || "—"; }]
     ].forEach(function (pair) {
@@ -1157,7 +1347,7 @@
     document.getElementById("gui-only").addEventListener("change", function (ev) { state.guiOnly = ev.target.checked; syncUrl(); renderCatalog(); });
     document.getElementById("include-unknown").addEventListener("change", function (ev) { state.includeUnknown = ev.target.checked; renderCatalog(); });
     document.getElementById("clear-filters").addEventListener("click", function () {
-      state.query = ""; state.sort = "relevance"; state.category = ""; state.need = [];
+      state.query = ""; state.sort = "relevance"; state.category = ""; state.platform = ""; state.need = [];
       state.officialOnly = false; state.guiOnly = false; state.includeUnknown = false;
       document.getElementById("search-input").value = "";
       document.getElementById("sort-select").value = "relevance";
@@ -1214,7 +1404,8 @@
       fetch("./api/v1/features.json").then(function (r) { return r.json(); }),
       fetch("./api/v1/categories.json").then(function (r) { return r.json(); }),
       fetch("./api/v1/orgs.json").then(function (r) { return r.json(); }),
-      fetch("./api/v1/rankings.json").then(function (r) { return r.json(); })
+      fetch("./api/v1/rankings.json").then(function (r) { return r.json(); }),
+      fetch("./api/v1/history.json").then(function (r) { return r.json(); })
     ]).then(function (res) {
       state.snapshot = res[0].snapshot || "";
       state.apps = res[0].items || [];
@@ -1223,6 +1414,7 @@
       state.categories = res[3].items || [];
       state.orgs = res[4].items || [];
       state.rankings = res[5] || null;
+      state.history = res[6] || null;
       renderKpis();
       renderRankings();
       renderChart();
