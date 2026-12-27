@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "snapshot": "2026-12-26",
+  "snapshot": "2026-12-27",
   "items": [
     {
       "id": "encrypted",
@@ -54,7 +54,7 @@
         "windowed"
       ],
       "description": "Runs as a native windowed graphical application.",
-      "apps": 5
+      "apps": 6
     },
     {
       "id": "json-output",
