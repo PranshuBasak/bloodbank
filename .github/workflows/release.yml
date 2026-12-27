@@ -45,8 +45,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
+          REPO: ${{ github.repository }}
         run: |
           gh release create "$TAG" dist/bloodbank-linux-x86_64 dist/SHA256SUMS \
+            --repo "$REPO" \
             --draft \
             --generate-notes \
             --title "BloodBank $TAG"
