@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://bank.bloodpkgs.org/">
+    <img src="./site/bloodbank-lockup.svg" alt="BLOOD [BANK]" width="460">
+  </a>
+</p>
+
 # BloodBank
 
 Loja de apps, CLI, catalogo estatico e futuro servidor MCP stdio local para software escrito em [Blood](https://github.com/anomalyco/blood).

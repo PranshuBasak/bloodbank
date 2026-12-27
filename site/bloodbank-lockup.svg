@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 769 168" width="769" height="168" role="img" aria-labelledby="title">
+  <title id="title">BLOOD [BANK]</title>
+  <defs>
+    <filter id="bs-ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025 0.0325" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <mask id="bs-bank-knockout">
+      <rect x="-52" y="-34" width="720" height="415.19" fill="#FFFFFF"/>
+      <text x="0" y="347.19" textLength="616" lengthAdjust="spacingAndGlyphs" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="404" fill="#000000">BANK</text>
+    </mask>
+  </defs>
+  <g fill="#DC1F3A" filter="url(#bs-ink)">
+    <svg x="24" y="24" width="84.17" height="120" viewBox="354 297.48 316 450.54">
+      <path d="M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z" fill="#DC1F3A"/>
+    </svg>
+    <svg x="132.17" y="24" width="335.25" height="120" viewBox="16.267 0 969.971 347.19" preserveAspectRatio="none">
+      <text x="0" y="347.19" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="404" fill="#DC1F3A">BLOOD</text>
+    </svg>
+    <svg x="496.22" y="12.25" width="248.86" height="143.5" viewBox="-52 -34 720 415.19" preserveAspectRatio="none">
+      <rect x="-52" y="-34" width="720" height="415.19" rx="4" fill="#DC1F3A" mask="url(#bs-bank-knockout)"/>
+    </svg>
+  </g>
+</svg>
