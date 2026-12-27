@@ -2,12 +2,14 @@
 /// Mirrors the declarative JSON schema emitted by `tools/build_registry.py` (`schema: 1`).
 namespace bloodbank_core
 
+@derive(Copy)
 pub enum Relation {
     Direct
     Partial
     Similar
 }
 
+@derive(Copy)
 pub enum FeatureState {
     Yes
     Partial

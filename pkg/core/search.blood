@@ -13,7 +13,7 @@ pub struct SearchQuery {
 
 pub fn empty_query(text: str) -> SearchQuery {
     SearchQuery {
-        text: text,
+        text: text.clone(),
         category: "",
         need_features: [],
         include_unknown: false,

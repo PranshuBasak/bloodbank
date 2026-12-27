@@ -7,12 +7,13 @@ Package {
     batches: [
         Batch {
             name: "core"
-            include: ["types.blood", "search.blood", "transfuse.blood"]
+            include: ["pkg/core/*.blood"]
+            exclude: ["pkg/core/*_tests.blood"]
         }
         Batch {
             name: "tests"
             marks: [.Test, .Leaf]
-            include: ["*_tests.blood"]
+            include: ["pkg/core/*_tests.blood"]
         }
     ]
 }
