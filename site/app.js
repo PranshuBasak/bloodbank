@@ -2,38 +2,7 @@
   "use strict";
 
   var THEME_KEY = "bloodbank:theme";
-  var THEME_COLORS = {
-    "suspense-dark": "#0B0E14",
-    "didatico-m3": "#FFFFFF",
-    espresso: "#14100E",
-    blood: "#0A0A0A"
-  };
-
-  var QUICKSTART = {
-    cli: {
-      text: "blood build bloodbank.main -o build/bloodbank\n./build/bloodbank search grep\n./build/bloodbank transfuse",
-      lines: [
-        [["tk-f", "blood"], ["", " build bloodbank.main -o build/bloodbank"]],
-        [["tk-f", "./build/bloodbank"], ["", " search "], ["tk-s", "grep"]],
-        [["tk-f", "./build/bloodbank"], ["", " transfuse"]]
-      ]
-    },
-    devenv: {
-      text: "cd ~/projects/bloodbank\ndirenv allow\ndevenv shell -- check",
-      lines: [
-        [["tk-f", "cd"], ["", " ~/projects/bloodbank"]],
-        [["tk-f", "direnv"], ["", " allow"]],
-        [["tk-f", "devenv"], ["", " shell -- "], ["tk-s", "check"]]
-      ]
-    },
-    registry: {
-      text: "python3 tools/build_registry.py --write\npython3 tools/build_registry.py --check",
-      lines: [
-        [["tk-f", "python3"], ["", " tools/build_registry.py "], ["tk-k", "--write"]],
-        [["tk-f", "python3"], ["", " tools/build_registry.py "], ["tk-k", "--check"]]
-      ]
-    }
-  };
+  var THEME_COLORS = { dark: "#0A0A0A", light: "#FAF8F6" };
 
   var EFFECTS_DECK = {
     pure: {
@@ -74,7 +43,7 @@
       fnLabel: "install (blocked)",
       wires: ["stdio"],
       caption: "Refuses unverified remote downloads (exit 1)",
-      raw: "\"install\" => { write_line(\"Refusing unverified remote install...\")?; 1 }",
+      raw: "\"install\" => { write_line(\"Refusing unverified remote install.\")?; 1 }",
       lines: [
         [["tk-s", "\"install\""], ["", " => "], ["tk-p", "{"]],
         [["", "    "], ["tk-f", "write_line"], ["tk-p", "("], ["tk-s", "\"Refusing unverified remote install.\""], ["tk-p", ")?"]],
@@ -92,6 +61,7 @@
   };
 
   var REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dropdownRegistry = {};
 
   var state = {
     apps: [],
@@ -108,10 +78,8 @@
     includeUnknown: false,
     compare: [],
     activeChart: "categories",
-    activeQs: "cli",
     activeFx: "pure",
     simSelected: ["grep", "fd", "jq", "du"],
-    rankQuery: "grep",
     inkStir: null
   };
 
@@ -154,6 +122,119 @@
     }
   }
 
+  /* Custom accessible dropdown replacing native OS select popups */
+  function closeAllDropdowns(exceptWrap) {
+    Object.keys(dropdownRegistry).forEach(function (id) {
+      var api = dropdownRegistry[id];
+      if (api.wrap !== exceptWrap) api.close();
+    });
+  }
+
+  function syncDropdown(selectEl) {
+    var api = dropdownRegistry[selectEl.id];
+    if (!api) return;
+    api.rebuild();
+  }
+
+  function enhanceSelect(selectEl) {
+    if (!selectEl || dropdownRegistry[selectEl.id]) return;
+    var wrap = el("div", { class: "bs-dd" });
+    selectEl.parentNode.insertBefore(wrap, selectEl);
+    wrap.appendChild(selectEl);
+
+    var trigger = el("button", {
+      type: "button",
+      class: "bs-dd-trigger",
+      "aria-haspopup": "listbox",
+      "aria-expanded": "false",
+      "aria-label": selectEl.getAttribute("aria-label") || "Select option"
+    });
+    var labelSpan = el("span", { class: "bs-dd-label" });
+    trigger.appendChild(labelSpan);
+    trigger.appendChild(el("span", { class: "bs-dd-caret", "aria-hidden": "true" }));
+
+    var menu = el("ul", { class: "bs-dd-menu", role: "listbox", hidden: "hidden" });
+    wrap.appendChild(trigger);
+    wrap.appendChild(menu);
+
+    function close() {
+      wrap.classList.remove("is-open");
+      trigger.setAttribute("aria-expanded", "false");
+      menu.hidden = true;
+    }
+
+    function open() {
+      closeAllDropdowns(wrap);
+      wrap.classList.add("is-open");
+      trigger.setAttribute("aria-expanded", "true");
+      menu.hidden = false;
+    }
+
+    function rebuild() {
+      menu.textContent = "";
+      var opts = Array.prototype.slice.call(selectEl.options);
+      var selected = opts.find(function (o) { return o.value === selectEl.value; }) || opts[0];
+      labelSpan.textContent = selected ? selected.textContent : "";
+
+      opts.forEach(function (opt) {
+        var li = el("li", {
+          class: "bs-dd-opt",
+          role: "option",
+          tabindex: "-1",
+          "data-value": opt.value,
+          "aria-selected": opt.value === selectEl.value ? "true" : "false"
+        }, opt.textContent);
+        li.addEventListener("click", function () {
+          selectEl.value = opt.value;
+          selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+          rebuild();
+          close();
+          trigger.focus();
+        });
+        menu.appendChild(li);
+      });
+    }
+
+    trigger.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (wrap.classList.contains("is-open")) close();
+      else open();
+    });
+
+    trigger.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowDown" || ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        open();
+        var first = menu.querySelector('[aria-selected="true"]') || menu.querySelector(".bs-dd-opt");
+        if (first) first.focus();
+      } else if (ev.key === "Escape") {
+        close();
+      }
+    });
+
+    menu.addEventListener("keydown", function (ev) {
+      var items = Array.prototype.slice.call(menu.querySelectorAll(".bs-dd-opt"));
+      var idx = items.indexOf(document.activeElement);
+      if (ev.key === "ArrowDown") {
+        ev.preventDefault();
+        items[(idx + 1) % items.length].focus();
+      } else if (ev.key === "ArrowUp") {
+        ev.preventDefault();
+        items[(idx - 1 + items.length) % items.length].focus();
+      } else if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        if (idx >= 0) items[idx].click();
+      } else if (ev.key === "Escape") {
+        ev.preventDefault();
+        close();
+        trigger.focus();
+      }
+    });
+
+    dropdownRegistry[selectEl.id] = { wrap: wrap, close: close, rebuild: rebuild };
+    rebuild();
+  }
+
   function moveIndicator(groupEl) {
     var active = groupEl.querySelector('[aria-selected="true"]');
     var bar = groupEl.querySelector(".bs-tab-indicator");
@@ -185,7 +266,7 @@
     }
 
     function readColor(name) {
-      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "rgba(239,35,60,0.24)";
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "rgba(220,31,58,0.24)";
     }
 
     function addRipple(x, y, strength) {
@@ -234,7 +315,7 @@
   }
 
   function applyTheme(name) {
-    if (!THEME_COLORS[name]) name = "suspense-dark";
+    if (name !== "light" && name !== "dark") name = "dark";
     document.documentElement.setAttribute("data-theme", name);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", THEME_COLORS[name]);
@@ -246,10 +327,10 @@
   }
 
   function initTheme() {
-    var saved = "suspense-dark";
+    var saved = "dark";
     try {
       var raw = localStorage.getItem(THEME_KEY);
-      if (raw && THEME_COLORS[raw]) saved = raw;
+      if (raw === "light" || raw === "dark") saved = raw;
     } catch (_) {}
     applyTheme(saved);
     Array.prototype.forEach.call(document.querySelectorAll("[data-set-theme]"), function (btn) {
@@ -289,37 +370,32 @@
     });
   }
 
-  function scoreBreakdown(app, tokens, incumbentMap) {
-    var b = { id: 0, rep: 0, feat: 0, meta: 0, total: 0, matched: true };
-    if (!tokens.length) {
-      b.meta = (app.official ? 10 : 0) + (app.stars > 0 ? 5 : 0);
-      b.total = b.meta;
-      return b;
-    }
+  function scoreApp(app, tokens, incumbentMap) {
+    if (!tokens.length) return (app.official ? 10 : 0) + (app.stars > 0 ? 5 : 0);
+    var total = 0;
     for (var i = 0; i < tokens.length; i++) {
       var tok = tokens[i];
-      var sId = 0, sRep = 0, sFeat = 0, sMeta = 0;
+      var s = 0;
       var id = app.id.toLowerCase();
       var name = app.name.toLowerCase();
-      if (id === tok || name === tok) sId += 100;
-      else if (id.indexOf(tok) !== -1 || name.indexOf(tok) !== -1) sId += 45;
+      if (id === tok || name === tok) s += 100;
+      else if (id.indexOf(tok) !== -1 || name.indexOf(tok) !== -1) s += 45;
       for (var r = 0; r < app.replaces.length; r++) {
         var repId = app.replaces[r].id.toLowerCase();
         var inc = incumbentMap[repId];
-        if (repId === tok) sRep += 80;
-        else if (repId.indexOf(tok) !== -1) sRep += 30;
-        else if (inc && inc.aliases.some(function (a) { return a.toLowerCase() === tok; })) sRep += 70;
+        if (repId === tok) s += 80;
+        else if (repId.indexOf(tok) !== -1) s += 30;
+        else if (inc && inc.aliases.some(function (a) { return a.toLowerCase() === tok; })) s += 70;
       }
-      if (app.category.toLowerCase() === tok) sMeta += 20;
-      if (app.description.toLowerCase().indexOf(tok) !== -1) sMeta += 15;
-      if (app.features.indexOf(tok) !== -1) sFeat += 25;
-      if (sId + sRep + sFeat + sMeta === 0) { b.matched = false; return b; }
-      b.id += sId; b.rep += sRep; b.feat += sFeat; b.meta += sMeta;
+      if (app.category.toLowerCase() === tok) s += 20;
+      if (app.description.toLowerCase().indexOf(tok) !== -1) s += 15;
+      if (app.features.indexOf(tok) !== -1) s += 25;
+      if (s === 0) return -1;
+      total += s;
     }
-    if (app.official) b.meta += 10;
-    if (app.stars > 0) b.meta += 5;
-    b.total = b.id + b.rep + b.feat + b.meta;
-    return b;
+    if (app.official) total += 10;
+    if (app.stars > 0) total += 5;
+    return total;
   }
 
   function renderChart() {
@@ -391,8 +467,6 @@
     var direct = 0, partial = 0;
     var results = document.getElementById("sim-results");
     results.textContent = "";
-    var cmdLines = [];
-
     state.simSelected.forEach(function (incId) {
       var inc = activeInc.find(function (i) { return i.id === incId; });
       if (!inc) return;
@@ -405,63 +479,13 @@
       results.appendChild(el("span", {
         class: best.relation === "direct" ? "bs-badge bs-badge-direct" : "bs-badge bs-badge-partial"
       }, inc.id + " -> " + best.id));
-      cmdLines.push("./build/bloodbank info " + best.id);
     });
 
     var total = direct + partial;
-    document.getElementById("sim-summary").textContent = total
-      ? direct + " direct · " + partial + " partial"
-      : "Select tools above.";
-    document.getElementById("sim-ratio-label").textContent = total
-      ? Math.round((direct / total) * 100) + "% direct"
-      : "";
+    document.getElementById("sim-summary").textContent = total ? direct + " direct · " + partial + " partial" : "Select tools above.";
+    document.getElementById("sim-ratio-label").textContent = total ? Math.round((direct / total) * 100) + "% direct" : "";
     document.getElementById("sim-bar-direct").style.width = total ? (direct / total) * 100 + "%" : "0%";
     document.getElementById("sim-bar-partial").style.width = total ? (partial / total) * 100 + "%" : "0%";
-    var cmdPre = document.getElementById("sim-cmd");
-    if (cmdLines.length) {
-      renderTokens(cmdPre, cmdLines.map(function (ln) {
-        var parts = ln.split(" ");
-        return [["tk-f", parts[0]], ["", " " + parts[1] + " "], ["tk-s", parts[2]]];
-      }));
-    } else {
-      renderTokens(cmdPre, [[["tk-c", "# no tools selected"]]]);
-    }
-    cmdPre.dataset.raw = cmdLines.join("\n") || "# no tools selected";
-  }
-
-  function renderRankingLab() {
-    var incMap = {};
-    state.incumbents.forEach(function (i) { incMap[i.id.toLowerCase()] = i; });
-    var tokens = state.rankQuery.trim().toLowerCase() ? state.rankQuery.trim().toLowerCase().split(/\s+/) : [];
-    var scored = [];
-    state.apps.forEach(function (app) {
-      var b = scoreBreakdown(app, tokens, incMap);
-      if (b.matched) scored.push({ app: app, b: b });
-    });
-    scored.sort(function (a, b) { return b.b.total - a.b.total || b.app.stars - a.app.stars; });
-    document.getElementById("rank-match-count").textContent = scored.length + " match" + (scored.length === 1 ? "" : "es");
-    var bars = document.getElementById("rank-bars");
-    bars.textContent = "";
-    var top = scored.slice(0, 6);
-    var max = top.reduce(function (m, x) { return Math.max(m, x.b.total); }, 1);
-    if (!top.length) {
-      bars.appendChild(el("p", { class: "bs-rail-note" }, "No match."));
-      return;
-    }
-    top.forEach(function (entry) {
-      var row = el("div", { class: "bs-stack-row" });
-      row.appendChild(el("span", { class: "bs-chart-label" }, entry.app.id));
-      var track = el("div", { class: "bs-stack-track" });
-      [["bs-seg-id", entry.b.id], ["bs-seg-rep", entry.b.rep], ["bs-seg-feat", entry.b.feat], ["bs-seg-meta", entry.b.meta]].forEach(function (s) {
-        if (s[1] <= 0) return;
-        var seg = el("div", { class: "bs-seg " + s[0] });
-        seg.style.width = ((s[1] / max) * 100) + "%";
-        track.appendChild(seg);
-      });
-      row.appendChild(track);
-      row.appendChild(el("span", { class: "bs-chart-val" }, String(entry.b.total)));
-      bars.appendChild(row);
-    });
   }
 
   function renderEffectsDeck() {
@@ -496,12 +520,7 @@
     app.features.forEach(function (f) { badges.appendChild(el("span", { class: "bs-badge bs-badge-info" }, f)); });
     body.appendChild(badges);
 
-    var linkRow = el("div", { class: "bs-badges" });
-    linkRow.appendChild(el("a", { class: "bs-btn", href: app.url, target: "_blank", rel: "noopener noreferrer" }, "Open repo"));
-    var copyInfo = el("button", { type: "button", class: "bs-copy-btn" }, "copy cli");
-    copyInfo.addEventListener("click", function () { copyText(copyInfo, "./build/bloodbank info " + app.id); });
-    linkRow.appendChild(copyInfo);
-    body.appendChild(linkRow);
+    body.appendChild(el("a", { class: "bs-btn", href: app.url, target: "_blank", rel: "noopener noreferrer" }, "Open repo"));
 
     var pre = el("pre", { class: "bs-source" });
     renderTokens(pre, [
@@ -581,11 +600,11 @@
       if (state.category && app.category !== state.category) return;
       if (state.officialOnly && !app.official) return;
       if (state.guiOnly && !app.gui) return;
-      var br = scoreBreakdown(app, tokens, incMap);
-      if (!br.matched) return;
+      var sc = scoreApp(app, tokens, incMap);
+      if (sc < 0) return;
       var hasAll = state.need.every(function (fid) { return app.features.indexOf(fid) !== -1; });
       if (!hasAll && !state.includeUnknown) { unknownLeftOut += 1; return; }
-      rows.push({ app: app, score: br.total, missingClaim: !hasAll });
+      rows.push({ app: app, score: sc, missingClaim: !hasAll });
     });
 
     rows.sort(function (a, b) {
@@ -600,10 +619,8 @@
 
     var grid = document.getElementById("apps-grid");
     grid.textContent = "";
-    if (!rows.length) {
-      grid.appendChild(el("p", { class: "bs-rail-note" }, "No matching apps."));
-      return;
-    }
+    if (!rows.length) { grid.appendChild(el("p", { class: "bs-rail-note" }, "No matching apps.")); return; }
+
     rows.forEach(function (row) {
       var app = row.app;
       var card = el("article", { class: "bs-card" });
@@ -656,6 +673,7 @@
     sel.appendChild(el("option", { value: "" }, "All categories (" + state.apps.length + ")"));
     state.categories.forEach(function (c) { sel.appendChild(el("option", { value: c.id }, c.id + " (" + c.apps + ")")); });
     sel.value = state.category;
+    syncDropdown(sel);
 
     var featWrap = document.getElementById("feature-chips");
     featWrap.textContent = "";
@@ -683,11 +701,7 @@
   function showCompareTable() {
     var panel = document.getElementById("compare-panel");
     panel.textContent = "";
-    if (state.compare.length < 2) {
-      panel.hidden = false;
-      panel.appendChild(el("p", { class: "bs-rail-note" }, "Pick at least 2 apps."));
-      return;
-    }
+    if (state.compare.length < 2) { panel.hidden = false; panel.appendChild(el("p", { class: "bs-rail-note" }, "Pick at least 2 apps.")); return; }
     var selected = state.compare.map(function (id) { return state.apps.find(function (a) { return a.id === id; }); }).filter(Boolean);
     var featIds = [];
     selected.forEach(function (a) { a.features.forEach(function (f) { if (featIds.indexOf(f) === -1) featIds.push(f); }); });
@@ -727,20 +741,12 @@
     var pre = document.getElementById("data-preview");
     pre.textContent = "Loading...";
     fetch(url).then(function (r) { return r.text(); }).then(function (txt) {
-      pre.textContent = txt.length > 2000 ? txt.slice(0, 2000) + "\n... (truncated)" : txt;
+      pre.textContent = txt.length > 2200 ? txt.slice(0, 2200) + "\n... (truncated)" : txt;
       pre.dataset.raw = txt;
     }).catch(function () { pre.textContent = "Failed to load."; });
   }
 
   function bindTabs() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-qs]"), function (btn) {
-      btn.addEventListener("click", function () {
-        state.activeQs = btn.getAttribute("data-qs");
-        Array.prototype.forEach.call(btn.parentElement.querySelectorAll("[data-qs]"), function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
-        renderTokens(document.getElementById("qs-code"), QUICKSTART[state.activeQs].lines);
-        moveIndicator(btn.parentElement);
-      });
-    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-chart]"), function (btn) {
       btn.addEventListener("click", function () {
         state.activeChart = btn.getAttribute("data-chart");
@@ -760,8 +766,6 @@
   }
 
   function bindControls() {
-    document.getElementById("qs-copy").addEventListener("click", function () { copyText(this, QUICKSTART[state.activeQs].text); });
-    document.getElementById("sim-copy").addEventListener("click", function () { copyText(this, document.getElementById("sim-cmd").dataset.raw || ""); });
     document.getElementById("fx-copy").addEventListener("click", function () { copyText(this, EFFECTS_DECK[state.activeFx].raw); });
     document.getElementById("data-copy").addEventListener("click", function () { copyText(this, document.getElementById("data-preview").dataset.raw || ""); });
     document.getElementById("data-select").addEventListener("change", function (ev) { loadDataPreview(ev.target.value); });
@@ -772,8 +776,8 @@
         renderTransfuseSim();
       }
       ev.target.value = "";
+      syncDropdown(ev.target);
     });
-    document.getElementById("rank-input").addEventListener("input", function (ev) { state.rankQuery = ev.target.value; renderRankingLab(); });
     document.getElementById("search-input").addEventListener("input", function (ev) { state.query = ev.target.value; syncUrl(); renderCatalog(); });
     document.getElementById("sort-select").addEventListener("change", function (ev) { state.sort = ev.target.value; renderCatalog(); });
     document.getElementById("category-select").addEventListener("change", function (ev) { state.category = ev.target.value; syncUrl(); renderCatalog(); });
@@ -785,6 +789,7 @@
       state.officialOnly = false; state.guiOnly = false; state.includeUnknown = false;
       document.getElementById("search-input").value = "";
       document.getElementById("sort-select").value = "relevance";
+      syncDropdown(document.getElementById("sort-select"));
       document.getElementById("official-only").checked = false;
       document.getElementById("gui-only").checked = false;
       document.getElementById("include-unknown").checked = false;
@@ -794,7 +799,8 @@
     document.getElementById("compare-clear").addEventListener("click", function () { state.compare = []; renderCompare(); renderCatalog(); });
     document.getElementById("drawer-close").addEventListener("click", closeInspector);
     document.getElementById("drawer-backdrop").addEventListener("click", function (ev) { if (ev.target.id === "drawer-backdrop") closeInspector(); });
-    window.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeInspector(); });
+    document.addEventListener("click", function () { closeAllDropdowns(null); });
+    window.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { closeInspector(); closeAllDropdowns(null); } });
     window.addEventListener("resize", refreshAllIndicators);
   }
 
@@ -810,22 +816,21 @@
         if (map[e.target.id]) map[e.target.id].setAttribute("aria-current", "true");
       });
     }, { rootMargin: "-25% 0px -65% 0px" });
-    Object.keys(map).forEach(function (id) {
-      var node = document.getElementById(id);
-      if (node) io.observe(node);
-    });
+    Object.keys(map).forEach(function (id) { var node = document.getElementById(id); if (node) io.observe(node); });
   }
 
   function boot() {
     initTheme();
     initInkCanvas();
     restoreUrl();
+    ["category-select", "sort-select", "sim-preset", "data-select"].forEach(function (id) {
+      enhanceSelect(document.getElementById(id));
+    });
     bindTabs();
     bindControls();
     initScrollSpy();
-    renderTokens(document.getElementById("qs-code"), QUICKSTART.cli.lines);
     renderEffectsDeck();
-    loadDataPreview("./api/v1/index.json");
+    loadDataPreview("./llms.txt");
     refreshAllIndicators();
 
     Promise.all([
@@ -842,7 +847,6 @@
       renderKpis();
       renderChart();
       renderTransfuseSim();
-      renderRankingLab();
       renderFilterControls();
       renderCatalog();
       renderCompare();

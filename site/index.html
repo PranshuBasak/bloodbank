@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="suspense-dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="theme-color" content="#0B0E14">
+  <meta name="theme-color" content="#0A0A0A">
   <title>BLOOD [BANK] — Blood Apps Catalog</title>
-  <meta name="description" content="Open catalog and CLI for apps written in Blood.">
+  <meta name="description" content="Open catalog of apps written in Blood, with static JSON APIs and llms.txt for agents.">
   <script src="./theme.js"></script>
   <link rel="stylesheet" href="./blood-sheet.css">
 </head>
@@ -36,18 +36,17 @@
 
     <div class="blood-sheet">
       <div class="bs-nav-wrap">
-        <nav class="bs-topbar" aria-label="Navigation and palette">
+        <nav class="bs-topbar" aria-label="Navigation and theme">
           <div class="bs-nav-links">
             <a href="#catalog">apps</a>
             <a href="#pulse">stats</a>
             <a href="#transfuse">replace</a>
             <a href="#effects">how it works</a>
+            <a href="#agents">for agents</a>
           </div>
-          <div class="bs-theme-switch" role="group" aria-label="Palette preset">
-            <button type="button" data-set-theme="suspense-dark" aria-pressed="true">suspense</button>
-            <button type="button" data-set-theme="didatico-m3" aria-pressed="false">didatico</button>
-            <button type="button" data-set-theme="espresso" aria-pressed="false">espresso</button>
-            <button type="button" data-set-theme="blood" aria-pressed="false">blood</button>
+          <div class="bs-theme-switch" role="group" aria-label="Theme">
+            <button type="button" data-set-theme="dark" aria-pressed="true">dark</button>
+            <button type="button" data-set-theme="light" aria-pressed="false">light</button>
           </div>
         </nav>
       </div>
@@ -83,19 +82,6 @@
 
           <div id="kpi-grid" class="bs-kpi-grid" aria-live="polite"></div>
 
-          <div class="bs-install-box" aria-label="Quickstart commands">
-            <div class="bs-install-head">
-              <div class="bs-tabs" role="tablist" data-tab-group="quickstart">
-                <button type="button" class="bs-tab" role="tab" aria-selected="true" data-qs="cli">cli</button>
-                <button type="button" class="bs-tab" role="tab" aria-selected="false" data-qs="devenv">devenv</button>
-                <button type="button" class="bs-tab" role="tab" aria-selected="false" data-qs="registry">registry</button>
-                <span class="bs-tab-indicator" aria-hidden="true"></span>
-              </div>
-              <button id="qs-copy" type="button" class="bs-copy-btn">copy</button>
-            </div>
-            <pre id="qs-code" class="bs-source"></pre>
-          </div>
-
           <p class="bs-hero-note">
             <strong>Pre-alpha (v0.0.24):</strong> Blood crypto and TLS are unaudited. Search runs locally with zero tracking.
           </p>
@@ -104,8 +90,8 @@
         <section id="catalog" class="bs-band" aria-label="Application catalog">
           <aside class="bs-rail">
             <h2>apps</h2>
-            <p>Browse verified Blood apps. Unknown features stay marked unknown.</p>
-            <select id="category-select" class="bs-select" aria-label="Filter by category">
+            <p>Verified Blood apps. Unknown features stay marked unknown.</p>
+            <select id="category-select" class="bs-dd-native" aria-label="Filter by category">
               <option value="">All categories</option>
             </select>
             <details class="bs-details">
@@ -132,7 +118,7 @@
           <div class="bs-body">
             <div class="bs-search-shell">
               <input id="search-input" class="bs-search-input" type="search" placeholder="Search apps or tools (grep, jq, du, diff)..." autocomplete="off" aria-label="Search Blood apps">
-              <select id="sort-select" class="bs-select" aria-label="Sort apps">
+              <select id="sort-select" class="bs-dd-native" aria-label="Sort apps">
                 <option value="relevance">Relevance</option>
                 <option value="stars">GitHub stars</option>
                 <option value="name">Name (A-Z)</option>
@@ -157,7 +143,7 @@
         <section id="pulse" class="bs-band" aria-label="Catalog stats">
           <aside class="bs-rail">
             <h2>stats</h2>
-            <p>Live counts from the registry snapshot.</p>
+            <p>Live counts from the catalog snapshot.</p>
           </aside>
           <div class="bs-body">
             <div class="bs-tabs" role="tablist" data-tab-group="charts">
@@ -180,8 +166,8 @@
         <section id="transfuse" class="bs-band" aria-label="Tool replacement simulator">
           <aside class="bs-rail">
             <h2>replace tools</h2>
-            <p>Pick tools you already use to find Blood equivalents.</p>
-            <select id="sim-preset" class="bs-select" aria-label="Select tool preset">
+            <p>Pick tools you use to find Blood equivalents.</p>
+            <select id="sim-preset" class="bs-dd-native" aria-label="Select tool preset">
               <option value="">Choose a preset...</option>
               <option value="unix">Unix core</option>
               <option value="rust">Modern CLI</option>
@@ -203,16 +189,6 @@
                 </div>
               </div>
               <div id="sim-results" class="bs-badges"></div>
-              <details class="bs-details">
-                <summary>Generated CLI commands</summary>
-                <div class="bs-details-body">
-                  <div class="bs-row-between">
-                    <span class="bs-rail-note">Run locally with ./build/bloodbank</span>
-                    <button id="sim-copy" type="button" class="bs-copy-btn">copy</button>
-                  </div>
-                  <pre id="sim-cmd" class="bs-source"></pre>
-                </div>
-              </details>
             </div>
           </div>
         </section>
@@ -220,7 +196,7 @@
         <section id="effects" class="bs-band" aria-label="How BloodBank works">
           <aside class="bs-rail">
             <h2>how it works</h2>
-            <p>Built in Blood with explicit capabilities and open JSON data.</p>
+            <p>Built in Blood with explicit capabilities.</p>
           </aside>
           <div class="bs-body">
             <div class="bs-tabs" role="tablist" data-tab-group="effects">
@@ -263,53 +239,47 @@
               </div>
               <pre id="fx-code" class="bs-source"></pre>
             </div>
+          </div>
+        </section>
 
-            <details class="bs-details">
-              <summary>Live ranking simulator</summary>
-              <div class="bs-details-body">
-                <div class="bs-search-shell bs-search-shell-auto">
-                  <input id="rank-input" class="bs-search-input" type="search" value="grep" placeholder="Try: grep, jq, du, simd..." aria-label="Ranking query">
-                  <span id="rank-match-count" class="bs-badge">0 matches</span>
-                </div>
-                <div class="bs-legend">
-                  <span class="bs-legend-item"><span class="bs-legend-dot bs-seg-id"></span>id/name</span>
-                  <span class="bs-legend-item"><span class="bs-legend-dot bs-seg-rep"></span>replaces</span>
-                  <span class="bs-legend-item"><span class="bs-legend-dot bs-seg-feat"></span>feature</span>
-                  <span class="bs-legend-item"><span class="bs-legend-dot bs-seg-meta"></span>meta</span>
-                </div>
-                <div id="rank-bars" class="bs-chart-list" aria-live="polite"></div>
-              </div>
-            </details>
-
-            <details class="bs-details">
-              <summary>Open JSON data &amp; badge</summary>
-              <div class="bs-details-body">
-                <div class="bs-data-controls">
-                  <select id="data-select" class="bs-select" aria-label="Preview JSON endpoint">
-                    <option value="./api/v1/index.json">api/v1/index.json</option>
-                    <option value="./api/v1/categories.json">api/v1/categories.json</option>
-                    <option value="./api/v1/security.json">api/v1/security.json</option>
-                    <option value="./api/v1/features.json">api/v1/features.json</option>
-                    <option value="./api/v1/incumbents.json">api/v1/incumbents.json</option>
-                    <option value="./badge/apps.json">badge/apps.json</option>
-                  </select>
-                  <a id="data-raw-link" class="bs-btn" href="./api/v1/index.json">Open raw</a>
-                  <button id="data-copy" type="button" class="bs-copy-btn">copy</button>
-                </div>
-                <pre id="data-preview" class="bs-source"></pre>
-                <div class="bs-row-between">
-                  <span class="bs-rail-note">README badge</span>
-                  <img src="./badge.svg" alt="Listed on BloodBank badge" width="132" height="20">
-                </div>
-              </div>
-            </details>
+        <section id="agents" class="bs-band" aria-label="For AI agents and APIs">
+          <aside class="bs-rail">
+            <h2>for agents</h2>
+            <p>Static JSON APIs and <code>llms.txt</code>. No keys, no rate limits, schema 1.</p>
+            <img src="./badge.svg" alt="Listed on BloodBank badge" width="132" height="20">
+          </aside>
+          <div class="bs-body">
+            <div class="bs-badges">
+              <a class="bs-btn" href="./llms.txt">llms.txt</a>
+              <a class="bs-btn" href="./api/v1/index.json">index.json</a>
+              <a class="bs-btn" href="./api/v1/apps.json">apps.json</a>
+              <a class="bs-btn" href="./api/v1/incumbents.json">incumbents.json</a>
+              <a class="bs-btn" href="./api/v1/features.json">features.json</a>
+              <a class="bs-btn" href="./api/v1/categories.json">categories.json</a>
+              <a class="bs-btn" href="./api/v1/security.json">security.json</a>
+              <a class="bs-btn" href="./badge/apps.json">badge/apps.json</a>
+            </div>
+            <div class="bs-data-controls">
+              <select id="data-select" class="bs-dd-native" aria-label="Preview endpoint">
+                <option value="./llms.txt">llms.txt</option>
+                <option value="./api/v1/index.json">api/v1/index.json</option>
+                <option value="./api/v1/categories.json">api/v1/categories.json</option>
+                <option value="./api/v1/security.json">api/v1/security.json</option>
+                <option value="./api/v1/features.json">api/v1/features.json</option>
+                <option value="./api/v1/incumbents.json">api/v1/incumbents.json</option>
+                <option value="./badge/apps.json">badge/apps.json</option>
+              </select>
+              <a id="data-raw-link" class="bs-btn" href="./llms.txt">Open raw</a>
+              <button id="data-copy" type="button" class="bs-copy-btn">copy</button>
+            </div>
+            <pre id="data-preview" class="bs-source"></pre>
           </div>
         </section>
       </main>
 
       <footer class="bs-footer">
         <span>BloodBank · layout adapted from <a href="https://blood-lang.org/">blood-lang.org</a></span>
-        <span>Independent project. Not affiliated with Anomaly or Rustyard.</span>
+        <span>Independent project. Not affiliated with Anomaly.</span>
       </footer>
     </div>
   </div>

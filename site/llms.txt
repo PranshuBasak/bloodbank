@@ -1,0 +1,35 @@
+# BloodBank
+
+> Open-source app catalog and CLI for software written in Blood (https://github.com/anomalyco/blood).
+
+Blood is early pre-alpha (v0.0.24 snapshot). Upstream warns that Blood's crypto and TLS packages are unaudited and not for production.
+
+## Core Principles
+
+- Catalog entries are declarative TOML manifests (no scripts or shell hooks).
+- Unknown feature claims are always reported as unknown, never as missing (`no`).
+- No accounts, cookies, tracking, or synthetic metrics.
+
+## Static JSON API (no auth, schema 1)
+
+- `/api/v1/index.json` - Catalog counts and endpoint map.
+- `/api/v1/apps.json` - All verified Blood apps, replacements, features, and provenance.
+- `/api/v1/incumbents.json` - Known tools mapped to Blood alternatives (`direct`, `partial`, `similar`).
+- `/api/v1/features.json` - Capability taxonomy and verified claim counts.
+- `/api/v1/categories.json` - Category counts.
+- `/api/v1/security.json` - Governance ledger and pre-alpha crypto notice.
+- `/badge/apps.json` - Shields.io endpoint badge data.
+- `/badge.svg` - Static SVG badge.
+
+## Local CLI (pre-release, source build)
+
+- `bloodbank list [--official] [--gui]`
+- `bloodbank search <query...> [--need <feature>] [--category <cat>] [--include-unknown]`
+- `bloodbank info <app-id>`
+- `bloodbank compare <app-a> <app-b>`
+- `bloodbank transfuse` (local PATH scan; zero telemetry)
+- `bloodbank install <id>` (fail-closed until system curl HTTPS + sha256sum verification is wired)
+
+## MCP
+
+- Local approval-gated stdio MCP server planned via `anomalyco/blood` `pkg/mcp`.
