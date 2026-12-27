@@ -503,24 +503,66 @@
     document.getElementById("node-pure").classList.toggle("is-active", pure);
   }
 
+  var drawerCloseTimer = 0;
+  var compareCloseTimer = 0;
+
+  function setScrollLock(locked) {
+    document.documentElement.classList.toggle("is-locked", locked);
+    document.body.classList.toggle("is-locked", locked);
+  }
+
+  function syncScrollLock() {
+    var dOpen = !document.getElementById("drawer-backdrop").hidden;
+    var cOpen = !document.getElementById("compare-backdrop").hidden;
+    setScrollLock(dOpen || cOpen);
+  }
+
   function openInspector(app) {
+    if (drawerCloseTimer) { window.clearTimeout(drawerCloseTimer); drawerCloseTimer = 0; }
     var back = document.getElementById("drawer-backdrop");
     var body = document.getElementById("drawer-body");
     document.getElementById("drawer-title").textContent = app.name;
-    document.getElementById("drawer-sub").textContent = app.category + " · " + (app.official ? "official" : app.stars + " ★") + " · " + (app.license || "no license");
+    document.getElementById("drawer-sub").textContent = app.category + (app.official ? " · official anomalyco/blood" : " · community");
     body.textContent = "";
-    body.appendChild(el("p", null, app.description));
+    body.appendChild(el("p", { class: "bs-drawer-desc" }, app.description));
 
-    var badges = el("div", { class: "bs-badges" });
-    if (app.official) badges.appendChild(el("span", { class: "bs-badge bs-badge-official" }, "official"));
-    badges.appendChild(el("span", { class: "bs-badge" }, app.checksum_verified ? "sha256 pinned" : "unverified"));
-    app.replaces.forEach(function (r) {
-      badges.appendChild(el("span", { class: r.relation === "direct" ? "bs-badge bs-badge-direct" : "bs-badge bs-badge-partial" }, r.id + " (" + r.relation + ")"));
+    var meta = el("div", { class: "bs-meta-grid" });
+    [
+      ["License", app.license || "None declared"],
+      ["Stars", app.official ? "Monorepo" : app.stars.toLocaleString()],
+      ["Checksum", app.checksum_verified ? "SHA-256 pinned" : "Unverified"],
+      ["Category", app.category]
+    ].forEach(function (pair) {
+      var box = el("div", { class: "bs-meta-item" });
+      box.appendChild(el("span", null, pair[0]));
+      box.appendChild(el("strong", null, pair[1]));
+      meta.appendChild(box);
     });
-    app.features.forEach(function (f) { badges.appendChild(el("span", { class: "bs-badge bs-badge-info" }, f)); });
-    body.appendChild(badges);
+    body.appendChild(meta);
 
-    body.appendChild(el("a", { class: "bs-btn", href: app.url, target: "_blank", rel: "noopener noreferrer" }, "Open repo"));
+    var actionRow = el("div", { class: "bs-badges" });
+    actionRow.appendChild(el("a", { class: "bs-btn bs-btn-primary", href: app.url, target: "_blank", rel: "noopener noreferrer" }, "Open repository"));
+    var copyInfo = el("button", { type: "button", class: "bs-copy-btn" }, "Copy CLI cmd");
+    copyInfo.addEventListener("click", function () { copyText(copyInfo, "./build/bloodbank info " + app.id); });
+    actionRow.appendChild(copyInfo);
+    body.appendChild(actionRow);
+
+    if (app.replaces.length) {
+      var repSec = el("div");
+      repSec.appendChild(el("h3", { class: "bs-drawer-section-title" }, "Replaces"));
+      var repList = el("div", { class: "bs-rep-list" });
+      app.replaces.forEach(function (r) {
+        var rc = el("div", { class: "bs-rep-card" });
+        var rh = el("div", { class: "bs-row-between" });
+        rh.appendChild(el("strong", null, r.id));
+        rh.appendChild(el("span", { class: r.relation === "direct" ? "bs-badge bs-badge-direct" : "bs-badge bs-badge-partial" }, r.relation));
+        rc.appendChild(rh);
+        if (r.note) rc.appendChild(el("p", null, r.note));
+        repList.appendChild(rc);
+      });
+      repSec.appendChild(repList);
+      body.appendChild(repSec);
+    }
 
     var pre = el("pre", { class: "bs-source" });
     renderTokens(pre, [
@@ -541,27 +583,49 @@
     var featDet = el("details", { class: "bs-details" });
     featDet.appendChild(el("summary", null, "Features (" + app.features.length + " known)"));
     var fdb = el("div", { class: "bs-details-body" });
+    var tw = el("div", { class: "bs-table-wrap" });
     var tbl = el("table", { class: "bs-table" });
     var tb = el("tbody");
     state.features.forEach(function (f) {
+      var has = app.features.indexOf(f.id) !== -1;
       var tr = el("tr");
       tr.appendChild(el("th", null, f.name));
-      tr.appendChild(el("td", null, app.features.indexOf(f.id) !== -1 ? "yes" : "unknown"));
+      tr.appendChild(el("td", { class: has ? "bs-cell-yes" : "bs-cell-unk" }, has ? "yes" : "unknown"));
       tb.appendChild(tr);
     });
     tbl.appendChild(tb);
-    fdb.appendChild(tbl);
+    tw.appendChild(tbl);
+    fdb.appendChild(tw);
     featDet.appendChild(fdb);
     body.appendChild(featDet);
 
     back.hidden = false;
+    setScrollLock(true);
     requestAnimationFrame(function () { back.classList.add("is-open"); });
   }
 
   function closeInspector() {
     var back = document.getElementById("drawer-backdrop");
+    if (back.hidden) return;
     back.classList.remove("is-open");
-    window.setTimeout(function () { back.hidden = true; }, 180);
+    if (drawerCloseTimer) window.clearTimeout(drawerCloseTimer);
+    drawerCloseTimer = window.setTimeout(function () {
+      drawerCloseTimer = 0;
+      back.hidden = true;
+      syncScrollLock();
+    }, 180);
+  }
+
+  function closeCompareModal() {
+    var back = document.getElementById("compare-backdrop");
+    if (back.hidden) return;
+    back.classList.remove("is-open");
+    if (compareCloseTimer) window.clearTimeout(compareCloseTimer);
+    compareCloseTimer = window.setTimeout(function () {
+      compareCloseTimer = 0;
+      back.hidden = true;
+      syncScrollLock();
+    }, 180);
   }
 
   function syncUrl() {
@@ -651,7 +715,7 @@
       actions.appendChild(insBtn);
 
       var cmpActive = state.compare.indexOf(app.id) !== -1;
-      var cmpBtn = el("button", { type: "button", class: "bs-btn", "aria-pressed": cmpActive ? "true" : "false" }, cmpActive ? "Picked" : "+");
+      var cmpBtn = el("button", { type: "button", class: "bs-btn", "aria-pressed": cmpActive ? "true" : "false" }, cmpActive ? "Added" : "Compare");
       cmpBtn.setAttribute("aria-label", "Compare " + app.name);
       cmpBtn.addEventListener("click", function () {
         var idx = state.compare.indexOf(app.id);
@@ -692,16 +756,24 @@
 
   function renderCompare() {
     var bar = document.getElementById("compare-bar");
-    var panel = document.getElementById("compare-panel");
-    if (!state.compare.length) { bar.hidden = true; panel.hidden = true; panel.textContent = ""; return; }
+    if (!state.compare.length) {
+      bar.hidden = true;
+      closeCompareModal();
+      return;
+    }
     bar.hidden = false;
     document.getElementById("compare-summary").textContent = "Compare (" + state.compare.length + "/4): " + state.compare.join(", ");
+    var openBtn = document.getElementById("compare-open");
+    openBtn.disabled = state.compare.length < 2;
+    openBtn.textContent = state.compare.length < 2 ? "Pick 1 more" : "Compare (" + state.compare.length + ")";
   }
 
   function showCompareTable() {
+    if (compareCloseTimer) { window.clearTimeout(compareCloseTimer); compareCloseTimer = 0; }
+    var back = document.getElementById("compare-backdrop");
     var panel = document.getElementById("compare-panel");
     panel.textContent = "";
-    if (state.compare.length < 2) { panel.hidden = false; panel.appendChild(el("p", { class: "bs-rail-note" }, "Pick at least 2 apps.")); return; }
+    if (state.compare.length < 2) return;
     var selected = state.compare.map(function (id) { return state.apps.find(function (a) { return a.id === id; }); }).filter(Boolean);
     var featIds = [];
     selected.forEach(function (a) { a.features.forEach(function (f) { if (featIds.indexOf(f) === -1) featIds.push(f); }); });
@@ -717,7 +789,8 @@
     [
       ["Category", function (a) { return a.category; }],
       ["License", function (a) { return a.license || "—"; }],
-      ["Stars", function (a) { return a.official ? "monorepo" : String(a.stars); }],
+      ["Stars", function (a) { return a.official ? "Monorepo" : a.stars.toLocaleString(); }],
+      ["Checksum", function (a) { return a.checksum_verified ? "SHA-256 pinned" : "Unverified"; }],
       ["Replaces", function (a) { return a.replaces.map(function (r) { return r.id + " (" + r.relation + ")"; }).join(", ") || "—"; }]
     ].forEach(function (pair) {
       var tr = el("tr");
@@ -728,12 +801,17 @@
     featIds.forEach(function (fid) {
       var tr = el("tr");
       tr.appendChild(el("th", null, fid));
-      selected.forEach(function (a) { tr.appendChild(el("td", null, a.features.indexOf(fid) !== -1 ? "yes" : "unknown")); });
+      selected.forEach(function (a) {
+        var has = a.features.indexOf(fid) !== -1;
+        tr.appendChild(el("td", { class: has ? "bs-cell-yes" : "bs-cell-unk" }, has ? "yes" : "unknown"));
+      });
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
     panel.appendChild(table);
-    panel.hidden = false;
+    back.hidden = false;
+    setScrollLock(true);
+    requestAnimationFrame(function () { back.classList.add("is-open"); });
   }
 
   function loadDataPreview(url) {
@@ -799,8 +877,10 @@
     document.getElementById("compare-clear").addEventListener("click", function () { state.compare = []; renderCompare(); renderCatalog(); });
     document.getElementById("drawer-close").addEventListener("click", closeInspector);
     document.getElementById("drawer-backdrop").addEventListener("click", function (ev) { if (ev.target.id === "drawer-backdrop") closeInspector(); });
+    document.getElementById("compare-close").addEventListener("click", closeCompareModal);
+    document.getElementById("compare-backdrop").addEventListener("click", function (ev) { if (ev.target.id === "compare-backdrop") closeCompareModal(); });
     document.addEventListener("click", function () { closeAllDropdowns(null); });
-    window.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { closeInspector(); closeAllDropdowns(null); } });
+    window.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { closeInspector(); closeCompareModal(); closeAllDropdowns(null); } });
     window.addEventListener("resize", refreshAllIndicators);
   }
 

@@ -129,14 +129,6 @@
               <span id="unknown-note" class="bs-rail-note"></span>
             </div>
             <div id="apps-grid" class="bs-grid"></div>
-            <div id="compare-bar" class="bs-compare-bar" hidden>
-              <span id="compare-summary"></span>
-              <div class="bs-card-actions">
-                <button id="compare-open" class="bs-btn" type="button">Compare</button>
-                <button id="compare-clear" class="bs-btn" type="button">Clear</button>
-              </div>
-            </div>
-            <div id="compare-panel" class="bs-table-wrap" hidden></div>
           </div>
         </section>
 
@@ -284,7 +276,15 @@
     </div>
   </div>
 
-  <div id="drawer-backdrop" class="bs-drawer-backdrop" hidden>
+  <div id="compare-bar" class="bs-compare-bar" hidden>
+    <span id="compare-summary"></span>
+    <div class="bs-card-actions">
+      <button id="compare-open" class="bs-btn bs-btn-primary" type="button">Compare</button>
+      <button id="compare-clear" class="bs-btn" type="button">Clear</button>
+    </div>
+  </div>
+
+  <div id="drawer-backdrop" class="bs-overlay" hidden>
     <aside id="app-drawer" class="bs-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
       <div class="bs-drawer-head">
         <div>
@@ -295,6 +295,19 @@
       </div>
       <div id="drawer-body" class="bs-body"></div>
     </aside>
+  </div>
+
+  <div id="compare-backdrop" class="bs-overlay is-center" hidden>
+    <section id="compare-modal" class="bs-modal" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+      <div class="bs-drawer-head">
+        <div>
+          <h2 id="compare-title">Compare apps</h2>
+          <span id="compare-sub" class="bs-rail-note">Unknown claims stay marked unknown</span>
+        </div>
+        <button id="compare-close" type="button" class="bs-btn">Close</button>
+      </div>
+      <div id="compare-panel" class="bs-table-wrap"></div>
+    </section>
   </div>
 
   <script src="./app.js"></script>
