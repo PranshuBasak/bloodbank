@@ -1,34 +1,39 @@
 # BloodBank
 
-Loja de apps, CLI, servidor MCP e catalogo aberto para software escrito em [Blood](https://github.com/anomalyco/blood).
+Loja de apps, CLI, catalogo estatico e futuro servidor MCP stdio local para software escrito em [Blood](https://github.com/anomalyco/blood).
 
 Versao em ingles: [README.md](./README.md)
 
-> Pre-alpha inicial. O proprio Blood esta em pre-alpha (snapshot v0.0.24) e seus autores avisam explicitamente que a criptografia (`std.crypto`, BLAKE3 em `std.hash`, `pkg/bls`, `pkg/jwt`, `pkg/kzg`, `pkg/merkle`, `pkg/secp256k1`) e o TLS (`pkg/tls`, `pkg/tls/io`, `pkg/http/tls`) nao sao auditados e nao devem ser usados em producao. O BloodBank delega downloads HTTPS e verificacao SHA-256 para `curl --proto '=https' --tlsv1.2` e `sha256sum` do sistema.
+> Pre-alpha inicial. O proprio Blood esta em pre-alpha (snapshot `v0.0.24`) e seus autores avisam que a criptografia (`std.crypto`, BLAKE3 em `std.hash`, `pkg/bls`, `pkg/jwt`, `pkg/kzg`, `pkg/merkle`, `pkg/secp256k1`) e o TLS (`pkg/tls`, `pkg/tls/io`, `pkg/http/tls`) nao sao auditados e nao devem ser usados em producao. O BloodBank delega downloads HTTPS e verificacao SHA-256 para `curl --proto '=https' --tlsv1.2` e `sha256sum` do sistema.
 
-## Por que BloodBank
+## Destaques
 
-- Descubra substitutos escritos em Blood para ferramentas conhecidas de Unix, Rust e Go (`bgrep` para `ripgrep`/`grep`, `bfd` para `fd`/`find`, `bjq` para `jq`, `hemodiff` para `difftastic`, `leech` para analise de disco e mais).
-- Distinto de `anomalyco/blood/apps/blood-tools` (focado na adocao das CLIs oficiais do monorepo): o BloodBank indexa tanto apps oficiais quanto repositorios comunitarios verificados em um registry declarativo unico.
-- Complementar ao Rustyard: em `2026-12-26`, o Rustyard declara a secao `Blood` em "Beyond Rust" ainda com zero apps listados; o BloodBank nasce focado em Blood e escrito em Blood.
-- Catalogo web em folha suica impressa adaptado de `blood-lang.org` com quatro paletas: `suspense-dark` (padrao), `didatico-m3`, `espresso` (marrom) e `blood` (referencia original).
-- Sem contas, sem cookies, sem telemetria e com CSP estrita same-origin.
+- Descubra substitutos escritos em Blood para ferramentas conhecidas de Unix, Rust e Go (`bgrep` para `grep`/`ripgrep`, `bfd` para `fd`/`find`, `bjq` para `jq`, `hemodiff` para `difftastic`, `leech` para analise de disco e mais).
+- Indexa tanto apps oficiais de `anomalyco/blood` quanto repositorios comunitarios verificados em um unico registry TOML declarativo (48 apps, 34 ferramentas comparadas, 15 features).
+- Catalogo web no tema estrito Blood dark/light adaptado de `blood-lang.org` (tinta monocromatica + carmesim + pergaminho), fonte monospace original, listboxes customizados acessiveis, modal centralizado de Compare, drawer estilizado de Inspect e diagramas halftone/scribble via `BloodSheetFX` (zero dependencias).
+- Zero contas, zero cookies, zero rastreamento, CSP estrita same-origin (`default-src 'none'`), APIs JSON estaticas schema 1, `llms.txt` e `robots.txt`.
+- Listagens open source sempre gratuitas. Veja [SPONSORING.pt-BR.md](./SPONSORING.pt-BR.md) para o modelo transparente de sustentabilidade.
+
+## Alvos de Publicacao
+
+- Dominio principal (Cloudflare Pages, headers HTTP completos via `site/_headers`): `https://bank.bloodpkgs.org/` (reivindicado via PR em `infinitytmbots/packages.blood`)
+- Espelho (GitHub Pages, caminhos relativos + CSP em `<meta>`): `https://pedrobrantes.github.io/bloodbank/`
+- Guia de deploy: [docs/DEPLOY.pt-BR.md](./docs/DEPLOY.pt-BR.md)
 
 ## Estrutura do Repositorio
 
 ```text
 bloodbank/
   workspace.blood          Workspace Blood (pkg/core, apps/bloodbank)
-  pkg/core/                Nucleo puro em Blood (caps: []): tipos, busca, transfuse
-  apps/bloodbank/          CLI Blood e scaffold do servidor MCP stdio local
-  registry/
-    apps/*.toml            Manifests declarativos de apps (sem scripts/comandos)
-    incumbents.toml        Ferramentas conhecidas mapeadas para Blood
-    features.toml          Taxonomia de capacidades buscaveis
-    security.toml          Ledger de governanca ([[block]] / [[accept]])
-  tools/build_registry.py  Validador stdlib e gerador de JSON estatico/badge
-  site/                    Catalogo estatico com CSP estrita + api/v1/*.json
-  .github/workflows/ci.yml Validacao do registry + pipeline Blood
+  flake.nix                Pacote Nix hermetico e devShell via blood-nix
+  devenv.nix               Shell devenv local (blood 0.0.24, clang 21.1.8, hooks prek)
+  pkg/core/                Biblioteca Blood pura (caps: []): tipos, busca, transfuse, JSON
+  apps/bloodbank/          CLI Blood (list, search, info, compare, transfuse; install fail-closed)
+  registry/                Manifests TOML declarativos (apps/, incumbents, features, security)
+  tools/build_registry.py  Validador stdlib Python e gerador de JSON estatico/badge
+  site/                    Catalogo estatico CSP estrita, BloodSheetFX, icones MIT, api/v1/*.json
+  docs/                    Runbook de deploy e brief de lancamento/marketing
+  .github/                 CI, GitHub Pages, Release, Dependabot, CODEOWNERS, templates
 ```
 
 ## Validacao Rapida (Sem Blood Instalado)
@@ -36,23 +41,29 @@ bloodbank/
 ```sh
 python3 tools/build_registry.py --write
 python3 tools/build_registry.py --check
+node --check site/theme.js && node --check site/blood-sheet-fx.js && node --check site/app.js
+python3 -m http.server -d site 8080 --bind 127.0.0.1
 ```
 
-Pre-visualizacao local do catalogo estatico:
+## Comandos da Toolchain Blood (`devenv` / Nix)
 
 ```sh
-python3 -m http.server -d site 8080
-```
-
-## Comandos da Toolchain Blood (Apos Instalar Blood 0.0.24+ e Clang 16+)
-
-```sh
-blood check
-blood test
+blood check --all-errors
 blood lint
+blood test
 blood build bloodbank.main -o build/bloodbank
+./build/bloodbank transfuse
 ```
+
+## Comunidade e Governanca
+
+- Contribuicao: [CONTRIBUTING.pt-BR.md](./CONTRIBUTING.pt-BR.md)
+- Seguranca e limites pre-alpha: [SECURITY.pt-BR.md](./SECURITY.pt-BR.md)
+- Codigo de conduta: [CODE_OF_CONDUCT.pt-BR.md](./CODE_OF_CONDUCT.pt-BR.md)
+- Changelog: [CHANGELOG.pt-BR.md](./CHANGELOG.pt-BR.md)
+- Patrocinio: [SPONSORING.pt-BR.md](./SPONSORING.pt-BR.md)
+- Brief de lancamento/marketing: [docs/marketing/launch-brief.pt-BR.md](./docs/marketing/launch-brief.pt-BR.md)
 
 ## Licenca
 
-MIT. Consulte [LICENSE](./LICENSE). O BloodBank e um projeto comunitario independente e nao e afiliado a Anomaly nem ao Rustyard.
+MIT. Veja [LICENSE](./LICENSE). Icones de terceiros em `site/icons/` estao documentados em [site/icons/ATTRIBUTION.md](./site/icons/ATTRIBUTION.md). O BloodBank e um projeto comunitario independente e nao e afiliado a Anomaly.
