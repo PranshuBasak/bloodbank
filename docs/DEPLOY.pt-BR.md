@@ -1,0 +1,60 @@
+# Runbook de Deploy
+
+Versao em ingles: [DEPLOY.md](./DEPLOY.md)
+
+O BloodBank publica a pasta estatica `site/` em **dois hosts**, mantendo `bank.bloodpkgs.org` apontando apenas para a Cloudflare Pages:
+
+| Host | URL | Cabecalhos de Seguranca | Papel |
+| --- | --- | --- | --- |
+| Cloudflare Pages | `https://<projeto>.pages.dev` + **`https://bank.bloodpkgs.org/`** | Headers HTTP completos via `site/_headers` | Dominio principal (`packages.blood`) |
+| GitHub Pages | `https://pedrobrantes.github.io/bloodbank/` | `<meta>` CSP em `site/index.html` | Espelho redundante (sem `site/CNAME`) |
+
+Importante: **nao** adicione um arquivo `site/CNAME` apontando para `bank.bloodpkgs.org`, pois esse dominio pertence a Cloudflare Pages e geraria conflito/falha de TLS no GitHub Pages.
+
+## 1. Subir Repositorio Publico
+
+```sh
+gh repo create pedrobrantes/bloodbank --public --source=. --remote=origin --push
+```
+
+Depois do push:
+
+- Em **Settings -> Pages**, defina **Source** como **GitHub Actions** (usa `.github/workflows/pages.yml`).
+- Em **Settings -> Security**, ative **Private vulnerability reporting**.
+- Opcionalmente crie a variavel `ENABLE_BLOOD_CI=true` para rodar `nix flake check` em PRs.
+- Adicione `.github/FUNDING.yml` somente depois de ativar seu perfil real de GitHub Sponsors / Open Collective.
+
+## 2. Conectar Cloudflare Pages
+
+1. No painel da Cloudflare -> **Workers & Pages -> Create -> Pages -> Connect to Git**, selecione `pedrobrantes/bloodbank`.
+2. Configuracao de build:
+   - Framework preset: `None`
+   - Build command: *(vazio)*
+   - Build output directory: `site`
+3. Faca o deploy e valide se `https://<projeto>.pages.dev/` carrega com os cabecalhos de `site/_headers`.
+4. Em **Custom domains**, adicione **`bank.bloodpkgs.org`** **antes** de abrir o PR em `infinitytmbots/packages.blood` (regra deles contra subdomain takeover).
+
+## 3. Reivindicar `bank.bloodpkgs.org` em `infinitytmbots/packages.blood`
+
+Faca fork de `infinitytmbots/packages.blood` e adicione **uma linha** em ordem alfabetica logo apos `"amqp"` em `subdomains.json`:
+
+```json
+"bank": "<projeto>.pages.dev",
+```
+
+Rode `npm run check && npm test` com Node 24 e abra o PR. Apos o merge, confira o TLS ativo em `https://bank.bloodpkgs.org/`.
+
+## 4. Publicar Releases do CLI
+
+Crie a tag apos revisar as mudancas:
+
+```sh
+git tag -s v0.1.0-alpha -m "BloodBank v0.1.0-alpha"
+git push origin v0.1.0-alpha
+```
+
+`.github/workflows/release.yml` compila `bloodbank-linux-x86_64` via `flake.nix`, gera `SHA256SUMS` e cria um **rascunho** de Release no GitHub para revisao antes de publicar.
+
+## 5. Checklist de Pre-Divulgacao
+
+Antes de divulgar em redes ou Discord, converta `site/card.svg` para `site/card.png` (1200x630 PNG) caso precise de preview em plataformas que ignoram SVG em `og:image`.

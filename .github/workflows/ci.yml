@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   registry:
-    name: Validate registry and static JSON catalog
+    name: Validate registry, CSP, palette, and static catalog
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,16 +21,31 @@ jobs:
         run: python3 tools/build_registry.py --check
       - name: Check web script syntax
         run: node --check site/theme.js && node --check site/blood-sheet-fx.js && node --check site/app.js
+      - name: Enforce strict CSP (no inline style attributes)
+        run: |
+          if grep -rnE 'style=|style[[:space:]]*:' site/index.html site/app.js site/blood-sheet-fx.js site/theme.js; then
+            echo "Inline style attribute/property found — breaks style-src 'self'"
+            exit 1
+          fi
+      - name: Enforce strict Blood palette (no off-theme green/amber)
+        run: |
+          if grep -rniE '#4ADE80|#FBBF24|#86EFAC|#FDE68A|#15803D|#A16207' site/blood-sheet.css site/blood-sheet-fx.js; then
+            echo "Off-theme color found — keep monochrome + crimson + parchment"
+            exit 1
+          fi
+      - name: Sanity-check third-party SVGs under site/icons
+        run: |
+          if grep -rniE '<script|foreignObject|javascript:|on[a-z]+=' site/icons/*.svg; then
+            echo "Unsafe SVG construct found under site/icons/"
+            exit 1
+          fi
 
   blood-check:
-    name: Blood workspace check and tests (manual until CI toolchain pin)
+    name: Blood workspace check, lint, and tests (Nix)
     runs-on: ubuntu-latest
     if: ${{ vars.ENABLE_BLOOD_CI == 'true' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Verify Blood CLI presence
-        run: |
-          blood --version
-          blood check
-          blood test
-          blood lint
+      - uses: DeterminateSystems/nix-installer-action@v16
+      - name: Build and verify BloodBank via flake
+        run: nix flake check

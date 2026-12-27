@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version tag (e.g. v0.1.0-alpha)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  linux-x86_64:
+    name: Build Linux x86_64 binary via Nix flake
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@v16
+      - name: Build BloodBank binary
+        run: |
+          nix build .#default
+          mkdir -p dist
+          cp result/bin/bloodbank dist/bloodbank-linux-x86_64
+          chmod +x dist/bloodbank-linux-x86_64
+          (cd dist && sha256sum bloodbank-linux-x86_64 > SHA256SUMS)
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloodbank-linux-x86_64
+          path: dist/
+
+  publish:
+    name: Draft GitHub Release
+    needs: linux-x86_64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bloodbank-linux-x86_64
+          path: dist/
+      - name: Create draft release with SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          gh release create "$TAG" dist/bloodbank-linux-x86_64 dist/SHA256SUMS \
+            --draft \
+            --generate-notes \
+            --title "BloodBank $TAG"
