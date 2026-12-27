@@ -514,16 +514,16 @@
       ],
       "alternatives": [
         {
-          "id": "bloodlings",
-          "name": "bloodlings",
-          "relation": "direct",
-          "note": "Interactive exercises targeting Blood 0.0.24."
-        },
-        {
           "id": "matsilva-bloodlings",
           "name": "bloodlings",
           "relation": "direct",
           "note": "Blood-native exercise runner with error cards."
+        },
+        {
+          "id": "bloodlings",
+          "name": "bloodlings",
+          "relation": "direct",
+          "note": "Interactive exercises targeting Blood 0.0.24."
         }
       ]
     },

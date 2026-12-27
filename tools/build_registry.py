@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
-"""Validate BloodBank declarative TOML manifests and generate static JSON API files."""
+"""Validate BloodBank declarative TOML manifests and generate static JSON APIs and badges."""
 
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import sys
 import tomllib
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY_DIR = ROOT / "registry"
 APPS_DIR = REGISTRY_DIR / "apps"
+ORGS_PATH = REGISTRY_DIR / "orgs.toml"
+METRICS_PATH = REGISTRY_DIR / "metrics.json"
+HISTORY_DIR = REGISTRY_DIR / "history"
 SITE_DIR = ROOT / "site"
 API_DIR = SITE_DIR / "api" / "v1"
 BADGE_DIR = SITE_DIR / "badge"
+BADGE_APPS_DIR = BADGE_DIR / "apps"
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
-HTTPS_GH_RE = re.compile(r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+HTTPS_GH_RE = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)$")
 HTTPS_RE = re.compile(r"^https://[^\s]+$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -53,12 +59,165 @@ ALLOWED_APP_FIELDS = REQUIRED_APP_FIELDS | {
     "sha256",
     "verified_source",
     "verified_at",
+    "added_at",
+}
+
+REQUIRED_ORG_FIELDS = {"id", "name", "github", "url", "verified", "kind"}
+ALLOWED_ORG_FIELDS = REQUIRED_ORG_FIELDS | {
+    "verified_source",
+    "verified_at",
+    "verification_method",
+}
+
+BADGE_PALETTES = {
+    "dark": {
+        "bg": "#0A0A0A",
+        "pill": "#141312",
+        "border": "#343230",
+        "accent": "#DC1F3A",
+        "fg": "#F2F2F2",
+        "muted": "#A8A195",
+        "warm": "#D1BC8C",
+        "emblem_fg": "#F5F7FA",
+    },
+    "light": {
+        "bg": "#FAF8F6",
+        "pill": "#EFECE7",
+        "border": "#D2CCC4",
+        "accent": "#A9162B",
+        "fg": "#141211",
+        "muted": "#5A544E",
+        "warm": "#7A5C38",
+        "emblem_fg": "#FAF8F6",
+    },
 }
 
 
 def load_toml(path: Path) -> dict:
     with path.open("rb") as fh:
         return tomllib.load(fh)
+
+
+def parse_date(raw: str) -> dt.date | None:
+    if not raw or not DATE_RE.match(raw):
+        return None
+    try:
+        return dt.date.fromisoformat(raw)
+    except ValueError:
+        return None
+
+
+def validate_orgs() -> tuple[list[dict], dict[str, dict], list[str]]:
+    if not ORGS_PATH.exists():
+        return [], {}, []
+    data = load_toml(ORGS_PATH)
+    items = data.get("org", [])
+    if not isinstance(items, list):
+        return [], {}, ["orgs.toml: expected [[org]] list"]
+
+    errors: list[str] = []
+    out: list[dict] = []
+    by_id: dict[str, dict] = {}
+    for idx, entry in enumerate(items):
+        if not isinstance(entry, dict):
+            errors.append(f"orgs.toml[{idx}]: entry must be a table")
+            continue
+        unknown = set(entry.keys()) - ALLOWED_ORG_FIELDS
+        if unknown:
+            errors.append(f"orgs.toml[{idx}]: unknown fields {sorted(unknown)}")
+        missing = REQUIRED_ORG_FIELDS - set(entry.keys())
+        if missing:
+            errors.append(f"orgs.toml[{idx}]: missing fields {sorted(missing)}")
+            continue
+        org_id = str(entry["id"]).strip().lower()
+        if not ID_RE.match(org_id):
+            errors.append(f"orgs.toml[{idx}]: invalid id {org_id!r}")
+            continue
+        if org_id in by_id:
+            errors.append(f"orgs.toml: duplicate org id {org_id!r}")
+            continue
+        url = str(entry["url"]).strip()
+        if not HTTPS_RE.match(url):
+            errors.append(f"orgs.toml[{org_id}]: url must be https://")
+            continue
+        verified_at = str(entry.get("verified_at", "")).strip()
+        if verified_at and not DATE_RE.match(verified_at):
+            errors.append(f"orgs.toml[{org_id}]: verified_at must be YYYY-MM-DD")
+        record = {
+            "id": org_id,
+            "name": str(entry["name"]).strip(),
+            "github": str(entry["github"]).strip(),
+            "url": url,
+            "verified": bool(entry["verified"]),
+            "kind": str(entry["kind"]).strip(),
+            "verified_source": str(entry.get("verified_source", "")).strip(),
+            "verified_at": verified_at,
+            "verification_method": str(entry.get("verification_method", "")).strip(),
+        }
+        out.append(record)
+        by_id[org_id] = record
+
+    out.sort(key=lambda o: (not o["verified"], o["id"]))
+    return out, by_id, errors
+
+
+def load_metrics() -> tuple[str, dict[str, dict]]:
+    if not METRICS_PATH.exists():
+        return "", {}
+    data = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+    snap = str(data.get("snapshot") or "")
+    repos = data.get("repos")
+    if not isinstance(repos, dict):
+        return snap, {}
+    return snap, {str(k).lower(): v for k, v in repos.items() if isinstance(v, dict)}
+
+
+def load_history() -> list[tuple[dt.date, dict[str, int]]]:
+    if not HISTORY_DIR.exists():
+        return []
+    snapshots: list[tuple[dt.date, dict[str, int]]] = []
+    for path in sorted(HISTORY_DIR.glob("*.json")):
+        d = parse_date(path.stem)
+        if d is None:
+            continue
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        repos = doc.get("repos")
+        if isinstance(repos, dict):
+            snapshots.append(
+                (
+                    d,
+                    {
+                        str(k).lower(): int(v)
+                        for k, v in repos.items()
+                        if isinstance(v, (int, float))
+                    },
+                )
+            )
+    snapshots.sort(key=lambda pair: pair[0])
+    return snapshots
+
+
+def delta_for_repo(
+    repo_key: str,
+    current_stars: int,
+    ref_date: dt.date,
+    days: int,
+    history: list[tuple[dt.date, dict[str, int]]],
+) -> tuple[int | None, bool]:
+    cutoff = ref_date - dt.timedelta(days=days)
+    candidates = [
+        (d, repos[repo_key])
+        for d, repos in history
+        if d <= cutoff and repo_key in repos
+    ]
+    if not candidates:
+        return None, False
+    # Use the snapshot closest to the cutoff (latest snapshot <= cutoff).
+    _, base_stars = candidates[-1]
+    return current_stars - base_stars, True
 
 
 def validate_incumbents(data: dict) -> tuple[list[dict], list[str]]:
@@ -150,6 +309,8 @@ def validate_apps(
     incumbent_ids: set[str],
     feature_ids: set[str],
     blocked_ids: set[str],
+    orgs_by_id: dict[str, dict],
+    metrics_repos: dict[str, dict],
 ) -> tuple[list[dict], list[str]]:
     errors: list[str] = []
     apps: list[dict] = []
@@ -181,10 +342,16 @@ def validate_apps(
         seen_ids.add(app_id)
 
         repo = data["repository"]
-        if not isinstance(repo, str) or not HTTPS_GH_RE.match(repo):
+        gh_match = HTTPS_GH_RE.match(repo) if isinstance(repo, str) else None
+        if not gh_match:
             errors.append(
                 f"{path.name}: repository must match https://github.com/owner/repo"
             )
+            continue
+        owner_raw, repo_raw = gh_match.group(1), gh_match.group(2)
+        owner_key = owner_raw.lower()
+        repo_key = f"{owner_raw}/{repo_raw}".lower()
+
         cat = data["category"]
         if cat not in ALLOWED_CATEGORIES:
             errors.append(f"{path.name}: invalid category {cat!r}")
@@ -240,31 +407,73 @@ def validate_apps(
         verified_at = str(data.get("verified_at", "")).strip()
         if verified_at and not DATE_RE.match(verified_at):
             errors.append(f"{path.name}: verified_at must be YYYY-MM-DD")
+        added_at = str(data.get("added_at", "")).strip() or verified_at
+        if added_at and not DATE_RE.match(added_at):
+            errors.append(f"{path.name}: added_at must be YYYY-MM-DD")
 
-        stars = data.get("stars", 0)
-        if not isinstance(stars, int) or stars < 0:
+        manifest_stars = data.get("stars", 0)
+        if not isinstance(manifest_stars, int) or manifest_stars < 0:
             errors.append(f"{path.name}: stars must be a non-negative integer")
-            stars = 0
+            manifest_stars = 0
 
         if app_id in blocked_ids:
             continue
 
         subpath = str(data.get("subpath", "")).strip()
+        is_monorepo_subpath = bool(subpath)
+        repo_metrics = metrics_repos.get(repo_key, {})
+        if is_monorepo_subpath:
+            # Never attribute monorepo stars as individual sub-app stars.
+            stars = 0
+            monorepo_stars = int(repo_metrics.get("stars", 0)) if repo_metrics else 0
+        else:
+            stars = (
+                int(repo_metrics.get("stars", manifest_stars))
+                if repo_metrics
+                else manifest_stars
+            )
+            monorepo_stars = 0
+
+        org_record = orgs_by_id.get(owner_key)
+        if org_record:
+            org_summary = {
+                "id": org_record["id"],
+                "name": org_record["name"],
+                "url": org_record["url"],
+                "verified": org_record["verified"],
+                "kind": org_record["kind"],
+            }
+        else:
+            org_summary = {
+                "id": owner_key,
+                "name": owner_raw,
+                "url": f"https://github.com/{owner_raw}",
+                "verified": False,
+                "kind": "community",
+            }
+
         page_url = f"{repo}/tree/dev/{subpath}" if subpath else repo
         apps.append(
             {
                 "id": app_id,
                 "name": str(data["name"]).strip(),
                 "repository": repo,
+                "repo_key": repo_key,
                 "subpath": subpath,
+                "is_monorepo_subpath": is_monorepo_subpath,
                 "url": page_url,
                 "homepage": homepage,
                 "category": cat,
                 "kind": kind,
                 "description": desc.strip(),
-                "license": str(data.get("license", "")).strip(),
+                "license": str(data.get("license", "")).strip()
+                or str(repo_metrics.get("license", "")),
                 "stars": stars,
+                "monorepo_stars": monorepo_stars,
+                "stars_delta_7d": None,
+                "stars_delta_30d": None,
                 "official": bool(data.get("official", False)),
+                "org": org_summary,
                 "gui": bool(data.get("gui", False)),
                 "binaries": list(data.get("binaries", [])),
                 "platforms": platforms,
@@ -274,22 +483,279 @@ def validate_apps(
                 "checksum_verified": bool(data.get("sha256")),
                 "verified_source": str(data.get("verified_source", "")).strip(),
                 "verified_at": verified_at,
+                "added_at": added_at,
+                "repo_created_at": str(repo_metrics.get("created_at", "")),
+                "pushed_at": str(repo_metrics.get("pushed_at", "")),
+                "latest_release_tag": str(repo_metrics.get("latest_release_tag", "")),
+                "latest_release_at": str(repo_metrics.get("latest_release_at", "")),
+                "archived": bool(repo_metrics.get("archived", False)),
+                "overall_rank": None,
+                "category_rank": None,
+                "badge_tag": "LISTED ON BLOODBANK",
             }
         )
 
-    apps.sort(key=lambda a: (-a["stars"], not a["official"], a["id"]))
+    apps.sort(key=lambda a: (-a["stars"], not a["org"]["verified"], a["id"]))
     return apps, errors
+
+
+def short_num(value: int) -> str:
+    if value >= 1000:
+        formatted = f"{value / 1000:.1f}"
+        if formatted.endswith(".0"):
+            formatted = formatted[:-2]
+        return f"{formatted}k"
+    return str(value)
+
+
+def truncate_text(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    return text[: max(1, limit - 1)].rstrip() + "…"
+
+
+def render_store_badge(n_apps: int, theme: str) -> str:
+    p = BADGE_PALETTES[theme]
+    label = xml_escape(f"{n_apps} APPS")
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="260" height="56" viewBox="0 0 260 56" '
+        f'role="img" aria-label="Discover on BloodBank — {n_apps} verified Blood apps">\n'
+        f"  <title>Discover on BloodBank ({n_apps} apps)</title>\n"
+        f'  <rect x="0.75" y="0.75" width="258.5" height="54.5" rx="8" fill="{p["bg"]}" stroke="{p["accent"]}" stroke-width="1.5"/>\n'
+        f'  <rect x="10" y="10" width="36" height="36" rx="6" fill="{p["accent"]}"/>\n'
+        f'  <path d="M28 17.5C28 17.5 36 27.2 36 32.2A8 8 0 0 1 20 32.2C20 27.2 28 17.5 28 17.5Z" fill="{p["emblem_fg"]}"/>\n'
+        f'  <text x="56" y="23" fill="{p["muted"]}" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="0.09em">DISCOVER ON</text>\n'
+        f'  <text x="56" y="40" fill="{p["fg"]}" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="800" letter-spacing="0.04em">BLOODBANK</text>\n'
+        f'  <rect x="180" y="13" width="68" height="30" rx="5" fill="{p["pill"]}" stroke="{p["border"]}" stroke-width="1"/>\n'
+        f'  <text x="214" y="32" text-anchor="middle" fill="{p["warm"]}" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700">{label}</text>\n'
+        f"</svg>\n"
+    )
+
+
+def render_app_badge(app: dict, theme: str) -> str:
+    p = BADGE_PALETTES[theme]
+    eyebrow = xml_escape(truncate_text(app["badge_tag"], 32))
+    title = xml_escape(truncate_text(app["name"], 18))
+    verified = bool(app["org"]["verified"])
+    is_top = app["category_rank"] == 1 and app["stars"] > 0
+    stroke = p["accent"] if (is_top or verified) else p["border"]
+
+    if not app["is_monorepo_subpath"] and app["stars"] > 0:
+        right_top = "STARS"
+        right_bot = f"★ {short_num(app['stars'])}"
+        right_color = p["warm"]
+        right_aria = f"{app['stars']} stars"
+    elif verified:
+        right_top = "VERIFIED"
+        right_bot = "ORG ✓"
+        right_color = p["accent"]
+        right_aria = f"verified {app['org']['name']}"
+    elif app["category_rank"] is not None:
+        right_top = "RANK"
+        right_bot = f"#{app['category_rank']}"
+        right_color = p["fg"]
+        right_aria = f"rank {app['category_rank']}"
+    else:
+        right_top = "CATALOG"
+        right_bot = "BLOOD"
+        right_color = p["muted"]
+        right_aria = "listed on BloodBank"
+
+    aria = xml_escape(f"{app['name']} — {app['badge_tag']} ({right_aria})")
+    check_svg = ""
+    if verified:
+        check_svg = (
+            f'  <circle cx="232" cy="34" r="6" fill="{p["accent"]}"/>\n'
+            f'  <path d="M229.2 34L231.2 36L235 32.1" fill="none" stroke="{p["emblem_fg"]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        )
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="328" height="56" viewBox="0 0 328 56" '
+        f'role="img" aria-label="{aria}">\n'
+        f"  <title>{aria}</title>\n"
+        f'  <rect x="0.75" y="0.75" width="326.5" height="54.5" rx="8" fill="{p["bg"]}" stroke="{stroke}" stroke-width="1.5"/>\n'
+        f'  <rect x="10" y="10" width="36" height="36" rx="6" fill="{p["accent"]}"/>\n'
+        f'  <path d="M28 17.5C28 17.5 36 27.2 36 32.2A8 8 0 0 1 20 32.2C20 27.2 28 17.5 28 17.5Z" fill="{p["emblem_fg"]}"/>\n'
+        f'  <text x="56" y="23" fill="{p["muted"]}" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9" font-weight="700" letter-spacing="0.06em">{eyebrow}</text>\n'
+        f'  <text x="56" y="40" fill="{p["fg"]}" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14.5" font-weight="800">{title}</text>\n'
+        f"{check_svg}"
+        f'  <rect x="246" y="9" width="72" height="38" rx="5" fill="{p["pill"]}" stroke="{p["border"]}" stroke-width="1"/>\n'
+        f'  <text x="282" y="24" text-anchor="middle" fill="{p["muted"]}" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="8" font-weight="700" letter-spacing="0.07em">{xml_escape(right_top)}</text>\n'
+        f'  <text x="282" y="39" text-anchor="middle" fill="{right_color}" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="800">{xml_escape(right_bot)}</text>\n'
+        f"</svg>\n"
+    )
+
+
+def enrich_rankings(
+    apps: list[dict],
+    snapshot: str,
+    history: list[tuple[dt.date, dict[str, int]]],
+) -> dict:
+    ref_date = parse_date(snapshot) or dt.date.today()
+    year_prefix = str(ref_date.year)
+
+    standalone = [a for a in apps if not a["is_monorepo_subpath"]]
+    standalone.sort(key=lambda a: (-a["stars"], a["id"]))
+    for idx, app in enumerate(standalone, start=1):
+        app["overall_rank"] = idx
+
+    by_cat: dict[str, list[dict]] = {}
+    for app in standalone:
+        by_cat.setdefault(app["category"], []).append(app)
+    top_by_category: dict[str, list[dict]] = {}
+    for cat, items in sorted(by_cat.items()):
+        items.sort(key=lambda a: (-a["stars"], a["id"]))
+        for idx, app in enumerate(items, start=1):
+            app["category_rank"] = idx
+        top_by_category[cat] = [
+            {
+                "id": a["id"],
+                "name": a["name"],
+                "stars": a["stars"],
+                "rank": a["category_rank"],
+            }
+            for a in items[:5]
+        ]
+
+    has_7d_global = False
+    has_30d_global = False
+    for app in apps:
+        if not app["is_monorepo_subpath"]:
+            d7, ok7 = delta_for_repo(
+                app["repo_key"], app["stars"], ref_date, 7, history
+            )
+            d30, ok30 = delta_for_repo(
+                app["repo_key"], app["stars"], ref_date, 30, history
+            )
+            app["stars_delta_7d"] = d7
+            app["stars_delta_30d"] = d30
+            has_7d_global = has_7d_global or ok7
+            has_30d_global = has_30d_global or ok30
+
+        added = parse_date(app["added_at"])
+        is_new_week = bool(added and (ref_date - added).days <= 7)
+        if app["org"]["verified"] and app["is_monorepo_subpath"]:
+            app["badge_tag"] = f"BLOODBANK · {app['org']['name'].upper()}"
+        elif (
+            app["category_rank"] is not None
+            and app["category_rank"] <= 3
+            and app["stars"] > 0
+        ):
+            app["badge_tag"] = (
+                f"BLOODBANK · #{app['category_rank']} IN {app['category'].upper()}"
+            )
+        elif is_new_week:
+            app["badge_tag"] = "BLOODBANK · NEW"
+        elif isinstance(app["stars_delta_7d"], int) and app["stars_delta_7d"] >= 5:
+            app["badge_tag"] = f"BLOODBANK · +{app['stars_delta_7d']} 7D"
+        elif app["org"]["verified"]:
+            app["badge_tag"] = f"BLOODBANK · {app['org']['name'].upper()}"
+        else:
+            app["badge_tag"] = "LISTED ON BLOODBANK"
+
+    def compact(a: dict, extra: dict | None = None) -> dict:
+        row = {
+            "id": a["id"],
+            "name": a["name"],
+            "category": a["category"],
+            "stars": a["stars"],
+            "is_monorepo_subpath": a["is_monorepo_subpath"],
+            "org": a["org"],
+            "added_at": a["added_at"],
+            "repo_created_at": a["repo_created_at"],
+            "category_rank": a["category_rank"],
+            "badge_tag": a["badge_tag"],
+        }
+        if extra:
+            row.update(extra)
+        return row
+
+    new_week = sorted(
+        [
+            a
+            for a in apps
+            if (d := parse_date(a["added_at"])) and 0 <= (ref_date - d).days <= 7
+        ],
+        key=lambda a: (a["added_at"], a["repo_created_at"], a["stars"], a["id"]),
+        reverse=True,
+    )
+    new_month = sorted(
+        [
+            a
+            for a in apps
+            if (d := parse_date(a["added_at"])) and 0 <= (ref_date - d).days <= 30
+        ],
+        key=lambda a: (a["added_at"], a["repo_created_at"], a["stars"], a["id"]),
+        reverse=True,
+    )
+    rising_week = sorted(
+        [
+            a
+            for a in standalone
+            if isinstance(a["stars_delta_7d"], int) and a["stars_delta_7d"] > 0
+        ],
+        key=lambda a: (-a["stars_delta_7d"], -a["stars"], a["id"]),
+    )
+    rising_month = sorted(
+        [
+            a
+            for a in standalone
+            if isinstance(a["stars_delta_30d"], int) and a["stars_delta_30d"] > 0
+        ],
+        key=lambda a: (-a["stars_delta_30d"], -a["stars"], a["id"]),
+    )
+    top_year = sorted(
+        [a for a in standalone if a["repo_created_at"].startswith(year_prefix)],
+        key=lambda a: (-a["stars"], a["id"]),
+    )
+    verified_org_apps = sorted(
+        [a for a in apps if a["org"]["verified"]],
+        key=lambda a: (a["is_monorepo_subpath"], -a["stars"], a["id"]),
+    )
+
+    return {
+        "history_days": len(history),
+        "window_year": ref_date.year,
+        "new_this_week": [compact(a) for a in new_week[:12]],
+        "new_this_month": [compact(a) for a in new_month[:20]],
+        "rising_week": {
+            "ready": has_7d_global,
+            "required_days": 7,
+            "collected_days": len(history),
+            "items": [
+                compact(a, {"delta": a["stars_delta_7d"]}) for a in rising_week[:10]
+            ],
+        },
+        "rising_month": {
+            "ready": has_30d_global,
+            "required_days": 30,
+            "collected_days": len(history),
+            "items": [
+                compact(a, {"delta": a["stars_delta_30d"]}) for a in rising_month[:10]
+            ],
+        },
+        "top_year": [compact(a) for a in top_year[:15]],
+        "top_all_time": [compact(a) for a in standalone[:15]],
+        "top_by_category": top_by_category,
+        "verified_org_apps": [compact(a) for a in verified_org_apps],
+    }
 
 
 def build_outputs(
     apps: list[dict],
     incumbents: list[dict],
     features: list[dict],
+    orgs: list[dict],
     security: dict,
+    metrics_snapshot: str,
+    history: list[tuple[dt.date, dict[str, int]]],
 ) -> dict[Path, str]:
-    snapshot = max(
-        (a["verified_at"] for a in apps if a["verified_at"]), default="2026-12-26"
-    )
+    dates = [a["verified_at"] for a in apps if a["verified_at"]]
+    if metrics_snapshot:
+        dates.append(metrics_snapshot)
+    snapshot = max(dates, default="2026-12-27")
+
+    rankings = enrich_rankings(apps, snapshot, history)
 
     by_incumbent: dict[str, list[dict]] = {inc["id"]: [] for inc in incumbents}
     cat_counts: dict[str, int] = {}
@@ -331,7 +797,7 @@ def build_outputs(
         '<text x="95" y="14" font-weight="700">BloodBank</text></g></svg>\n'
     )
 
-    return {
+    outputs: dict[Path, str] = {
         API_DIR / "apps.json": dump({"schema": 1, "snapshot": snapshot, "items": apps}),
         API_DIR / "incumbents.json": dump(
             {"schema": 1, "snapshot": snapshot, "items": inc_out}
@@ -342,6 +808,15 @@ def build_outputs(
         API_DIR / "categories.json": dump(
             {"schema": 1, "snapshot": snapshot, "items": cats_out}
         ),
+        API_DIR / "orgs.json": dump({"schema": 1, "snapshot": snapshot, "items": orgs}),
+        API_DIR / "rankings.json": dump(
+            {
+                "schema": 1,
+                "snapshot": snapshot,
+                "metrics_snapshot": metrics_snapshot,
+                **rankings,
+            }
+        ),
         API_DIR / "security.json": dump(
             {"schema": 1, "snapshot": snapshot, "policy": policy}
         ),
@@ -349,17 +824,22 @@ def build_outputs(
             {
                 "schema": 1,
                 "snapshot": snapshot,
+                "metrics_snapshot": metrics_snapshot,
+                "history_days": len(history),
                 "counts": {
                     "apps": len(apps),
                     "incumbents": len(incumbents),
                     "features": len(features),
                     "categories": len(cats_out),
+                    "verified_orgs": sum(1 for o in orgs if o["verified"]),
                 },
                 "endpoints": {
                     "apps": "./api/v1/apps.json",
                     "incumbents": "./api/v1/incumbents.json",
                     "features": "./api/v1/features.json",
                     "categories": "./api/v1/categories.json",
+                    "orgs": "./api/v1/orgs.json",
+                    "rankings": "./api/v1/rankings.json",
                     "security": "./api/v1/security.json",
                 },
             }
@@ -369,16 +849,26 @@ def build_outputs(
                 "schemaVersion": 1,
                 "label": "bloodbank",
                 "message": f"{len(apps)} apps",
-                "color": "EF233C",
+                "color": "DC1F3A",
             }
         ),
+        BADGE_DIR / "store-dark.svg": render_store_badge(len(apps), "dark"),
+        BADGE_DIR / "store-light.svg": render_store_badge(len(apps), "light"),
         SITE_DIR / "badge.svg": badge_svg,
     }
+
+    for app in apps:
+        outputs[BADGE_APPS_DIR / f"{app['id']}.svg"] = render_app_badge(app, "dark")
+        outputs[BADGE_APPS_DIR / f"{app['id']}-light.svg"] = render_app_badge(
+            app, "light"
+        )
+
+    return outputs
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Validate and build BloodBank registry JSON files."
+        description="Validate and build BloodBank registry JSON files and badges."
     )
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument(
@@ -390,6 +880,10 @@ def main() -> int:
         help="Validate manifests and verify outputs match disk.",
     )
     args = parser.parse_args()
+
+    orgs, orgs_by_id, org_err = validate_orgs()
+    metrics_snapshot, metrics_repos = load_metrics()
+    history = load_history()
 
     incumbents, inc_err = validate_incumbents(
         load_toml(REGISTRY_DIR / "incumbents.toml")
@@ -415,20 +909,25 @@ def main() -> int:
         and not b.get("sha256")
     }
 
-    apps, app_err = validate_apps(inc_ids, feat_ids, blocked_ids)
-    errors = inc_err + feat_err + app_err
+    apps, app_err = validate_apps(
+        inc_ids, feat_ids, blocked_ids, orgs_by_id, metrics_repos
+    )
+    errors = org_err + inc_err + feat_err + app_err
     if errors:
         for err in errors:
             print(f"ERROR: {err}", file=sys.stderr)
         return 1
 
-    outputs = build_outputs(apps, incumbents, features, security)
+    outputs = build_outputs(
+        apps, incumbents, features, orgs, security, metrics_snapshot, history
+    )
     if args.write:
         for path, content in outputs.items():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
         print(
-            f"OK: validated {len(apps)} apps, {len(incumbents)} incumbents, {len(features)} features; wrote {len(outputs)} files."
+            f"OK: validated {len(apps)} apps, {len(orgs)} orgs, {len(incumbents)} incumbents, "
+            f"{len(features)} features; wrote {len(outputs)} files."
         )
         return 0
 
@@ -437,15 +936,18 @@ def main() -> int:
         if not path.exists() or path.read_text(encoding="utf-8") != expected:
             stale.append(str(path.relative_to(ROOT)))
     if stale:
-        for rel in stale:
+        for rel in stale[:20]:
             print(
                 f"STALE: {rel} (run: python3 tools/build_registry.py --write)",
                 file=sys.stderr,
             )
+        if len(stale) > 20:
+            print(f"STALE: ... and {len(stale) - 20} more files", file=sys.stderr)
         return 1
 
     print(
-        f"OK: validated {len(apps)} apps, {len(incumbents)} incumbents, {len(features)} features; all {len(outputs)} outputs up to date."
+        f"OK: validated {len(apps)} apps, {len(orgs)} orgs, {len(incumbents)} incumbents, "
+        f"{len(features)} features; all {len(outputs)} outputs up to date."
     )
     return 0
 

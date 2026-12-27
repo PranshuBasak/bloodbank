@@ -1,17 +1,22 @@
 {
   "schema": 1,
   "snapshot": "2026-12-27",
+  "metrics_snapshot": "2026-12-27",
+  "history_days": 1,
   "counts": {
     "apps": 49,
     "incumbents": 34,
     "features": 15,
-    "categories": 9
+    "categories": 9,
+    "verified_orgs": 1
   },
   "endpoints": {
     "apps": "./api/v1/apps.json",
     "incumbents": "./api/v1/incumbents.json",
     "features": "./api/v1/features.json",
     "categories": "./api/v1/categories.json",
+    "orgs": "./api/v1/orgs.json",
+    "rankings": "./api/v1/rankings.json",
     "security": "./api/v1/security.json"
   }
 }

@@ -33,10 +33,10 @@ jobs:
             echo "Off-theme color found — keep monochrome + crimson + parchment"
             exit 1
           fi
-      - name: Sanity-check third-party SVGs under site/icons
+      - name: Sanity-check SVGs under site/icons and site/badge
         run: |
-          if grep -rniE '<script|foreignObject|javascript:|on[a-z]+=' site/icons/*.svg; then
-            echo "Unsafe SVG construct found under site/icons/"
+          if grep -rniE '<script|foreignObject|javascript:|on[a-z]+=' site/icons/*.svg site/badge.svg site/badge/*.svg site/badge/apps/*.svg site/catalog-chart.svg; then
+            echo "Unsafe SVG construct found"
             exit 1
           fi
 

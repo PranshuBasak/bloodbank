@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-27",
+  "items": [
+    {
+      "id": "anomalyco",
+      "name": "Anomaly",
+      "github": "anomalyco",
+      "url": "https://github.com/anomalyco",
+      "verified": true,
+      "kind": "language-creator",
+      "verified_source": "github-org-blood-lang-2026-12-27",
+      "verified_at": "2026-12-27",
+      "verification_method": "Official creator organization of the Blood language (https://github.com/anomalyco/blood)."
+    }
+  ]
+}

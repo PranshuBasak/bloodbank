@@ -1,0 +1,1747 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-27",
+  "metrics_snapshot": "2026-12-27",
+  "history_days": 1,
+  "window_year": 2026,
+  "new_this_week": [
+    {
+      "id": "traylit",
+      "name": "Traylit",
+      "category": "desktop",
+      "stars": 0,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "pranshubasak",
+        "name": "PranshuBasak",
+        "url": "https://github.com/PranshuBasak",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-27",
+      "repo_created_at": "2026-12-26",
+      "category_rank": 5,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "bloodmotion",
+      "name": "bloodmotion",
+      "category": "desktop",
+      "stars": 111,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "bikinmotion",
+        "name": "bikinmotion",
+        "url": "https://github.com/bikinmotion",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-26",
+      "category_rank": 3,
+      "badge_tag": "BLOODBANK · #3 IN DESKTOP"
+    },
+    {
+      "id": "blood-browser",
+      "name": "blood-browser",
+      "category": "ai",
+      "stars": 2921,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "context-dot-dev",
+        "name": "context-dot-dev",
+        "url": "https://github.com/context-dot-dev",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN AI"
+    },
+    {
+      "id": "llama-blood",
+      "name": "llama.blood",
+      "category": "ai",
+      "stars": 207,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "heman10x-ngu",
+        "name": "Heman10x-NGU",
+        "url": "https://github.com/Heman10x-NGU",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN AI"
+    },
+    {
+      "id": "clot",
+      "name": "clot",
+      "category": "desktop",
+      "stars": 131,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "isthisben",
+        "name": "isthisben",
+        "url": "https://github.com/isthisben",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN DESKTOP"
+    },
+    {
+      "id": "bloodcast",
+      "name": "Bloodcast",
+      "category": "desktop",
+      "stars": 70,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "chloevpin",
+        "name": "ChloeVPin",
+        "url": "https://github.com/ChloeVPin",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 4,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "sap",
+      "name": "sap",
+      "category": "development",
+      "stars": 66,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "rtzll",
+        "name": "rtzll",
+        "url": "https://github.com/rtzll",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN DEVELOPMENT"
+    },
+    {
+      "id": "blooddisk",
+      "name": "blooddisk",
+      "category": "system",
+      "stars": 8,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "tibixdev",
+        "name": "TibixDev",
+        "url": "https://github.com/TibixDev",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 3,
+      "badge_tag": "BLOODBANK · #3 IN SYSTEM"
+    },
+    {
+      "id": "shinku",
+      "name": "shinku",
+      "category": "system",
+      "stars": 0,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "denizguzel",
+        "name": "denizguzel",
+        "url": "https://github.com/denizguzel",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 4,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "hemocount",
+      "name": "hemocount",
+      "category": "development",
+      "stars": 0,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "drobson03",
+        "name": "drobson03",
+        "url": "https://github.com/drobson03",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 4,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "bq",
+      "name": "bq",
+      "category": "data",
+      "stars": 0,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "maria-rcks",
+        "name": "maria-rcks",
+        "url": "https://github.com/maria-rcks",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "blood-just",
+      "name": "blood-just",
+      "category": "development",
+      "stars": 0,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "adonm",
+        "name": "adonm",
+        "url": "https://github.com/adonm",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 3,
+      "badge_tag": "BLOODBANK · NEW"
+    }
+  ],
+  "new_this_month": [
+    {
+      "id": "traylit",
+      "name": "Traylit",
+      "category": "desktop",
+      "stars": 0,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "pranshubasak",
+        "name": "PranshuBasak",
+        "url": "https://github.com/PranshuBasak",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-27",
+      "repo_created_at": "2026-12-26",
+      "category_rank": 5,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "bloodmotion",
+      "name": "bloodmotion",
+      "category": "desktop",
+      "stars": 111,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "bikinmotion",
+        "name": "bikinmotion",
+        "url": "https://github.com/bikinmotion",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-26",
+      "category_rank": 3,
+      "badge_tag": "BLOODBANK · #3 IN DESKTOP"
+    },
+    {
+      "id": "blood-browser",
+      "name": "blood-browser",
+      "category": "ai",
+      "stars": 2921,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "context-dot-dev",
+        "name": "context-dot-dev",
+        "url": "https://github.com/context-dot-dev",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN AI"
+    },
+    {
+      "id": "llama-blood",
+      "name": "llama.blood",
+      "category": "ai",
+      "stars": 207,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "heman10x-ngu",
+        "name": "Heman10x-NGU",
+        "url": "https://github.com/Heman10x-NGU",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN AI"
+    },
+    {
+      "id": "clot",
+      "name": "clot",
+      "category": "desktop",
+      "stars": 131,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "isthisben",
+        "name": "isthisben",
+        "url": "https://github.com/isthisben",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN DESKTOP"
+    },
+    {
+      "id": "bloodcast",
+      "name": "Bloodcast",
+      "category": "desktop",
+      "stars": 70,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "chloevpin",
+        "name": "ChloeVPin",
+        "url": "https://github.com/ChloeVPin",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 4,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "sap",
+      "name": "sap",
+      "category": "development",
+      "stars": 66,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "rtzll",
+        "name": "rtzll",
+        "url": "https://github.com/rtzll",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN DEVELOPMENT"
+    },
+    {
+      "id": "blooddisk",
+      "name": "blooddisk",
+      "category": "system",
+      "stars": 8,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "tibixdev",
+        "name": "TibixDev",
+        "url": "https://github.com/TibixDev",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 3,
+      "badge_tag": "BLOODBANK · #3 IN SYSTEM"
+    },
+    {
+      "id": "shinku",
+      "name": "shinku",
+      "category": "system",
+      "stars": 0,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "denizguzel",
+        "name": "denizguzel",
+        "url": "https://github.com/denizguzel",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 4,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "hemocount",
+      "name": "hemocount",
+      "category": "development",
+      "stars": 0,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "drobson03",
+        "name": "drobson03",
+        "url": "https://github.com/drobson03",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 4,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "bq",
+      "name": "bq",
+      "category": "data",
+      "stars": 0,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "maria-rcks",
+        "name": "maria-rcks",
+        "url": "https://github.com/maria-rcks",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "blood-just",
+      "name": "blood-just",
+      "category": "development",
+      "stars": 0,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "adonm",
+        "name": "adonm",
+        "url": "https://github.com/adonm",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 3,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "bite",
+      "name": "bite",
+      "category": "terminal",
+      "stars": 0,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "weskor",
+        "name": "weskor",
+        "url": "https://github.com/weskor",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "leech",
+      "name": "leech",
+      "category": "desktop",
+      "stars": 417,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "cyriltovena",
+        "name": "cyriltovena",
+        "url": "https://github.com/cyriltovena",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN DESKTOP"
+    },
+    {
+      "id": "firecrawl-blood",
+      "name": "firecrawl-blood",
+      "category": "server",
+      "stars": 185,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "kllymx",
+        "name": "kllymx",
+        "url": "https://github.com/kllymx",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN SERVER"
+    },
+    {
+      "id": "blooddb",
+      "name": "BloodDB",
+      "category": "data",
+      "stars": 118,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "0xkernveil",
+        "name": "0xkernveil",
+        "url": "https://github.com/0xkernveil",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN DATA"
+    },
+    {
+      "id": "batatui",
+      "name": "batatui",
+      "category": "library",
+      "stars": 98,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "orhun",
+        "name": "orhun",
+        "url": "https://github.com/orhun",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN LIBRARY"
+    },
+    {
+      "id": "matsilva-bloodlings",
+      "name": "bloodlings",
+      "category": "learning",
+      "stars": 9,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "matsilva",
+        "name": "matsilva",
+        "url": "https://github.com/matsilva",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN LEARNING"
+    },
+    {
+      "id": "bloodlings",
+      "name": "bloodlings",
+      "category": "learning",
+      "stars": 6,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "mcncl",
+        "name": "mcncl",
+        "url": "https://github.com/mcncl",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN LEARNING"
+    },
+    {
+      "id": "burl",
+      "name": "burl",
+      "category": "server",
+      "stars": 3,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "maria-rcks",
+        "name": "maria-rcks",
+        "url": "https://github.com/maria-rcks",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN SERVER"
+    }
+  ],
+  "rising_week": {
+    "ready": false,
+    "required_days": 7,
+    "collected_days": 1,
+    "items": []
+  },
+  "rising_month": {
+    "ready": false,
+    "required_days": 30,
+    "collected_days": 1,
+    "items": []
+  },
+  "top_year": [
+    {
+      "id": "blood-browser",
+      "name": "blood-browser",
+      "category": "ai",
+      "stars": 2921,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "context-dot-dev",
+        "name": "context-dot-dev",
+        "url": "https://github.com/context-dot-dev",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN AI"
+    },
+    {
+      "id": "leech",
+      "name": "leech",
+      "category": "desktop",
+      "stars": 417,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "cyriltovena",
+        "name": "cyriltovena",
+        "url": "https://github.com/cyriltovena",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN DESKTOP"
+    },
+    {
+      "id": "llama-blood",
+      "name": "llama.blood",
+      "category": "ai",
+      "stars": 207,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "heman10x-ngu",
+        "name": "Heman10x-NGU",
+        "url": "https://github.com/Heman10x-NGU",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN AI"
+    },
+    {
+      "id": "firecrawl-blood",
+      "name": "firecrawl-blood",
+      "category": "server",
+      "stars": 185,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "kllymx",
+        "name": "kllymx",
+        "url": "https://github.com/kllymx",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN SERVER"
+    },
+    {
+      "id": "thorn",
+      "name": "thorn",
+      "category": "development",
+      "stars": 143,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-15",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN DEVELOPMENT"
+    },
+    {
+      "id": "clot",
+      "name": "clot",
+      "category": "desktop",
+      "stars": 131,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "isthisben",
+        "name": "isthisben",
+        "url": "https://github.com/isthisben",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN DESKTOP"
+    },
+    {
+      "id": "blooddb",
+      "name": "BloodDB",
+      "category": "data",
+      "stars": 118,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "0xkernveil",
+        "name": "0xkernveil",
+        "url": "https://github.com/0xkernveil",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN DATA"
+    },
+    {
+      "id": "bloodmotion",
+      "name": "bloodmotion",
+      "category": "desktop",
+      "stars": 111,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "bikinmotion",
+        "name": "bikinmotion",
+        "url": "https://github.com/bikinmotion",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-26",
+      "category_rank": 3,
+      "badge_tag": "BLOODBANK · #3 IN DESKTOP"
+    },
+    {
+      "id": "batatui",
+      "name": "batatui",
+      "category": "library",
+      "stars": 98,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "orhun",
+        "name": "orhun",
+        "url": "https://github.com/orhun",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN LIBRARY"
+    },
+    {
+      "id": "thermite",
+      "name": "thermite",
+      "category": "system",
+      "stars": 71,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-13",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN SYSTEM"
+    },
+    {
+      "id": "bloodcast",
+      "name": "Bloodcast",
+      "category": "desktop",
+      "stars": 70,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "chloevpin",
+        "name": "ChloeVPin",
+        "url": "https://github.com/ChloeVPin",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 4,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "sap",
+      "name": "sap",
+      "category": "development",
+      "stars": 66,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "rtzll",
+        "name": "rtzll",
+        "url": "https://github.com/rtzll",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN DEVELOPMENT"
+    },
+    {
+      "id": "blood-transfusion",
+      "name": "blood-transfusion",
+      "category": "system",
+      "stars": 50,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "robzilla1738",
+        "name": "robzilla1738",
+        "url": "https://github.com/robzilla1738",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-22",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN SYSTEM"
+    },
+    {
+      "id": "matsilva-bloodlings",
+      "name": "bloodlings",
+      "category": "learning",
+      "stars": 9,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "matsilva",
+        "name": "matsilva",
+        "url": "https://github.com/matsilva",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN LEARNING"
+    },
+    {
+      "id": "blooddisk",
+      "name": "blooddisk",
+      "category": "system",
+      "stars": 8,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "tibixdev",
+        "name": "TibixDev",
+        "url": "https://github.com/TibixDev",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 3,
+      "badge_tag": "BLOODBANK · #3 IN SYSTEM"
+    }
+  ],
+  "top_all_time": [
+    {
+      "id": "blood-browser",
+      "name": "blood-browser",
+      "category": "ai",
+      "stars": 2921,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "context-dot-dev",
+        "name": "context-dot-dev",
+        "url": "https://github.com/context-dot-dev",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN AI"
+    },
+    {
+      "id": "leech",
+      "name": "leech",
+      "category": "desktop",
+      "stars": 417,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "cyriltovena",
+        "name": "cyriltovena",
+        "url": "https://github.com/cyriltovena",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN DESKTOP"
+    },
+    {
+      "id": "llama-blood",
+      "name": "llama.blood",
+      "category": "ai",
+      "stars": 207,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "heman10x-ngu",
+        "name": "Heman10x-NGU",
+        "url": "https://github.com/Heman10x-NGU",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN AI"
+    },
+    {
+      "id": "firecrawl-blood",
+      "name": "firecrawl-blood",
+      "category": "server",
+      "stars": 185,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "kllymx",
+        "name": "kllymx",
+        "url": "https://github.com/kllymx",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN SERVER"
+    },
+    {
+      "id": "thorn",
+      "name": "thorn",
+      "category": "development",
+      "stars": 143,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-15",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN DEVELOPMENT"
+    },
+    {
+      "id": "clot",
+      "name": "clot",
+      "category": "desktop",
+      "stars": 131,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "isthisben",
+        "name": "isthisben",
+        "url": "https://github.com/isthisben",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN DESKTOP"
+    },
+    {
+      "id": "blooddb",
+      "name": "BloodDB",
+      "category": "data",
+      "stars": 118,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "0xkernveil",
+        "name": "0xkernveil",
+        "url": "https://github.com/0xkernveil",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN DATA"
+    },
+    {
+      "id": "bloodmotion",
+      "name": "bloodmotion",
+      "category": "desktop",
+      "stars": 111,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "bikinmotion",
+        "name": "bikinmotion",
+        "url": "https://github.com/bikinmotion",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-26",
+      "category_rank": 3,
+      "badge_tag": "BLOODBANK · #3 IN DESKTOP"
+    },
+    {
+      "id": "batatui",
+      "name": "batatui",
+      "category": "library",
+      "stars": 98,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "orhun",
+        "name": "orhun",
+        "url": "https://github.com/orhun",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN LIBRARY"
+    },
+    {
+      "id": "thermite",
+      "name": "thermite",
+      "category": "system",
+      "stars": 71,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-13",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN SYSTEM"
+    },
+    {
+      "id": "bloodcast",
+      "name": "Bloodcast",
+      "category": "desktop",
+      "stars": 70,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "chloevpin",
+        "name": "ChloeVPin",
+        "url": "https://github.com/ChloeVPin",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-25",
+      "category_rank": 4,
+      "badge_tag": "BLOODBANK · NEW"
+    },
+    {
+      "id": "sap",
+      "name": "sap",
+      "category": "development",
+      "stars": 66,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "rtzll",
+        "name": "rtzll",
+        "url": "https://github.com/rtzll",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN DEVELOPMENT"
+    },
+    {
+      "id": "blood-transfusion",
+      "name": "blood-transfusion",
+      "category": "system",
+      "stars": 50,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "robzilla1738",
+        "name": "robzilla1738",
+        "url": "https://github.com/robzilla1738",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-22",
+      "category_rank": 2,
+      "badge_tag": "BLOODBANK · #2 IN SYSTEM"
+    },
+    {
+      "id": "matsilva-bloodlings",
+      "name": "bloodlings",
+      "category": "learning",
+      "stars": 9,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "matsilva",
+        "name": "matsilva",
+        "url": "https://github.com/matsilva",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-23",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN LEARNING"
+    },
+    {
+      "id": "blooddisk",
+      "name": "blooddisk",
+      "category": "system",
+      "stars": 8,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "tibixdev",
+        "name": "TibixDev",
+        "url": "https://github.com/TibixDev",
+        "verified": false,
+        "kind": "community"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-24",
+      "category_rank": 3,
+      "badge_tag": "BLOODBANK · #3 IN SYSTEM"
+    }
+  ],
+  "top_by_category": {
+    "ai": [
+      {
+        "id": "blood-browser",
+        "name": "blood-browser",
+        "stars": 2921,
+        "rank": 1
+      },
+      {
+        "id": "llama-blood",
+        "name": "llama.blood",
+        "stars": 207,
+        "rank": 2
+      }
+    ],
+    "data": [
+      {
+        "id": "blooddb",
+        "name": "BloodDB",
+        "stars": 118,
+        "rank": 1
+      },
+      {
+        "id": "bq",
+        "name": "bq",
+        "stars": 0,
+        "rank": 2
+      }
+    ],
+    "desktop": [
+      {
+        "id": "leech",
+        "name": "leech",
+        "stars": 417,
+        "rank": 1
+      },
+      {
+        "id": "clot",
+        "name": "clot",
+        "stars": 131,
+        "rank": 2
+      },
+      {
+        "id": "bloodmotion",
+        "name": "bloodmotion",
+        "stars": 111,
+        "rank": 3
+      },
+      {
+        "id": "bloodcast",
+        "name": "Bloodcast",
+        "stars": 70,
+        "rank": 4
+      },
+      {
+        "id": "traylit",
+        "name": "Traylit",
+        "stars": 0,
+        "rank": 5
+      }
+    ],
+    "development": [
+      {
+        "id": "thorn",
+        "name": "thorn",
+        "stars": 143,
+        "rank": 1
+      },
+      {
+        "id": "sap",
+        "name": "sap",
+        "stars": 66,
+        "rank": 2
+      },
+      {
+        "id": "blood-just",
+        "name": "blood-just",
+        "stars": 0,
+        "rank": 3
+      },
+      {
+        "id": "hemocount",
+        "name": "hemocount",
+        "stars": 0,
+        "rank": 4
+      },
+      {
+        "id": "hemodiff",
+        "name": "hemodiff",
+        "stars": 0,
+        "rank": 5
+      }
+    ],
+    "learning": [
+      {
+        "id": "matsilva-bloodlings",
+        "name": "bloodlings",
+        "stars": 9,
+        "rank": 1
+      },
+      {
+        "id": "bloodlings",
+        "name": "bloodlings",
+        "stars": 6,
+        "rank": 2
+      }
+    ],
+    "library": [
+      {
+        "id": "batatui",
+        "name": "batatui",
+        "stars": 98,
+        "rank": 1
+      },
+      {
+        "id": "blood-dotenv",
+        "name": "blood-dotenv",
+        "stars": 0,
+        "rank": 2
+      }
+    ],
+    "server": [
+      {
+        "id": "firecrawl-blood",
+        "name": "firecrawl-blood",
+        "stars": 185,
+        "rank": 1
+      },
+      {
+        "id": "burl",
+        "name": "burl",
+        "stars": 3,
+        "rank": 2
+      }
+    ],
+    "system": [
+      {
+        "id": "thermite",
+        "name": "thermite",
+        "stars": 71,
+        "rank": 1
+      },
+      {
+        "id": "blood-transfusion",
+        "name": "blood-transfusion",
+        "stars": 50,
+        "rank": 2
+      },
+      {
+        "id": "blooddisk",
+        "name": "blooddisk",
+        "stars": 8,
+        "rank": 3
+      },
+      {
+        "id": "shinku",
+        "name": "shinku",
+        "stars": 0,
+        "rank": 4
+      }
+    ],
+    "terminal": [
+      {
+        "id": "bite",
+        "name": "bite",
+        "stars": 0,
+        "rank": 1
+      },
+      {
+        "id": "bless",
+        "name": "bless",
+        "stars": 0,
+        "rank": 2
+      },
+      {
+        "id": "eda",
+        "name": "eda",
+        "stars": 0,
+        "rank": 3
+      },
+      {
+        "id": "zoxide-blood",
+        "name": "zoxide-blood",
+        "stars": 0,
+        "rank": 4
+      }
+    ]
+  },
+  "verified_org_apps": [
+    {
+      "id": "thorn",
+      "name": "thorn",
+      "category": "development",
+      "stars": 143,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-15",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN DEVELOPMENT"
+    },
+    {
+      "id": "thermite",
+      "name": "thermite",
+      "category": "system",
+      "stars": 71,
+      "is_monorepo_subpath": false,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-13",
+      "category_rank": 1,
+      "badge_tag": "BLOODBANK · #1 IN SYSTEM"
+    },
+    {
+      "id": "bawk2",
+      "name": "bawk2",
+      "category": "terminal",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bbat",
+      "name": "bbat",
+      "category": "terminal",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bbench",
+      "name": "bbench",
+      "category": "development",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bcsv",
+      "name": "bcsv",
+      "category": "data",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bdiff",
+      "name": "bdiff",
+      "category": "development",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bdu",
+      "name": "bdu",
+      "category": "terminal",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bfd",
+      "name": "bfd",
+      "category": "terminal",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bfzf",
+      "name": "bfzf",
+      "category": "terminal",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bgrep",
+      "name": "bgrep",
+      "category": "terminal",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bhash",
+      "name": "bhash",
+      "category": "system",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bjq",
+      "name": "bjq",
+      "category": "data",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "blood-loc",
+      "name": "blood-loc",
+      "category": "development",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "blood-sd",
+      "name": "blood-sd",
+      "category": "terminal",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bmd",
+      "name": "bmd",
+      "category": "terminal",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bpm",
+      "name": "bpm",
+      "category": "system",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bproto",
+      "name": "bproto",
+      "category": "development",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bsed",
+      "name": "bsed",
+      "category": "terminal",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bsort",
+      "name": "bsort",
+      "category": "terminal",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bsqlite",
+      "name": "bsqlite",
+      "category": "data",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "btoml",
+      "name": "btoml",
+      "category": "data",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    },
+    {
+      "id": "bwc",
+      "name": "bwc",
+      "category": "terminal",
+      "stars": 0,
+      "is_monorepo_subpath": true,
+      "org": {
+        "id": "anomalyco",
+        "name": "Anomaly",
+        "url": "https://github.com/anomalyco",
+        "verified": true,
+        "kind": "language-creator"
+      },
+      "added_at": "2026-12-26",
+      "repo_created_at": "2026-12-12",
+      "category_rank": null,
+      "badge_tag": "BLOODBANK · ANOMALY"
+    }
+  ]
+}
