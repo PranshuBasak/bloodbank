@@ -4,10 +4,21 @@
   var THEME_KEY = "bloodbank:theme";
   var THEME_COLORS = { dark: "#0A0A0A", light: "#FAF8F6" };
 
+  var APP_ICONS = {
+    bloodcast: "./icons/bloodcast.png",
+    shinku: "./icons/shinku.png"
+  };
+
+  var APP_BANNERS = {
+    clot: "./icons/clot-logo.svg"
+  };
+
+  var effectsStage = null;
+
   var EFFECTS_DECK = {
     pure: {
       fnLabel: "search_apps",
-      wires: [],
+      caps: { pure: true, env: false, fs: false, stdio: false, fault: false },
       caption: "pkg/core/search.blood — zero host authority",
       raw: "pub fn search_apps(apps: Vec<AppEntry>, query: SearchQuery) -> Vec<SearchResult>",
       lines: [
@@ -19,7 +30,7 @@
     },
     json: {
       fnLabel: "decode_apps_json",
-      wires: [],
+      caps: { pure: true, env: false, fs: false, stdio: false, fault: false },
       caption: "pkg/core/catalog_json.blood — pure parser",
       raw: "pub fn decode_apps_json(bytes: [u8]) -> Vec<AppEntry> fails { std.json.Bad }",
       lines: [
@@ -30,7 +41,7 @@
     },
     cli: {
       fnLabel: "cmd_transfuse",
-      wires: ["env", "fs", "stdio"],
+      caps: { pure: false, env: true, fs: true, stdio: true, fault: false },
       caption: "apps/bloodbank/main.blood — local scan only",
       raw: "priv fn cmd_transfuse() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio }",
       lines: [
@@ -41,7 +52,7 @@
     },
     guard: {
       fnLabel: "install (blocked)",
-      wires: ["stdio"],
+      caps: { pure: false, env: false, fs: false, stdio: true, fault: true },
       caption: "Refuses unverified remote downloads (exit 1)",
       raw: "\"install\" => { write_line(\"Refusing unverified remote install.\")?; 1 }",
       lines: [
@@ -314,6 +325,26 @@
     state.inkStir(0.9);
   }
 
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+
+  function makeAppIcon(app, cls) {
+    var official = APP_ICONS[app.id];
+    if (official) {
+      return el("img", { class: cls, src: official, alt: "", loading: "lazy" });
+    }
+    var src = window.BloodSheetFX ? window.BloodSheetFX.categoryIcon(app.category, currentTheme()) : "";
+    return el("img", { class: cls, src: src, "data-cat-icon": app.category, alt: "" });
+  }
+
+  function refreshIconsForTheme(theme) {
+    if (!window.BloodSheetFX) return;
+    Array.prototype.forEach.call(document.querySelectorAll("img[data-cat-icon]"), function (img) {
+      img.setAttribute("src", window.BloodSheetFX.categoryIcon(img.getAttribute("data-cat-icon"), theme));
+    });
+  }
+
   function applyTheme(name) {
     if (name !== "light" && name !== "dark") name = "dark";
     document.documentElement.setAttribute("data-theme", name);
@@ -323,6 +354,8 @@
       btn.setAttribute("aria-pressed", btn.getAttribute("data-set-theme") === name ? "true" : "false");
     });
     try { localStorage.setItem(THEME_KEY, name); } catch (_) {}
+    refreshIconsForTheme(name);
+    if (effectsStage) effectsStage.refreshTheme();
     if (state.inkStir) state.inkStir(0.9);
   }
 
@@ -488,19 +521,26 @@
     document.getElementById("sim-bar-partial").style.width = total ? (partial / total) * 100 + "%" : "0%";
   }
 
+  function initEffectsStage() {
+    if (!window.BloodSheetFX) return;
+    var stage = document.getElementById("fx-stage");
+    var wires = document.getElementById("fx-wires");
+    if (!stage || !wires) return;
+    effectsStage = window.BloodSheetFX.createEffectsStage(stage, wires, {
+      fnChip: document.getElementById("fx-fn-canvas"),
+      shield: document.getElementById("fx-pure-canvas"),
+      dial: document.getElementById("fx-env-canvas"),
+      drive: document.getElementById("fx-fs-canvas"),
+      scope: document.getElementById("fx-stdio-canvas")
+    });
+  }
+
   function renderEffectsDeck() {
     var fx = EFFECTS_DECK[state.activeFx];
     document.getElementById("wire-fn-label").textContent = fx.fnLabel;
     document.getElementById("wire-caption").textContent = fx.caption;
     renderTokens(document.getElementById("fx-code"), fx.lines);
-    ["env", "fs", "stdio"].forEach(function (w) {
-      var on = fx.wires.indexOf(w) !== -1;
-      document.getElementById("wire-" + w).classList.toggle("is-active", on);
-      document.getElementById("node-" + w).classList.toggle("is-active", on);
-    });
-    var pure = fx.wires.length === 0;
-    document.getElementById("wire-pure").classList.toggle("is-active", pure);
-    document.getElementById("node-pure").classList.toggle("is-active", pure);
+    if (effectsStage) effectsStage.setMode(fx.caps);
   }
 
   var drawerCloseTimer = 0;
@@ -521,9 +561,17 @@
     if (drawerCloseTimer) { window.clearTimeout(drawerCloseTimer); drawerCloseTimer = 0; }
     var back = document.getElementById("drawer-backdrop");
     var body = document.getElementById("drawer-body");
+    var iconSlot = document.getElementById("drawer-icon");
+    if (iconSlot) {
+      iconSlot.textContent = "";
+      iconSlot.appendChild(makeAppIcon(app, "bs-drawer-icon"));
+    }
     document.getElementById("drawer-title").textContent = app.name;
     document.getElementById("drawer-sub").textContent = app.category + (app.official ? " · official anomalyco/blood" : " · community");
     body.textContent = "";
+    if (APP_BANNERS[app.id]) {
+      body.appendChild(el("img", { class: "bs-drawer-banner", src: APP_BANNERS[app.id], alt: app.name + " logo" }));
+    }
     body.appendChild(el("p", { class: "bs-drawer-desc" }, app.description));
 
     var meta = el("div", { class: "bs-meta-grid" });
@@ -689,9 +737,12 @@
       var app = row.app;
       var card = el("article", { class: "bs-card" });
       var head = el("div", { class: "bs-card-head" });
+      var left = el("div", { class: "bs-app-head-left" });
+      left.appendChild(makeAppIcon(app, "bs-app-icon"));
       var title = el("h3", { class: "bs-card-title" });
       title.appendChild(el("a", { href: app.url, target: "_blank", rel: "noopener noreferrer" }, app.name));
-      head.appendChild(title);
+      left.appendChild(title);
+      head.appendChild(left);
       head.appendChild(el("span", { class: "bs-badge" }, app.category));
       card.appendChild(head);
       card.appendChild(el("p", { class: "bs-card-desc" }, app.description));
@@ -909,6 +960,7 @@
     bindTabs();
     bindControls();
     initScrollSpy();
+    initEffectsStage();
     renderEffectsDeck();
     loadDataPreview("./llms.txt");
     refreshAllIndicators();

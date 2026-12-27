@@ -199,32 +199,62 @@
               <span class="bs-tab-indicator" aria-hidden="true"></span>
             </div>
             <div class="bs-panel">
-              <svg id="wire-svg" class="bs-wire-svg" viewBox="0 0 760 156" role="img" aria-label="Blood capability diagram">
-                <path id="wire-env" class="bs-wire-path" d="M 272 78 C 350 78, 370 28, 464 28"/>
-                <path id="wire-fs" class="bs-wire-path" d="M 272 78 C 350 78, 370 78, 464 78"/>
-                <path id="wire-stdio" class="bs-wire-path" d="M 272 78 C 350 78, 370 128, 464 128"/>
-                <path id="wire-pure" class="bs-wire-path" d="M 144 106 L 144 134 L 296 134"/>
-                <g id="node-fn" class="bs-wire-node is-active">
-                  <rect x="16" y="50" width="256" height="56" rx="3"/>
-                  <text id="wire-fn-label" x="144" y="83" text-anchor="middle">search_apps</text>
-                </g>
-                <g id="node-pure" class="bs-wire-node">
-                  <rect x="296" y="118" width="124" height="32" rx="3"/>
-                  <text x="358" y="139" text-anchor="middle">caps: []</text>
-                </g>
-                <g id="node-env" class="bs-wire-node">
-                  <rect x="464" y="12" width="280" height="32" rx="3"/>
-                  <text x="604" y="33" text-anchor="middle">std.sys.Env</text>
-                </g>
-                <g id="node-fs" class="bs-wire-node">
-                  <rect x="464" y="62" width="280" height="32" rx="3"/>
-                  <text x="604" y="83" text-anchor="middle">std.sys.Fs (8 MiB max)</text>
-                </g>
-                <g id="node-stdio" class="bs-wire-node">
-                  <rect x="464" y="112" width="280" height="32" rx="3"/>
-                  <text x="604" y="133" text-anchor="middle">std.sys.Stdio</text>
-                </g>
-              </svg>
+              <div id="fx-stage" class="bs-fx-stage" role="img" aria-label="Blood capability hardware diagram">
+                <svg id="fx-wires" class="bs-fx-wires" aria-hidden="true">
+                  <g data-cable="pure">
+                    <path class="bs-pen-ghost"/>
+                    <path class="bs-pen"/>
+                    <path class="bs-call-spark" stroke-dasharray=".2 2" pathLength="1" opacity="0"/>
+                    <circle class="bs-fx-dot" r="3"/>
+                    <circle class="bs-fx-socket" r="4.5"/>
+                  </g>
+                  <g data-cable="env">
+                    <path class="bs-pen-ghost"/>
+                    <path class="bs-pen"/>
+                    <path class="bs-call-spark" stroke-dasharray=".2 2" pathLength="1" opacity="0"/>
+                    <circle class="bs-fx-dot" r="3"/>
+                    <circle class="bs-fx-socket" r="4.5"/>
+                  </g>
+                  <g data-cable="fs">
+                    <path class="bs-pen-ghost"/>
+                    <path class="bs-pen"/>
+                    <path class="bs-call-spark" stroke-dasharray=".2 2" pathLength="1" opacity="0"/>
+                    <circle class="bs-fx-dot" r="3"/>
+                    <circle class="bs-fx-socket" r="4.5"/>
+                  </g>
+                  <g data-cable="stdio">
+                    <path class="bs-pen-ghost"/>
+                    <path class="bs-pen"/>
+                    <path class="bs-call-spark" stroke-dasharray=".2 2" pathLength="1" opacity="0"/>
+                    <circle class="bs-fx-dot" r="3"/>
+                    <circle class="bs-fx-socket" r="4.5"/>
+                  </g>
+                </svg>
+                <div class="bs-fx-left">
+                  <div class="bs-fx-device">
+                    <canvas id="fx-fn-canvas" class="bs-fx-art bs-fx-art-fn" aria-hidden="true"></canvas>
+                    <span id="wire-fn-label" class="bs-fx-cap">search_apps</span>
+                  </div>
+                  <div class="bs-fx-device">
+                    <canvas id="fx-pure-canvas" class="bs-fx-art bs-fx-art-pure" aria-hidden="true"></canvas>
+                    <span class="bs-fx-cap">caps: []</span>
+                  </div>
+                </div>
+                <div class="bs-fx-right">
+                  <div class="bs-fx-device">
+                    <canvas id="fx-env-canvas" class="bs-fx-art" aria-hidden="true"></canvas>
+                    <span class="bs-fx-cap">std.sys.Env</span>
+                  </div>
+                  <div class="bs-fx-device">
+                    <canvas id="fx-fs-canvas" class="bs-fx-art" aria-hidden="true"></canvas>
+                    <span class="bs-fx-cap">std.sys.Fs (8 MiB)</span>
+                  </div>
+                  <div class="bs-fx-device">
+                    <canvas id="fx-stdio-canvas" class="bs-fx-art" aria-hidden="true"></canvas>
+                    <span class="bs-fx-cap">std.sys.Stdio</span>
+                  </div>
+                </div>
+              </div>
               <div class="bs-row-between">
                 <span id="wire-caption" class="bs-rail-note"></span>
                 <button id="fx-copy" type="button" class="bs-copy-btn">copy</button>
@@ -287,9 +317,12 @@
   <div id="drawer-backdrop" class="bs-overlay" hidden>
     <aside id="app-drawer" class="bs-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
       <div class="bs-drawer-head">
-        <div>
-          <h2 id="drawer-title">App</h2>
-          <span id="drawer-sub" class="bs-rail-note"></span>
+        <div class="bs-drawer-head-left">
+          <div id="drawer-icon" class="bs-drawer-icon-slot"></div>
+          <div>
+            <h2 id="drawer-title">App</h2>
+            <span id="drawer-sub" class="bs-rail-note"></span>
+          </div>
         </div>
         <button id="drawer-close" type="button" class="bs-btn">Close</button>
       </div>
@@ -310,6 +343,7 @@
     </section>
   </div>
 
+  <script src="./blood-sheet-fx.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
