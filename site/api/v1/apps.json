@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "snapshot": "2026-12-26",
+  "snapshot": "2026-12-27",
   "items": [
     {
       "id": "blood-browser",
@@ -1531,6 +1531,33 @@
       "checksum_verified": false,
       "verified_source": "awesome-blood-2026-12-26",
       "verified_at": "2026-12-26"
+    },
+    {
+      "id": "traylit",
+      "name": "Traylit",
+      "repository": "https://github.com/PranshuBasak/Traylit",
+      "subpath": "",
+      "url": "https://github.com/PranshuBasak/Traylit",
+      "homepage": "https://traylit.pranshubasak.site",
+      "category": "desktop",
+      "kind": "application",
+      "description": "Sixty small image, video, audio, text and file tools behind one icon in the Windows tray.",
+      "license": "MIT",
+      "stars": 0,
+      "official": false,
+      "gui": true,
+      "binaries": [],
+      "platforms": [
+        "windows"
+      ],
+      "features": [
+        "gui"
+      ],
+      "keywords": [],
+      "replaces": [],
+      "checksum_verified": false,
+      "verified_source": "github-PranshuBasak-Traylit-2026-12-27",
+      "verified_at": "2026-12-27"
     },
     {
       "id": "zoxide-blood",
