@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  cachix.enable = false;
+
   packages = [
     pkgs.blood
     pkgs.clang

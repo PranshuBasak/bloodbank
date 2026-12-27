@@ -2,6 +2,7 @@
 .devenv/
 .devenv.*
 .direnv/
+.pre-commit-config.yaml
 result
 
 # Blood compiler artifacts and cache
