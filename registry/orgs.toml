@@ -1,0 +1,17 @@
+# Verified organizations on BloodBank.
+# Adding a new [[org]] requires a PR with documented ownership proof:
+#   1. GitHub Verified Domain on the org profile, OR
+#   2. PR opened/approved by a public org owner/maintainer, OR
+#   3. DNS TXT / /.well-known/bloodbank.txt on the org's primary domain.
+# Verification is always manual and auditable; never automated.
+
+[[org]]
+id = "anomalyco"
+name = "Anomaly"
+github = "anomalyco"
+url = "https://github.com/anomalyco"
+verified = true
+kind = "language-creator"
+verified_source = "github-org-blood-lang-2026-12-27"
+verified_at = "2026-12-27"
+verification_method = "Official creator organization of the Blood language (https://github.com/anomalyco/blood)."
