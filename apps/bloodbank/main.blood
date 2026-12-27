@@ -1,35 +1,274 @@
 /// BloodBank CLI entrypoint.
-/// Subcommands: search, list, info, compare, transfuse, donate, install, uninstall, replace, restore, mcp.
+/// Subcommands: list, search, info, compare, transfuse, donate, install, uninstall, replace, restore, mcp.
 ///
 /// Security boundary (Blood v0.0.24 pre-alpha):
-/// Remote HTTPS fetches and SHA-256 verification are delegated to system
+/// Remote HTTPS fetches and SHA-256 verification must use system
 /// `curl --proto '=https' --tlsv1.2` and `sha256sum` until Blood's crypto/TLS stack is audited.
 namespace bloodbank
 
+priv fn catalog_dir() -> str needs { std.sys.Env } {
+    std.sys.Env.var_non_empty("BLOODBANK_DATA_DIR") ?? "site/api/v1"
+}
+
+priv fn load_apps() -> Vec<bloodbank_core.AppEntry> needs { std.sys.Env, std.sys.Fs } fails { std.sys.IoError, std.json.Bad } {
+    let path: str = std.path.join(catalog_dir(), "apps.json")
+    let raw: std.bytes.Bytes = std.sys.Fs.read_regular_bounded(path, 8388608)?
+    bloodbank_core.decode_apps_json(raw.view_of())?
+}
+
+priv fn load_incumbents() -> Vec<bloodbank_core.Incumbent> needs { std.sys.Env, std.sys.Fs } fails { std.sys.IoError, std.json.Bad } {
+    let path: str = std.path.join(catalog_dir(), "incumbents.json")
+    let raw: std.bytes.Bytes = std.sys.Fs.read_regular_bounded(path, 8388608)?
+    bloodbank_core.decode_incumbents_json(raw.view_of())?
+}
+
+priv fn find_app(apps: Vec<bloodbank_core.AppEntry>, target: str) -> Option<bloodbank_core.AppEntry> {
+    for app in apps.view_of() {
+        if app.id == target || app.name == target {
+            return .Some(app.clone())
+        }
+    }
+    .None
+}
+
+priv fn replaces_summary(app: bloodbank_core.AppEntry) -> str {
+    let parts: Vec<str> = []
+    for rep in app.replaces.view_of() {
+        let label: str = bloodbank_core.relation_label(rep.relation)
+        parts.push("${rep.id} ($label)")
+    }
+    if parts.is_empty() {
+        "-"
+    } else {
+        std.text.join(parts, ", ")
+    }
+}
+
+priv fn write_line(line: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let out: str = line.clone()
+    out.push("\n")
+    std.sys.Stdio.write_out(out)?
+}
+
 priv fn print_usage() needs { std.sys.Stdio } fails { std.sys.IoError } {
-    std.sys.Stdio.write_out("bloodbank - App store & CLI for software written in Blood (pre-alpha)\n")?
-    std.sys.Stdio.write_out("\nUsage:\n")?
-    std.sys.Stdio.write_out("  bloodbank list [--json]\n")?
-    std.sys.Stdio.write_out("  bloodbank search <query> [--need <feature>] [--include-unknown]\n")?
-    std.sys.Stdio.write_out("  bloodbank info <app-id>\n")?
-    std.sys.Stdio.write_out("  bloodbank compare <app-a> <app-b>\n")?
-    std.sys.Stdio.write_out("  bloodbank transfuse       Scan PATH for incumbents with Blood replacements\n")?
-    std.sys.Stdio.write_out("  bloodbank donate          Validate a local registry manifest draft\n")?
-    std.sys.Stdio.write_out("  bloodbank install <id>    Verify checksum via system curl/sha256sum before staging\n")?
-    std.sys.Stdio.write_out("  bloodbank uninstall <id>  Remove only files tracked in bloodbank receipts\n")?
-    std.sys.Stdio.write_out("  bloodbank replace <id>    Create reversible PATH shims under ~/.blood/shims\n")?
-    std.sys.Stdio.write_out("  bloodbank restore <id>    Remove bloodbank shim while keeping app installed\n")?
-    std.sys.Stdio.write_out("  bloodbank mcp             Run local stdio MCP server (approval-gated)\n")?
-    std.sys.Stdio.write_out("\nSecurity notice: Blood crypto/TLS is pre-alpha and unaudited.\n")?
-    std.sys.Stdio.write_out("Remote installs must verify HTTPS via system curl and SHA-256 via sha256sum.\n")?
+    write_line("bloodbank - App store & CLI for software written in Blood (pre-alpha)")?
+    write_line("")?
+    write_line("Usage:")?
+    write_line("  bloodbank list [--official] [--gui]")?
+    write_line("  bloodbank search <query...> [--need <feature>] [--category <cat>] [--include-unknown]")?
+    write_line("  bloodbank info <app-id>")?
+    write_line("  bloodbank compare <app-a> <app-b>")?
+    write_line("  bloodbank transfuse       Scan PATH for incumbents with Blood replacements")?
+    write_line("  bloodbank donate          How to validate and submit a registry manifest")?
+    write_line("  bloodbank install <id>    Refuses unverified remote install until curl/sha256sum wired")?
+    write_line("  bloodbank uninstall <id>  Planned receipt-based removal")?
+    write_line("  bloodbank replace <id>    Planned reversible PATH shims under ~/.blood/shims")?
+    write_line("  bloodbank restore <id>    Planned shim removal")?
+    write_line("  bloodbank mcp             Planned approval-gated local stdio MCP server")?
+    write_line("")?
+    write_line("Env: BLOODBANK_DATA_DIR (default: site/api/v1)")?
+    write_line("Security notice: Blood crypto/TLS is pre-alpha and unaudited.")?
 }
 
-priv fn print_security_notice() needs { std.sys.Stdio } fails { std.sys.IoError } {
-    std.sys.Stdio.write_out("Notice: this subcommand is scaffolded for Blood 0.0.24+ verification.\n")?
-    std.sys.Stdio.write_out("Run `python3 tools/build_registry.py --check` to validate the registry today.\n")?
+priv fn cmd_list(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    let official_only: bool = false
+    let gui_only: bool = false
+    for i in 1..args.len() {
+        let arg: str = args[i]
+        if arg == "--official" {
+            official_only = true
+        } else if arg == "--gui" {
+            gui_only = true
+        }
+    }
+    let apps: Vec<bloodbank_core.AppEntry> = load_apps()?
+    let shown: u64 = 0
+    for app in apps.view_of() {
+        if official_only && !app.official {
+            continue
+        }
+        if gui_only && !app.gui {
+            continue
+        }
+        let origin: str = if app.official { "official" } else { "community" }
+        let rep: str = replaces_summary(app)
+        write_line("${app.id}\t${app.category}\t$origin\treplaces: $rep")?
+        shown += 1
+    }
+    write_line("\n$shown apps listed.")?
+    0
 }
 
-pub fn dispatch(args: Vec<str>) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+priv fn cmd_search(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    let words: Vec<str> = []
+    let need: Vec<str> = []
+    let category: str = ""
+    let include_unknown: bool = false
+    let idx: u64 = 1
+    while (idx < args.len()) {
+        let arg: str = args[idx]
+        if arg == "--need" && idx + 1 < args.len() {
+            need.push(args[idx + 1].clone())
+            idx += 2
+        } else if arg == "--category" && idx + 1 < args.len() {
+            category = args[idx + 1].clone()
+            idx += 2
+        } else if arg == "--include-unknown" {
+            include_unknown = true
+            idx += 1
+        } else {
+            words.push(arg.clone())
+            idx += 1
+        }
+    }
+    let apps: Vec<bloodbank_core.AppEntry> = load_apps()?
+    let query: bloodbank_core.SearchQuery = bloodbank_core.SearchQuery {
+        text: std.text.join(words, " "),
+        category: category,
+        need_features: need,
+        include_unknown: include_unknown,
+        gui_only: false,
+        cli_only: false,
+    }
+    let hits: Vec<bloodbank_core.SearchResult> = bloodbank_core.search_apps(apps, query)
+    if hits.is_empty() {
+        write_line("No matching apps in catalog.")?
+        return 0
+    }
+    for hit in hits.view_of() {
+        write_line("${hit.id}\tscore=${hit.score}\t${hit.relation_hint}\t${hit.name}")?
+    }
+    write_line("\n${hits.len()} match(es).")?
+    0
+}
+
+priv fn cmd_info(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    if args.len() < 2 {
+        std.sys.Stdio.eprintln("bloodbank info: missing <app-id>")
+        return 2
+    }
+    let apps: Vec<bloodbank_core.AppEntry> = load_apps()?
+    let .Some(app) = find_app(apps, args[1]) else {
+        std.sys.Stdio.eprintln("bloodbank info: app not found: ${args[1]}")
+        return 1
+    }
+    let origin: str = if app.official { "official (anomalyco/blood)" } else { "community" }
+    let feats: str = if app.features.is_empty() { "unknown (no claims yet)" } else { std.text.join(app.features, ", ") }
+    let rep: str = replaces_summary(app)
+    let lic: str = if app.license.is_empty() { "none declared" } else { app.license }
+    let verified: str = if app.checksum_verified { "pinned" } else { "unverified" }
+    write_line("id:          ${app.id}")?
+    write_line("name:        ${app.name}")?
+    write_line("repository:  ${app.repository}")?
+    write_line("category:    ${app.category}")?
+    write_line("origin:      $origin")?
+    write_line("stars:       ${app.stars}")?
+    write_line("license:     $lic")?
+    write_line("checksum:    $verified")?
+    write_line("features:    $feats")?
+    write_line("replaces:    $rep")?
+    write_line("description: ${app.description}")?
+    0
+}
+
+priv fn push_unique(mut items: Vec<str>, value: str) {
+    for existing in items.view_of() {
+        if existing == value {
+            return
+        }
+    }
+    items.push(value.clone())
+}
+
+priv fn state_word(st: bloodbank_core.FeatureState) -> str {
+    match st {
+        .Yes => "yes",
+        .Partial => "partial",
+        .No => "no",
+        .Unknown => "unknown",
+    }
+}
+
+priv fn cmd_compare(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    if args.len() < 3 {
+        std.sys.Stdio.eprintln("bloodbank compare: expected <app-a> <app-b>")
+        return 2
+    }
+    let apps: Vec<bloodbank_core.AppEntry> = load_apps()?
+    let .Some(a) = find_app(apps, args[1]) else {
+        std.sys.Stdio.eprintln("bloodbank compare: app not found: ${args[1]}")
+        return 1
+    }
+    let .Some(b) = find_app(apps, args[2]) else {
+        std.sys.Stdio.eprintln("bloodbank compare: app not found: ${args[2]}")
+        return 1
+    }
+    write_line("field\t${a.id}\t${b.id}")?
+    write_line("category\t${a.category}\t${b.category}")?
+    write_line("stars\t${a.stars}\t${b.stars}")?
+    write_line("replaces\t${replaces_summary(a)}\t${replaces_summary(b)}")?
+    let feats: Vec<str> = []
+    for f in a.features.view_of() {
+        push_unique(mut feats, f)
+    }
+    for f in b.features.view_of() {
+        push_unique(mut feats, f)
+    }
+    feats.sort()
+    for f in feats.view_of() {
+        let sa: str = state_word(bloodbank_core.feature_state_for(a, f))
+        let sb: str = state_word(bloodbank_core.feature_state_for(b, f))
+        write_line("$f\t$sa\t$sb")?
+    }
+    0
+}
+
+priv fn path_has_file(full: str) -> bool needs { std.sys.Fs } {
+    try {
+        std.sys.Fs.exists(full)?
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+}
+
+priv fn cmd_transfuse() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    let apps: Vec<bloodbank_core.AppEntry> = load_apps()?
+    let incumbents: Vec<bloodbank_core.Incumbent> = load_incumbents()?
+    let path_env: str = std.sys.Env.var_non_empty("PATH") ?? ""
+    let dirs: Vec<str> = path_env.split(":")
+    let found_cmds: Vec<str> = []
+    for inc in incumbents.view_of() {
+        for cmd in inc.commands.view_of() {
+            let exists: bool = for dir in dirs.view_of() {
+                if dir.is_empty() {
+                    continue
+                }
+                let full: str = std.path.join(dir, cmd)
+                if path_has_file(full) {
+                    break true
+                }
+            } else {
+                false
+            }
+            if exists {
+                push_unique(mut found_cmds, cmd)
+            }
+        }
+    }
+    let matches: Vec<bloodbank_core.TransfuseMatch> = bloodbank_core.match_installed_commands(found_cmds, incumbents, apps)
+    if matches.is_empty() {
+        write_line("No matching incumbents found on PATH.")?
+        return 0
+    }
+    for m in matches.view_of() {
+        let label: str = bloodbank_core.relation_label(m.relation)
+        write_line("${m.command}\t-> ${m.app_id} ($label, incumbent: ${m.incumbent_id})")?
+    }
+    write_line("\n${matches.len()} replacement option(s) found locally (zero telemetry).")?
+    0
+}
+
+pub fn dispatch(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
     if args.is_empty() {
         print_usage()?
         return 0
@@ -49,51 +288,36 @@ pub fn dispatch(args: Vec<str>) -> u8 needs { std.sys.Stdio } fails { std.sys.Io
             0
         },
         "version" => {
-            std.sys.Stdio.write_out("bloodbank 0.1.0-alpha (Blood registry schema 1)\n")?
+            write_line("bloodbank 0.1.0-alpha (Blood registry schema 1)")?
             0
         },
-        "list" => {
-            print_security_notice()?
-            0
-        },
-        "search" => {
-            print_security_notice()?
-            0
-        },
-        "info" => {
-            print_security_notice()?
-            0
-        },
-        "compare" => {
-            print_security_notice()?
-            0
-        },
-        "transfuse" => {
-            print_security_notice()?
-            0
-        },
+        "list" => cmd_list(args)?,
+        "search" => cmd_search(args)?,
+        "info" => cmd_info(args)?,
+        "compare" => cmd_compare(args)?,
+        "transfuse" => cmd_transfuse()?,
         "donate" => {
-            print_security_notice()?
+            write_line("Add registry/apps/<id>.toml and run: python3 tools/build_registry.py --write && python3 tools/build_registry.py --check")?
             0
         },
         "install" => {
-            std.sys.Stdio.write_out("Refusing unverified remote install until SHA-256 pinning and curl verifier are wired.\n")?
+            write_line("Refusing unverified remote install until SHA-256 pinning and system curl verifier are wired.")?
             1
         },
         "uninstall" => {
-            print_security_notice()?
+            write_line("Planned: receipt-tracked uninstall under bloodbank-owned directories.")?
             0
         },
         "replace" => {
-            print_security_notice()?
+            write_line("Planned: reversible POSIX shims under ~/.blood/shims.")?
             0
         },
         "restore" => {
-            print_security_notice()?
+            write_line("Planned: remove bloodbank shim while keeping app installed.")?
             0
         },
         "mcp" => {
-            std.sys.Stdio.write_out("MCP stdio transport planned via anomalyco/blood pkg/mcp (approval-gated, read-only default).\n")?
+            write_line("Planned: local stdio MCP server via anomalyco/blood pkg/mcp (approval-gated).")?
             0
         },
         _ => {
@@ -104,7 +328,7 @@ pub fn dispatch(args: Vec<str>) -> u8 needs { std.sys.Stdio } fails { std.sys.Io
     }
 }
 
-pub fn main() -> u8 fails { std.sys.IoError } {
+pub fn main() -> u8 fails { std.sys.IoError, std.json.Bad } {
     provide { std.sys.Host } {
         let args: Vec<str> = std.os.args()
         dispatch(args)?
