@@ -1,6 +1,38 @@
+@font-face {
+  font-family: "OpenMono Kinky Fallback";
+  src: local("Menlo"), local("Consolas"), local("DejaVu Sans Mono"), local("Courier New");
+  size-adjust: 99.66%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "OpenMono Cond Fallback";
+  src: local("Menlo"), local("Consolas"), local("Courier New");
+  size-adjust: 87.2%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Anton Fallback";
+  src: local("Impact"), local("Haettenschweiler"), local("Arial Narrow Bold");
+  size-adjust: 98.9%;
+  ascent-override: 98%;
+  descent-override: 18%;
+  line-gap-override: 0%;
+}
+
 /* Blood Dark (default) */
 :root,
 [data-theme="dark"] {
+  --bs-text: "OpenMono Kinky Fallback", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --bs-head-face: "OpenMono Cond Fallback", var(--bs-text);
+  --bs-wordmark: "Anton Fallback", Impact, "Arial Narrow Bold", sans-serif;
+  --bs-sans: var(--bs-text);
+  --bs-mono: var(--bs-text);
   color-scheme: dark;
   --bs-ground: #0A0A0A;
   --bs-surface: #141312;
@@ -107,8 +139,18 @@ html, body {
   margin: 0;
   background: var(--bs-ground);
   color: var(--bs-ink-1);
+  font-family: var(--bs-text);
+  font-size: 14.5px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
 }
+
+::selection { background: var(--bs-accent); color: var(--bs-selection-fg); }
+body a { color: var(--bs-ink-1); text-decoration: none; }
+body :focus-visible { outline: 2px solid var(--bs-accent); outline-offset: 2px; }
+body :is(pre, code) { font-family: var(--bs-mono); }
 
 html.is-locked,
 body.is-locked {
@@ -135,9 +177,6 @@ body.is-locked {
 }
 
 .blood-sheet {
-  --bs-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --bs-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
-  --bs-wordmark: Impact, "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --bs-gutter: clamp(16px, 4vw, 40px);
   --bs-max: 1120px;
   --bs-rail-w: 224px;
@@ -151,17 +190,9 @@ body.is-locked {
     linear-gradient(to bottom, var(--bs-grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
   color: var(--bs-ink-1);
-  font-family: var(--bs-sans);
-  font-size: 15px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--bs-text);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-
-.blood-sheet ::selection { background: var(--bs-accent); color: var(--bs-selection-fg); }
-.blood-sheet a { color: var(--bs-ink-1); text-decoration: none; }
-.blood-sheet :focus-visible { outline: 2px solid var(--bs-accent); outline-offset: 2px; }
-.blood-sheet :is(pre, code) { font-family: var(--bs-mono); }
 
 .bs-sr-only {
   position: absolute;
@@ -353,7 +384,7 @@ body.is-locked {
 }
 
 .bs-rail { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 68px; }
-.bs-rail h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; color: var(--bs-ink-1); }
+.bs-rail h2 { margin: 0; font: 600 17px/1.28 var(--bs-head-face); letter-spacing: 0.02em; color: var(--bs-ink-1); }
 .bs-rail p { margin: 0; font-size: 13.5px; color: var(--bs-ink-2); }
 .bs-rail-note { font-size: 12.5px; color: var(--bs-ink-3); }
 .bs-body { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -822,7 +853,7 @@ body.is-locked {
   padding-bottom: 14px;
   border-bottom: 1px solid var(--bs-rule-soft);
 }
-.bs-drawer-head h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; color: var(--bs-ink-1); }
+.bs-drawer-head h2 { margin: 0; font: 700 20px/1.2 var(--bs-head-face); text-transform: uppercase; letter-spacing: 0.04em; color: var(--bs-ink-1); }
 .bs-drawer-desc { margin: 0; color: var(--bs-ink-2); font-size: 14.5px; line-height: 1.55; }
 
 .bs-meta-grid {
