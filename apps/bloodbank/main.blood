@@ -66,7 +66,7 @@ priv fn print_usage() needs { std.sys.Stdio } fails { std.sys.IoError } {
     write_line("  bloodbank restore <id>    Planned shim removal")?
     write_line("  bloodbank mcp             Planned approval-gated local stdio MCP server")?
     write_line("")?
-    write_line("Env: BLOODBANK_DATA_DIR (default: site/api/v1)")?
+    write_line("Env: BLOODBANK_DATA_DIR (default: site/api/v1), BLOODBANK_SCAN_MNT=1 (include /mnt/* in transfuse)")?
     write_line("Security notice: Blood crypto/TLS is pre-alpha and unaudited.")?
 }
 
@@ -235,12 +235,16 @@ priv fn cmd_transfuse() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } f
     let apps: Vec<bloodbank_core.AppEntry> = load_apps()?
     let incumbents: Vec<bloodbank_core.Incumbent> = load_incumbents()?
     let path_env: str = std.sys.Env.var_non_empty("PATH") ?? ""
+    let scan_mnt: bool = (std.sys.Env.var_non_empty("BLOODBANK_SCAN_MNT") ?? "") == "1"
     let dirs: Vec<str> = path_env.split(":")
     let found_cmds: Vec<str> = []
     for inc in incumbents.view_of() {
         for cmd in inc.commands.view_of() {
             let exists: bool = for dir in dirs.view_of() {
                 if dir.is_empty() {
+                    continue
+                }
+                if !scan_mnt && dir.starts_with("/mnt/") {
                     continue
                 }
                 let full: str = std.path.join(dir, cmd)
