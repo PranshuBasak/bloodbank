@@ -6,7 +6,7 @@ O BloodBank publica a pasta estatica `site/` em **dois hosts**, mantendo `bank.b
 
 | Host | URL | Cabecalhos de Seguranca | Papel |
 | --- | --- | --- | --- |
-| Cloudflare Pages | `https://<projeto>.pages.dev` + **`https://bank.bloodpkgs.org/`** | Headers HTTP completos via `site/_headers` | Dominio principal (`packages.blood`) |
+| Cloudflare Workers Static Assets | `https://bloodbank.pedroherrique222.workers.dev` + **`https://bank.bloodpkgs.org/`** | Headers HTTP completos via `site/_headers` | Dominio principal (`packages.blood`) |
 | GitHub Pages | `https://pedrobrantes.github.io/bloodbank/` | `<meta>` CSP em `site/index.html` | Espelho redundante (sem `site/CNAME`) |
 
 Importante: **nao** adicione um arquivo `site/CNAME` apontando para `bank.bloodpkgs.org`, pois esse dominio pertence a Cloudflare Pages e geraria conflito/falha de TLS no GitHub Pages.

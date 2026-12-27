@@ -4,25 +4,56 @@
   </a>
 </p>
 
-# BloodBank
+<p align="center">
+  Loja de apps, CLI, catalogo estatico e futuro servidor MCP stdio local para software escrito em <a href="https://github.com/anomalyco/blood">Blood</a>.
+</p>
 
-Loja de apps, CLI, catalogo estatico e futuro servidor MCP stdio local para software escrito em [Blood](https://github.com/anomalyco/blood).
+<p align="center">
+  <a href="https://github.com/pedrobrantes/bloodbank/actions/workflows/ci.yml"><img src="https://github.com/pedrobrantes/bloodbank/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/pedrobrantes/bloodbank/actions/workflows/pages.yml"><img src="https://github.com/pedrobrantes/bloodbank/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages"></a>
+  <a href="https://github.com/pedrobrantes/bloodbank/releases"><img src="https://img.shields.io/github/v/release/pedrobrantes/bloodbank?include_prereleases&style=flat&labelColor=0A0A0A&color=DC1F3A" alt="Release"></a>
+  <a href="https://bloodbank.pedroherrique222.workers.dev/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fpedrobrantes.github.io%2Fbloodbank%2Fbadge%2Fapps.json&style=flat&labelColor=0A0A0A&color=DC1F3A" alt="Apps Blood Verificados"></a>
+  <a href="https://github.com/anomalyco/blood"><img src="https://img.shields.io/badge/Blood-v0.0.24_pre--alpha-D1BC8C?style=flat&labelColor=0A0A0A" alt="Blood v0.0.24"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-F2F2F2?style=flat&labelColor=0A0A0A" alt="Licenca MIT"></a>
+</p>
 
-Versao em ingles: [README.md](./README.md)
+<p align="center">
+  <a href="https://bloodbank.pedroherrique222.workers.dev/">Live (Cloudflare)</a> ·
+  <a href="https://pedrobrantes.github.io/bloodbank/">Espelho (GitHub Pages)</a> ·
+  <a href="https://pedrobrantes.github.io/bloodbank/llms.txt">llms.txt</a> ·
+  <a href="./README.md">English</a>
+</p>
 
 > Pre-alpha inicial. O proprio Blood esta em pre-alpha (snapshot `v0.0.24`) e seus autores avisam que a criptografia (`std.crypto`, BLAKE3 em `std.hash`, `pkg/bls`, `pkg/jwt`, `pkg/kzg`, `pkg/merkle`, `pkg/secp256k1`) e o TLS (`pkg/tls`, `pkg/tls/io`, `pkg/http/tls`) nao sao auditados e nao devem ser usados em producao. O BloodBank delega downloads HTTPS e verificacao SHA-256 para `curl --proto '=https' --tlsv1.2` e `sha256sum` do sistema.
+
+## Snapshot do Catalogo
+
+<p align="center">
+  <img src="./site/catalog-chart.svg" alt="Distribuicao do catalogo BloodBank: 48 apps em 9 categorias" width="760">
+</p>
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+  R["registry/*.toml\n(48 apps, 34 incumbents)"] --> V["tools/build_registry.py\n(validador stdlib)"]
+  V --> J["site/api/v1/*.json\n+ badge.svg + llms.txt"]
+  J --> W["site/\nCloudflare Workers + GH Pages"]
+  J --> C["apps/bloodbank\n(CLI 100% Blood via pkg/core)"]
+  J --> A["Agentes IA\n(schema 1, sem chaves)"]
+```
 
 ## Destaques
 
 - Descubra substitutos escritos em Blood para ferramentas conhecidas de Unix, Rust e Go (`bgrep` para `grep`/`ripgrep`, `bfd` para `fd`/`find`, `bjq` para `jq`, `hemodiff` para `difftastic`, `leech` para analise de disco e mais).
-- Indexa tanto apps oficiais de `anomalyco/blood` quanto repositorios comunitarios verificados em um unico registry TOML declarativo (48 apps, 34 ferramentas comparadas, 15 features).
+- Indexa tanto apps oficiais de `anomalyco/blood` (23) quanto repositorios comunitarios verificados (25) em um unico registry TOML declarativo (48 apps, 34 ferramentas comparadas, 15 features).
 - Catalogo web no tema estrito Blood dark/light adaptado de `blood-lang.org` (tinta monocromatica + carmesim + pergaminho), fonte monospace original, listboxes customizados acessiveis, modal centralizado de Compare, drawer estilizado de Inspect e diagramas halftone/scribble via `BloodSheetFX` (zero dependencias).
 - Zero contas, zero cookies, zero rastreamento, CSP estrita same-origin (`default-src 'none'`), APIs JSON estaticas schema 1, `llms.txt` e `robots.txt`.
 - Listagens open source sempre gratuitas. Veja [SPONSORING.pt-BR.md](./SPONSORING.pt-BR.md) para o modelo transparente de sustentabilidade.
 
 ## Alvos de Publicacao
 
-- Dominio principal (Cloudflare Pages, headers HTTP completos via `site/_headers`): `https://bank.bloodpkgs.org/` (reivindicado via PR em `infinitytmbots/packages.blood`)
+- Principal (Cloudflare Workers Static Assets, headers HTTP completos via `site/_headers`): `https://bloodbank.pedroherrique222.workers.dev/` (dominio alvo `https://bank.bloodpkgs.org/` via PR em `infinitytmbots/packages.blood`)
 - Espelho (GitHub Pages, caminhos relativos + CSP em `<meta>`): `https://pedrobrantes.github.io/bloodbank/`
 - Guia de deploy: [docs/DEPLOY.pt-BR.md](./docs/DEPLOY.pt-BR.md)
 
@@ -32,13 +63,14 @@ Versao em ingles: [README.md](./README.md)
 bloodbank/
   workspace.blood          Workspace Blood (pkg/core, apps/bloodbank)
   flake.nix                Pacote Nix hermetico e devShell via blood-nix
+  wrangler.jsonc           Config Cloudflare Workers Static Assets (site/)
   devenv.nix               Shell devenv local (blood 0.0.24, clang 21.1.8, hooks prek)
   pkg/core/                Biblioteca Blood pura (caps: []): tipos, busca, transfuse, JSON
-  apps/bloodbank/          CLI Blood (list, search, info, compare, transfuse; install fail-closed)
+  apps/bloodbank/          CLI 100% Blood (list, search, info, compare, transfuse; install fail-closed)
   registry/                Manifests TOML declarativos (apps/, incumbents, features, security)
   tools/build_registry.py  Validador stdlib Python e gerador de JSON estatico/badge
-  site/                    Catalogo estatico CSP estrita, BloodSheetFX, icones MIT, api/v1/*.json
-  docs/                    Runbook de deploy e brief de lancamento/marketing
+  site/                    Catalogo estatico CSP estrita, BloodSheetFX, icones MIT, SVGs, api/v1/*.json
+  docs/                    Runbook de deploy, licoes aprendidas e brief de lancamento/marketing
   .github/                 CI, GitHub Pages, Release, Dependabot, CODEOWNERS, templates
 ```
 
