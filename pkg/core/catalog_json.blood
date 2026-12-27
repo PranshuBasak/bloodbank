@@ -1,0 +1,96 @@
+/// Pure-Blood JSON decoders for BloodBank schema-1 static catalog files.
+/// Zero I/O and zero capabilities: consumes raw UTF-8 JSON bytes via `std.json.Cursor`.
+namespace bloodbank_core
+
+priv fn parse_relation(raw: str) -> Relation {
+    if raw == "direct" {
+        .Direct
+    } else if raw == "partial" {
+        .Partial
+    } else {
+        .Similar
+    }
+}
+
+priv fn read_str_array(c: std.json.Cursor, key: str) -> Vec<str> fails { std.json.Bad } {
+    let out: Vec<str> = []
+    let .Some(arr) = c.get_field(key)? else {
+        return out
+    }
+    let cur: std.json.Cursor = arr
+    loop {
+        let .Some(elem) = cur.next_elem()? else {
+            break
+        }
+        out.push(elem.as_str()?)
+    }
+    out
+}
+
+priv fn read_replacements(c: std.json.Cursor) -> Vec<Replacement> fails { std.json.Bad } {
+    let out: Vec<Replacement> = []
+    let .Some(arr) = c.get_field("replaces")? else {
+        return out
+    }
+    let cur: std.json.Cursor = arr
+    loop {
+        let .Some(elem) = cur.next_elem()? else {
+            break
+        }
+        let rep_id: str = elem.str_or("id", "")?
+        let rel_str: str = elem.str_or("relation", "similar")?
+        let note: str = elem.str_or("note", "")?
+        out.push(Replacement {
+            id: rep_id,
+            relation: parse_relation(rel_str),
+            note: note,
+        })
+    }
+    out
+}
+
+pub fn decode_apps_json(bytes: [u8]) -> Vec<AppEntry> fails { std.json.Bad } {
+    let root: std.json.Cursor = std.json.Cursor.new(bytes)
+    let items: std.json.Cursor = root.field("items")?
+    let out: Vec<AppEntry> = []
+    loop {
+        let .Some(elem) = items.next_elem()? else {
+            break
+        }
+        out.push(AppEntry {
+            id: elem.str_or("id", "")?,
+            name: elem.str_or("name", "")?,
+            repository: elem.str_or("repository", "")?,
+            category: elem.str_or("category", "")?,
+            kind: elem.str_or("kind", "application")?,
+            description: elem.str_or("description", "")?,
+            license: elem.str_or("license", "")?,
+            stars: elem.u64_or("stars", 0)?,
+            official: elem.bool_or("official", false)?,
+            gui: elem.bool_or("gui", false)?,
+            binaries: read_str_array(elem, "binaries")?,
+            features: read_str_array(elem, "features")?,
+            replaces: read_replacements(elem)?,
+            checksum_verified: elem.bool_or("checksum_verified", false)?,
+        })
+    }
+    out
+}
+
+pub fn decode_incumbents_json(bytes: [u8]) -> Vec<Incumbent> fails { std.json.Bad } {
+    let root: std.json.Cursor = std.json.Cursor.new(bytes)
+    let items: std.json.Cursor = root.field("items")?
+    let out: Vec<Incumbent> = []
+    loop {
+        let .Some(elem) = items.next_elem()? else {
+            break
+        }
+        out.push(Incumbent {
+            id: elem.str_or("id", "")?,
+            name: elem.str_or("name", "")?,
+            aliases: read_str_array(elem, "aliases")?,
+            commands: read_str_array(elem, "commands")?,
+        })
+    }
+    out
+}

@@ -1,0 +1,30 @@
+/// Unit tests for `bloodbank_core` JSON catalog decoding.
+namespace bloodbank_core
+
+test "decode_apps_json parses schema-1 items and feeds search_apps" {
+    let raw: str = """
+        {"schema":1,"snapshot":"2026-12-26","items":[{"id":"bgrep","name":"bgrep","repository":"https://github.com/anomalyco/blood","category":"terminal","kind":"application","description":"Recursive searcher.","license":"MIT","stars":0,"official":true,"gui":false,"binaries":["bgrep"],"features":["simd","pure-blood"],"replaces":[{"id":"grep","relation":"direct","note":"ripgrep compatible"}],"checksum_verified":false}]}
+        """
+    let apps: Vec<AppEntry> = decode_apps_json(std.bytes.of_str(raw).view_of())?
+    assert apps.len() == 1
+    assert apps[0].id == "bgrep"
+    assert apps[0].official
+    assert app_has_feature(apps[0], "simd")
+    let hits: Vec<SearchResult> = search_apps(apps, empty_query("grep"))
+    assert hits.len() == 1
+    assert hits[0].id == "bgrep"
+}
+
+test "decode_incumbents_json feeds transfuse matcher" {
+    let apps_raw: str = """
+        {"schema":1,"items":[{"id":"bjq","name":"bjq","repository":"https://github.com/anomalyco/blood","category":"data","kind":"application","description":"jq-style processor.","license":"MIT","stars":0,"official":true,"gui":false,"binaries":["bjq"],"features":["json-output"],"replaces":[{"id":"jq","relation":"direct","note":""}],"checksum_verified":false}]}
+        """
+    let inc_raw: str = """
+        {"schema":1,"items":[{"id":"jq","name":"jq","aliases":["json-query"],"commands":["jq"]}]}
+        """
+    let apps: Vec<AppEntry> = decode_apps_json(std.bytes.of_str(apps_raw).view_of())?
+    let incs: Vec<Incumbent> = decode_incumbents_json(std.bytes.of_str(inc_raw).view_of())?
+    let found: Vec<TransfuseMatch> = match_installed_commands(["jq"], incs, apps)
+    assert found.len() == 1
+    assert found[0].app_id == "bjq"
+}
