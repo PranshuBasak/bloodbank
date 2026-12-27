@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="BloodBank — Open catalog of apps written in Blood">
+  <rect width="1200" height="630" fill="#0A0A0A"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M120 0V630M240 0V630M360 0V630M480 0V630M600 0V630M720 0V630M840 0V630M960 0V630M1080 0V630"/>
+  </g>
+  <rect x="44" y="44" width="1112" height="542" fill="none" stroke="#343230" stroke-width="2"/>
+  <path d="M 136 168 A 7 7 0 0 1 148 168 L 190 240 A 56 56 0 1 1 94 240 Z" fill="#DC1F3A"/>
+  <text x="236" y="294" fill="#DC1F3A" font-family="Impact, Arial Black, sans-serif" font-size="136" font-weight="900" letter-spacing="4">BLOOD</text>
+  <rect x="692" y="182" width="380" height="128" rx="6" fill="#DC1F3A"/>
+  <text x="882" y="292" text-anchor="middle" fill="#0A0A0A" font-family="Impact, Arial Black, sans-serif" font-size="124" font-weight="900" letter-spacing="6">BANK</text>
+  <text x="96" y="410" fill="#F2F2F2" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="38">Open app catalog and CLI for Blood.</text>
+  <text x="96" y="468" fill="#A8A195" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="26">48 verified apps · 34 replaced tools · static JSON API · llms.txt</text>
+  <text x="96" y="540" fill="#D1BC8C" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="22">bank.bloodpkgs.org · zero tracking · strict CSP · MIT</text>
+</svg>
