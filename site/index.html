@@ -43,6 +43,7 @@
             <a href="#transfuse">replace</a>
             <a href="#effects">how it works</a>
             <a href="#agents">for agents</a>
+            <a href="#support">submit</a>
           </div>
           <div class="bs-theme-switch" role="group" aria-label="Theme">
             <button type="button" data-set-theme="dark" aria-pressed="true">dark</button>
@@ -295,6 +296,34 @@
               <button id="data-copy" type="button" class="bs-copy-btn">copy</button>
             </div>
             <pre id="data-preview" class="bs-source"></pre>
+          </div>
+        </section>
+
+        <section id="support" class="bs-band" aria-label="Submit an app or support BloodBank">
+          <aside class="bs-rail">
+            <h2>submit &amp; support</h2>
+            <p>Open-source listings are always free. Unknown features stay marked unknown.</p>
+          </aside>
+          <div class="bs-body">
+            <div class="bs-panel">
+              <div class="bs-row-between">
+                <strong>List your Blood app</strong>
+                <button id="submit-copy" type="button" class="bs-copy-btn">copy check cmd</button>
+              </div>
+              <p class="bs-support-text">Add a declarative TOML manifest in <code>registry/apps/&lt;id&gt;.toml</code> and run the validator before opening a PR.</p>
+              <pre id="submit-cmd" class="bs-source">python3 tools/build_registry.py --write &amp;&amp; python3 tools/build_registry.py --check</pre>
+            </div>
+            <div class="bs-panel">
+              <div class="bs-row-between">
+                <div class="bs-badges">
+                  <strong>Author badge</strong>
+                  <img src="./badge.svg" alt="Listed on BloodBank badge" width="132" height="20">
+                </div>
+                <button id="badge-copy" type="button" class="bs-copy-btn">copy markdown</button>
+              </div>
+              <pre id="badge-snippet" class="bs-source">[![Listed on BloodBank](./badge.svg)](./)</pre>
+              <p class="bs-rail-note">Clearly labeled sponsored slots and GitHub Sponsors cover domain and CI costs. Sponsorship never affects organic ranking, feature claims, or <a href="./api/v1/security.json">security status</a>.</p>
+            </div>
           </div>
         </section>
       </main>

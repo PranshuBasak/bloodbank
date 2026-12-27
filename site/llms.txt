@@ -27,8 +27,14 @@ Blood is early pre-alpha (v0.0.24 snapshot). Upstream warns that Blood's crypto 
 - `bloodbank search <query...> [--need <feature>] [--category <cat>] [--include-unknown]`
 - `bloodbank info <app-id>`
 - `bloodbank compare <app-a> <app-b>`
-- `bloodbank transfuse` (local PATH scan; zero telemetry)
+- `bloodbank transfuse` (local PATH scan skipping WSL `/mnt/*` unless `BLOODBANK_SCAN_MNT=1`; zero telemetry)
 - `bloodbank install <id>` (fail-closed until system curl HTTPS + sha256sum verification is wired)
+
+## Contributing & Sustainability
+
+- Add a declarative manifest under `registry/apps/<id>.toml` and validate with `python3 tools/build_registry.py --write && python3 tools/build_registry.py --check`.
+- Open-source listings are always free; sponsorship never affects ranking or verification claims.
+- See `/robots.txt` for crawler guidance.
 
 ## MCP
 

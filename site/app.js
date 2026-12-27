@@ -897,6 +897,18 @@
   function bindControls() {
     document.getElementById("fx-copy").addEventListener("click", function () { copyText(this, EFFECTS_DECK[state.activeFx].raw); });
     document.getElementById("data-copy").addEventListener("click", function () { copyText(this, document.getElementById("data-preview").dataset.raw || ""); });
+    var submitCmd = document.getElementById("submit-cmd");
+    var submitCopy = document.getElementById("submit-copy");
+    if (submitCmd && submitCopy) {
+      submitCopy.addEventListener("click", function () { copyText(submitCopy, submitCmd.textContent.trim()); });
+    }
+    var badgeSnippet = document.getElementById("badge-snippet");
+    var badgeCopy = document.getElementById("badge-copy");
+    if (badgeSnippet && badgeCopy) {
+      var origin = (window.location && window.location.origin && window.location.origin !== "null") ? window.location.origin : ".";
+      badgeSnippet.textContent = "[![Listed on BloodBank](" + origin + "/badge.svg)](" + origin + "/)";
+      badgeCopy.addEventListener("click", function () { copyText(badgeCopy, badgeSnippet.textContent.trim()); });
+    }
     document.getElementById("data-select").addEventListener("change", function (ev) { loadDataPreview(ev.target.value); });
     document.getElementById("sim-preset").addEventListener("change", function (ev) {
       var k = ev.target.value;

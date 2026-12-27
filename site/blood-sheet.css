@@ -961,6 +961,7 @@ body.is-locked {
 /* Agents & open data */
 .bs-data-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
 .bs-data-controls .bs-btn, .bs-data-controls .bs-copy-btn { height: 40px; }
+.bs-support-text { margin: 0; font-size: 13.5px; color: var(--bs-ink-2); }
 
 .bs-footer {
   width: min(100% - 2 * var(--bs-gutter), var(--bs-max));
