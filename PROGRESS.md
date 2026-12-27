@@ -17,7 +17,8 @@ Foundation scaffold complete (2026-12-26). Registry, static catalog, pure-Blood 
 - [x] Static `blood-sheet` web catalog (`site/`: strict CSP, 4 palette presets, search, feature chips, unknown-is-never-no counter, compare table).
 - [x] GitHub Actions CI workflow (`.github/workflows/ci.yml`).
 - [x] Install Clang 21.1.8 and Blood `0.0.24` via `devenv` + `blood-nix` (`store #e480e909`).
-- [x] Pass `blood check`, `blood lint`, `blood test` (3/3), and `blood build bloodbank.main`.
+- [x] Pass `blood check`, `blood lint` (0 findings), `blood test` (5/5), and `blood build bloodbank.main` (344K).
+- [x] Wire `apps/bloodbank` (`list`, `search`, `info`, `compare`, `transfuse`) to real `site/api/v1/{apps,incumbents}.json` via `std.json`.
 - [ ] Wire real `curl --proto '=https' --tlsv1.2` + `sha256sum` download verification, receipt-tracked uninstall, and `~/.blood/shims` `replace`/`restore`.
 - [ ] Implement local stdio MCP server via `anomalyco/blood` `pkg/mcp` with approval gate and prompt-injection sanitization.
 

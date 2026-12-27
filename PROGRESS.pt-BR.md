@@ -17,7 +17,8 @@ Fundacao inicial concluida (2026-12-26). Registry, catalogo estatico, scaffold d
 - [x] Catalogo web estatico `blood-sheet` (`site/`: CSP estrita, 4 paletas, busca, chips de features, contador de desconhecidos e tabela comparativa).
 - [x] Workflow CI no GitHub Actions (`.github/workflows/ci.yml`).
 - [x] Instalar Clang 21.1.8 e Blood `0.0.24` via `devenv` + `blood-nix` (`store #e480e909`).
-- [x] Passar em `blood check`, `blood lint`, `blood test` (3/3) e `blood build bloodbank.main`.
+- [x] Passar em `blood check`, `blood lint` (0 findings), `blood test` (5/5) e `blood build bloodbank.main` (344K).
+- [x] Ligar `apps/bloodbank` (`list`, `search`, `info`, `compare`, `transfuse`) aos arquivos reais `site/api/v1/{apps,incumbents}.json` via `std.json`.
 - [ ] Conectar verificacao real via `curl --proto '=https' --tlsv1.2` + `sha256sum`, desinstalacao por recibos e shims reversiveis em `~/.blood/shims`.
 - [ ] Implementar servidor MCP stdio local usando `pkg/mcp` de `anomalyco/blood` com gate de aprovacao e sanitizacao contra prompt injection.
 
