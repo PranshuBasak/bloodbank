@@ -1,0 +1,64 @@
+name: Submit a Blood app
+description: Propose a new application written in Blood for the BloodBank catalog.
+title: "[app] <name>"
+labels: ["registry", "submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        BloodBank only accepts declarative metadata. Unknown capabilities stay marked `unknown`.
+        Apps written in Blood must be open source or declare their license honestly.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: app_id
+    attributes:
+      label: App ID (lowercase slug)
+      placeholder: bgrep
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - terminal
+        - development
+        - data
+        - system
+        - desktop
+        - ai
+        - server
+        - library
+        - learning
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License (SPDX identifier or blank if none declared)
+      placeholder: MIT
+  - type: input
+    id: replaces
+    attributes:
+      label: Tools replaced (optional, include direct/partial/similar)
+      placeholder: grep (direct)
+  - type: textarea
+    id: features
+    attributes:
+      label: Verifiable feature claims (optional)
+      description: List only features verifiable directly from source code or docs. Omit anything uncertain.
+      placeholder: |
+        - pure-blood
+        - simd
+  - type: textarea
+    id: description
+    attributes:
+      label: Short factual description
+    validations:
+      required: true

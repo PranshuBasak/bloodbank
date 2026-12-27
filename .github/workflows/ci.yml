@@ -20,7 +20,7 @@ jobs:
       - name: Check manifests and generated outputs
         run: python3 tools/build_registry.py --check
       - name: Check web script syntax
-        run: node --check site/theme.js && node --check site/app.js
+        run: node --check site/theme.js && node --check site/blood-sheet-fx.js && node --check site/app.js
 
   blood-check:
     name: Blood workspace check and tests (manual until CI toolchain pin)

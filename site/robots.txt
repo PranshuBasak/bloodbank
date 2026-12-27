@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Agent-readable catalog overview and static schema-1 JSON APIs:
+# /llms.txt
+# /api/v1/index.json
