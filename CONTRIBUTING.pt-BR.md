@@ -23,6 +23,20 @@ python3 tools/build_registry.py --write
 python3 tools/build_registry.py --check
 ```
 
+## Verificacao de Organizacoes
+
+Organizacoes verificadas (como `Anomaly`) exibem o nome da organizacao e um selo de verificado em vez de um rotulo generico. Para solicitar verificacao, abra um PR adicionando `[[org]]` em `registry/orgs.toml` com uma prova auditavel:
+
+1. Dominio verificado no perfil da organizacao no GitHub, OU
+2. PR aberto ou aprovado por um owner/maintainer publico da organizacao, OU
+3. Registro DNS TXT ou `/.well-known/bloodbank.txt` no dominio principal da organizacao.
+
+A verificacao e sempre manual e registrada com `verified_source`, `verified_at` e `verification_method` em `site/api/v1/orgs.json`.
+
+## Sincronizacao Dinamica de Metricas
+
+Metricas dinamicas do GitHub (`stars`, `created_at`, `pushed_at`, ultima release) ficam separadas dos manifests em `registry/metrics.json` e nos snapshots diarios em `registry/history/YYYY-MM-DD.json` via `.github/workflows/sync-metrics.yml`, evitando conflito com PRs da comunidade. Sub-apps de monorepo nunca sao ranqueados usando estrelas do monorepo.
+
 ## Validando Alteracoes Web
 
 ```sh

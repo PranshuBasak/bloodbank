@@ -660,9 +660,91 @@ body.is-locked {
   white-space: nowrap;
 }
 .bs-badge-official { border-color: var(--bs-accent); color: var(--bs-accent-text); }
+.bs-badge-rank { border-color: var(--bs-warn); color: var(--bs-warn); font-weight: 700; }
 .bs-badge-direct { border-color: var(--bs-good); color: var(--bs-good); }
 .bs-badge-partial { border-color: var(--bs-warn); color: var(--bs-warn); }
 .bs-badge-info { border-color: var(--bs-rule-soft); color: var(--bs-ink-2); }
+
+.bs-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid var(--bs-accent);
+  border-radius: 3px;
+  background: var(--bs-subtle);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--bs-ink-1);
+  white-space: nowrap;
+}
+.bs-verified-icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  display: block;
+}
+
+/* Rankings leaderboard */
+.bs-rank-list { display: flex; flex-direction: column; gap: 6px; }
+.bs-rank-row {
+  appearance: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--bs-surface-2);
+  border: 1px solid var(--bs-rule-soft);
+  border-radius: 4px;
+  color: var(--bs-ink-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+.bs-rank-row:hover { border-color: var(--bs-accent); transform: translateX(2px); }
+.bs-rank-pos {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--bs-accent-text);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.bs-rank-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.bs-rank-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+.bs-rank-meta { font-size: 12px; color: var(--bs-ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bs-rank-score {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bs-warn);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bs-rank-empty {
+  padding: 16px;
+  background: var(--bs-surface-2);
+  border: 1px dashed var(--bs-rule);
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--bs-ink-2);
+}
+
+/* Badge preview box (store + inspector) */
+.bs-badge-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px;
+  background: var(--bs-surface-2);
+  border: 1px solid var(--bs-rule-soft);
+  border-radius: 4px;
+}
+.bs-badge-img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+.bs-badge-switch { display: inline-flex; gap: 4px; }
 
 .bs-btn {
   appearance: none;

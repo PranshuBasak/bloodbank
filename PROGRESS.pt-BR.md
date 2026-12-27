@@ -20,6 +20,8 @@ Pre-alpha em producao (2026-12-27). Dominio principal `https://bank.bloodpkgs.or
 - [x] Preparacao de lancamento: `site/_headers` (Cloudflare Pages), `site/robots.txt`, templates de Issue/PR no GitHub, `SPONSORING*.md`, secao `#support` com snippet de badge e checagem de `site/blood-sheet-fx.js` no CI.
 - [x] Otimizar `bloodbank transfuse` para pular diretorios `/mnt/*` lentos no WSL2 por padrao (`BLOODBANK_SCAN_MNT=1` opcional).
 - [x] Repositorio publico (`pedrobrantes/bloodbank`), hospedagem dupla no ar (`https://bank.bloodpkgs.org/` via `bloodbank-api.pages.dev` + `infinitytmbots/packages.blood#15`, espelho em `https://pedrobrantes.github.io/bloodbank/`), pre-release `v0.1.0-alpha` publicada, PR `#1` (Dependabot) e PR `#2` (Traylit) mesclados.
+- [x] Sincronizacao dinamica do GitHub (`tools/sync_metrics.py`, `registry/metrics.json`, historico diario `registry/history/`, `.github/workflows/sync-metrics.yml`), registry de orgs verificadas (`registry/orgs.toml`, selo `Anomaly`), `rankings.json`, badges estilo Product Hunt (`site/badge/store-*.svg`, `site/badge/apps/*.svg`) e secao `#rankings`.
+- [ ] Configurar os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no GitHub Actions para o `sync-metrics.yml` redeployar `bloodbank-api` (`bank.bloodpkgs.org`) automaticamente.
 - [ ] Adicionar `.github/FUNDING.yml` com perfil real e abrir PR em `awesome-blood`.
 - [ ] Avisar os mantenedores dos 49 apps listados sobre a adocao opcional do `badge.svg`.
 - [ ] Conectar verificacao real via `curl --proto '=https' --tlsv1.2` + `sha256sum`, desinstalacao por recibos e shims reversiveis em `~/.blood/shims`.

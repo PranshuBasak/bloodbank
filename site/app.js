@@ -79,6 +79,8 @@
     incumbents: [],
     features: [],
     categories: [],
+    orgs: [],
+    rankings: null,
     snapshot: "",
     query: "",
     sort: "relevance",
@@ -89,6 +91,7 @@
     includeUnknown: false,
     compare: [],
     activeChart: "categories",
+    activeRank: "all_time",
     activeFx: "pure",
     simSelected: ["grep", "fd", "jq", "du"],
     inkStir: null
@@ -382,15 +385,53 @@
     requestAnimationFrame(tick);
   }
 
+  function isVerifiedOrg(app) {
+    return Boolean(app && app.org && app.org.verified);
+  }
+
+  function isMonorepoSubpath(app) {
+    return Boolean(app && (app.is_monorepo_subpath || app.subpath));
+  }
+
+  function siteOrigin() {
+    return (window.location && window.location.origin && window.location.origin !== "null") ? window.location.origin : "https://bank.bloodpkgs.org";
+  }
+
+  function makeVerifiedBadge(org) {
+    var wrap = el("span", { class: "bs-verified-badge", title: org.name + " (verified organization)" });
+    wrap.appendChild(document.createTextNode(org.name));
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "bs-verified-icon");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("aria-hidden", "true");
+    var circle = document.createElementNS(ns, "circle");
+    circle.setAttribute("cx", "8");
+    circle.setAttribute("cy", "8");
+    circle.setAttribute("r", "7");
+    circle.setAttribute("fill", "#DC1F3A");
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute("d", "M4.8 8.2L7 10.4L11.4 5.9");
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "#F5F7FA");
+    path.setAttribute("stroke-width", "1.8");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(circle);
+    svg.appendChild(path);
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
   function renderKpis() {
     var wrap = document.getElementById("kpi-grid");
     wrap.textContent = "";
-    var official = state.apps.filter(function (a) { return a.official; }).length;
+    var verifiedCount = state.apps.filter(isVerifiedOrg).length;
     var activeInc = state.incumbents.filter(function (i) { return i.alternatives && i.alternatives.length > 0; }).length;
-    var starsSum = state.apps.reduce(function (acc, a) { return acc + (a.official ? 0 : (a.stars || 0)); }, 0);
+    var starsSum = state.apps.reduce(function (acc, a) { return acc + (isMonorepoSubpath(a) ? 0 : (a.stars || 0)); }, 0);
     [
       [state.apps.length, "apps"],
-      [official, "official"],
+      [verifiedCount, "verified org"],
       [activeInc, "replaced tools"],
       [starsSum, "stars"]
     ].forEach(function (pair) {
@@ -403,8 +444,99 @@
     });
   }
 
+  function renderRankings() {
+    var list = document.getElementById("rankings-list");
+    var cap = document.getElementById("rankings-caption");
+    var note = document.getElementById("rankings-note");
+    if (!list || !cap) return;
+    list.textContent = "";
+    var r = state.rankings;
+    if (!r) {
+      cap.textContent = "Rankings unavailable.";
+      return;
+    }
+    if (note) {
+      note.textContent = "Synced " + (r.metrics_snapshot || r.snapshot) + " · " + r.history_days + "d history. Monorepo sub-apps stay unranked.";
+    }
+    var appMap = {};
+    state.apps.forEach(function (a) { appMap[a.id] = a; });
+
+    var rows = [];
+    var mode = state.activeRank;
+    if (mode === "all_time") {
+      rows = (r.top_all_time || []).slice(0, 8);
+      cap.textContent = "Top standalone repos by live GitHub stars";
+    } else if (mode === "year") {
+      rows = (r.top_year || []).slice(0, 8);
+      cap.textContent = "Top standalone repos created in " + r.window_year;
+    } else if (mode === "new_week") {
+      rows = (r.new_this_week || []).slice(0, 8);
+      cap.textContent = "Added to BloodBank in the last 7 days";
+    } else if (mode === "new_month") {
+      rows = (r.new_this_month || []).slice(0, 8);
+      cap.textContent = "Added to BloodBank in the last 30 days";
+    } else if (mode === "rising_week") {
+      var rw = r.rising_week || { ready: false, collected_days: 0, required_days: 7, items: [] };
+      if (!rw.ready) {
+        list.appendChild(el("div", { class: "bs-rank-empty" },
+          "Collecting daily GitHub snapshots (" + rw.collected_days + "/" + rw.required_days + " days). Verified 7-day star deltas appear automatically once a 7-day baseline exists."
+        ));
+        cap.textContent = "No synthetic trends";
+        return;
+      }
+      rows = (rw.items || []).slice(0, 8);
+      cap.textContent = "Fastest growing standalone repos over the last 7 days";
+    } else if (mode === "verified") {
+      rows = (r.verified_org_apps || []).slice(0, 10);
+      cap.textContent = "Apps from manually verified organizations";
+    }
+
+    if (!rows.length) {
+      list.appendChild(el("div", { class: "bs-rank-empty" }, "No entries in this window yet."));
+      return;
+    }
+
+    rows.forEach(function (entry, idx) {
+      var app = appMap[entry.id];
+      var btn = el("button", { type: "button", class: "bs-rank-row" });
+      btn.appendChild(el("span", { class: "bs-rank-pos" }, "#" + (idx + 1)));
+      btn.appendChild(makeAppIcon(app || entry, "bs-app-icon"));
+      var main = el("div", { class: "bs-rank-main" });
+      var titleRow = el("div", { class: "bs-rank-title" });
+      titleRow.appendChild(el("span", null, entry.name));
+      if (entry.org && entry.org.verified) titleRow.appendChild(makeVerifiedBadge(entry.org));
+      if (entry.category_rank && entry.category_rank <= 3 && entry.stars > 0 && !entry.is_monorepo_subpath) {
+        titleRow.appendChild(el("span", { class: "bs-badge bs-badge-rank" }, "#" + entry.category_rank + " " + entry.category));
+      }
+      main.appendChild(titleRow);
+      var metaParts = [entry.category];
+      if (mode === "new_week" || mode === "new_month") {
+        metaParts.push("added " + entry.added_at);
+        if (entry.repo_created_at) metaParts.push("repo " + entry.repo_created_at);
+      } else if (entry.is_monorepo_subpath) {
+        metaParts.push("monorepo");
+      } else if (entry.repo_created_at) {
+        metaParts.push("created " + entry.repo_created_at);
+      }
+      main.appendChild(el("span", { class: "bs-rank-meta" }, metaParts.join(" · ")));
+      btn.appendChild(main);
+
+      var scoreText = "";
+      if (mode === "rising_week" && typeof entry.delta === "number") {
+        scoreText = "+" + entry.delta.toLocaleString() + " ★";
+      } else if (entry.is_monorepo_subpath) {
+        scoreText = "monorepo";
+      } else {
+        scoreText = (entry.stars || 0).toLocaleString() + " ★";
+      }
+      btn.appendChild(el("span", { class: "bs-rank-score" }, scoreText));
+      if (app) btn.addEventListener("click", function () { openInspector(app); });
+      list.appendChild(btn);
+    });
+  }
+
   function scoreApp(app, tokens, incumbentMap) {
-    if (!tokens.length) return (app.official ? 10 : 0) + (app.stars > 0 ? 5 : 0);
+    if (!tokens.length) return (isVerifiedOrg(app) ? 10 : 0) + (app.stars > 0 ? 5 : 0);
     var total = 0;
     for (var i = 0; i < tokens.length; i++) {
       var tok = tokens[i];
@@ -423,10 +555,11 @@
       if (app.category.toLowerCase() === tok) s += 20;
       if (app.description.toLowerCase().indexOf(tok) !== -1) s += 15;
       if (app.features.indexOf(tok) !== -1) s += 25;
+      if (app.org && app.org.name.toLowerCase().indexOf(tok) !== -1) s += 20;
       if (s === 0) return -1;
       total += s;
     }
-    if (app.official) total += 10;
+    if (isVerifiedOrg(app)) total += 10;
     if (app.stars > 0) total += 5;
     return total;
   }
@@ -450,7 +583,7 @@
       cap.textContent = "Verified claims only";
       tot.textContent = state.features.length + " features";
     } else if (state.activeChart === "stars") {
-      rows = state.apps.filter(function (a) { return !a.official && a.stars > 0; })
+      rows = state.apps.filter(function (a) { return !isMonorepoSubpath(a) && a.stars > 0; })
         .sort(function (a, b) { return b.stars - a.stars; }).slice(0, 8)
         .map(function (a) { return { label: a.name, val: a.stars, text: a.stars.toLocaleString() }; });
       cap.textContent = "Standalone GitHub stars";
@@ -567,7 +700,15 @@
       iconSlot.appendChild(makeAppIcon(app, "bs-drawer-icon"));
     }
     document.getElementById("drawer-title").textContent = app.name;
-    document.getElementById("drawer-sub").textContent = app.category + (app.official ? " · official anomalyco/blood" : " · community");
+    var sub = document.getElementById("drawer-sub");
+    sub.textContent = "";
+    sub.appendChild(document.createTextNode(app.category + " · "));
+    if (isVerifiedOrg(app)) {
+      sub.appendChild(makeVerifiedBadge(app.org));
+      if (isMonorepoSubpath(app)) sub.appendChild(document.createTextNode(" · monorepo"));
+    } else {
+      sub.appendChild(document.createTextNode((app.org && app.org.name ? app.org.name : "community") + (isMonorepoSubpath(app) ? " · monorepo" : "")));
+    }
     body.textContent = "";
     if (APP_BANNERS[app.id]) {
       body.appendChild(el("img", { class: "bs-drawer-banner", src: APP_BANNERS[app.id], alt: app.name + " logo" }));
@@ -575,10 +716,18 @@
     body.appendChild(el("p", { class: "bs-drawer-desc" }, app.description));
 
     var meta = el("div", { class: "bs-meta-grid" });
+    var starsLabel = isMonorepoSubpath(app)
+      ? ("Monorepo" + (app.monorepo_stars ? " (" + app.monorepo_stars.toLocaleString() + " repo)" : ""))
+      : (app.stars.toLocaleString() + (typeof app.stars_delta_7d === "number" ? " (" + (app.stars_delta_7d >= 0 ? "+" : "") + app.stars_delta_7d + " 7d)" : ""));
+    var rankLabel = (app.category_rank && !isMonorepoSubpath(app))
+      ? ("#" + app.category_rank + " in " + app.category)
+      : (isVerifiedOrg(app) ? app.org.name + " (verified)" : "Unranked");
     [
       ["License", app.license || "None declared"],
-      ["Stars", app.official ? "Monorepo" : app.stars.toLocaleString()],
-      ["Checksum", app.checksum_verified ? "SHA-256 pinned" : "Unverified"],
+      ["Stars", starsLabel],
+      ["Ranking", rankLabel],
+      ["Release", app.latest_release_tag || (app.checksum_verified ? "SHA-256 pinned" : "No release tag")],
+      ["Added", app.added_at || app.verified_at || "—"],
       ["Category", app.category]
     ].forEach(function (pair) {
       var box = el("div", { class: "bs-meta-item" });
@@ -594,6 +743,55 @@
     copyInfo.addEventListener("click", function () { copyText(copyInfo, "./build/bloodbank info " + app.id); });
     actionRow.appendChild(copyInfo);
     body.appendChild(actionRow);
+
+    var badgeSec = el("div");
+    badgeSec.appendChild(el("h3", { class: "bs-drawer-section-title" }, "Embed badge (README)"));
+    var badgeTheme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    var badgeBox = el("div", { class: "bs-badge-preview" });
+    var badgeImg = el("img", {
+      class: "bs-badge-img",
+      src: "./badge/apps/" + app.id + (badgeTheme === "light" ? "-light" : "") + ".svg",
+      alt: app.name + " on BloodBank badge",
+      width: "328",
+      height: "56"
+    });
+    var sw = el("div", { class: "bs-badge-switch" });
+    var swDark = el("button", { type: "button", class: "bs-chip", "aria-pressed": badgeTheme === "dark" ? "true" : "false" }, "dark");
+    var swLight = el("button", { type: "button", class: "bs-chip", "aria-pressed": badgeTheme === "light" ? "true" : "false" }, "light");
+    var badgePre = el("pre", { class: "bs-source" });
+    function updateAppBadge(t) {
+      badgeTheme = t;
+      var suffix = t === "light" ? "-light" : "";
+      badgeImg.setAttribute("src", "./badge/apps/" + app.id + suffix + ".svg");
+      swDark.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+      swLight.setAttribute("aria-pressed", t === "light" ? "true" : "false");
+      var origin = siteOrigin();
+      var imgUrl = origin + "/badge/apps/" + app.id + suffix + ".svg";
+      badgePre.textContent = "[![" + app.name + " on BloodBank](" + imgUrl + ")](" + origin + "/)";
+    }
+    swDark.addEventListener("click", function () { updateAppBadge("dark"); });
+    swLight.addEventListener("click", function () { updateAppBadge("light"); });
+    sw.appendChild(swDark);
+    sw.appendChild(swLight);
+    badgeBox.appendChild(badgeImg);
+    badgeBox.appendChild(sw);
+    badgeSec.appendChild(badgeBox);
+    badgeSec.appendChild(badgePre);
+    var badgeActions = el("div", { class: "bs-badges" });
+    var copyMd = el("button", { type: "button", class: "bs-copy-btn" }, "Copy Markdown");
+    copyMd.addEventListener("click", function () { copyText(copyMd, badgePre.textContent.trim()); });
+    var copyHtml = el("button", { type: "button", class: "bs-copy-btn" }, "Copy HTML");
+    copyHtml.addEventListener("click", function () {
+      var suffix = badgeTheme === "light" ? "-light" : "";
+      var origin = siteOrigin();
+      var html = '<a href="' + origin + '/"><img src="' + origin + '/badge/apps/' + app.id + suffix + '.svg" alt="' + app.name + ' on BloodBank" width="328" height="56"></a>';
+      copyText(copyHtml, html);
+    });
+    badgeActions.appendChild(copyMd);
+    badgeActions.appendChild(copyHtml);
+    badgeSec.appendChild(badgeActions);
+    updateAppBadge(badgeTheme);
+    body.appendChild(badgeSec);
 
     if (app.replaces.length) {
       var repSec = el("div");
@@ -710,7 +908,7 @@
 
     state.apps.forEach(function (app) {
       if (state.category && app.category !== state.category) return;
-      if (state.officialOnly && !app.official) return;
+      if (state.officialOnly && !isVerifiedOrg(app)) return;
       if (state.guiOnly && !app.gui) return;
       var sc = scoreApp(app, tokens, incMap);
       if (sc < 0) return;
@@ -748,7 +946,10 @@
       card.appendChild(el("p", { class: "bs-card-desc" }, app.description));
 
       var badges = el("div", { class: "bs-badges" });
-      if (app.official) badges.appendChild(el("span", { class: "bs-badge bs-badge-official" }, "official"));
+      if (isVerifiedOrg(app)) badges.appendChild(makeVerifiedBadge(app.org));
+      if (!isMonorepoSubpath(app) && app.category_rank && app.category_rank <= 3 && app.stars > 0) {
+        badges.appendChild(el("span", { class: "bs-badge bs-badge-rank" }, "#" + app.category_rank + " " + app.category));
+      }
       app.replaces.slice(0, 2).forEach(function (r) {
         badges.appendChild(el("span", { class: r.relation === "direct" ? "bs-badge bs-badge-direct" : "bs-badge bs-badge-partial" }, r.id));
       });
@@ -759,7 +960,7 @@
       card.appendChild(badges);
 
       var foot = el("div", { class: "bs-card-foot" });
-      foot.appendChild(el("span", null, app.official ? "MIT · monorepo" : (app.license || "—") + " · " + app.stars + " ★"));
+      foot.appendChild(el("span", null, isMonorepoSubpath(app) ? (app.license || "MIT") + " · monorepo" : (app.license || "—") + " · " + app.stars.toLocaleString() + " ★"));
       var actions = el("div", { class: "bs-card-actions" });
       var insBtn = el("button", { type: "button", class: "bs-btn" }, "Inspect");
       insBtn.addEventListener("click", function () { openInspector(app); });
@@ -839,8 +1040,10 @@
     var tbody = el("tbody");
     [
       ["Category", function (a) { return a.category; }],
+      ["Organization", function (a) { return a.org ? (a.org.name + (a.org.verified ? " (verified)" : "")) : "—"; }],
       ["License", function (a) { return a.license || "—"; }],
-      ["Stars", function (a) { return a.official ? "Monorepo" : a.stars.toLocaleString(); }],
+      ["Stars", function (a) { return isMonorepoSubpath(a) ? "Monorepo" : a.stars.toLocaleString(); }],
+      ["Category rank", function (a) { return (!isMonorepoSubpath(a) && a.category_rank) ? ("#" + a.category_rank + " " + a.category) : "—"; }],
       ["Checksum", function (a) { return a.checksum_verified ? "SHA-256 pinned" : "Unverified"; }],
       ["Replaces", function (a) { return a.replaces.map(function (r) { return r.id + " (" + r.relation + ")"; }).join(", ") || "—"; }]
     ].forEach(function (pair) {
@@ -876,6 +1079,14 @@
   }
 
   function bindTabs() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-rank]"), function (btn) {
+      btn.addEventListener("click", function () {
+        state.activeRank = btn.getAttribute("data-rank");
+        Array.prototype.forEach.call(btn.parentElement.querySelectorAll("[data-rank]"), function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+        renderRankings();
+        moveIndicator(btn.parentElement);
+      });
+    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-chart]"), function (btn) {
       btn.addEventListener("click", function () {
         state.activeChart = btn.getAttribute("data-chart");
@@ -902,10 +1113,30 @@
     if (submitCmd && submitCopy) {
       submitCopy.addEventListener("click", function () { copyText(submitCopy, submitCmd.textContent.trim()); });
     }
+    var origin = siteOrigin();
+    var storeImg = document.getElementById("store-badge-img");
+    var storeDark = document.getElementById("store-badge-dark");
+    var storeLight = document.getElementById("store-badge-light");
+    var storeSnippet = document.getElementById("store-badge-snippet");
+    var storeCopy = document.getElementById("store-badge-copy");
+    function setStoreBadge(t) {
+      if (!storeImg || !storeSnippet) return;
+      var file = t === "light" ? "store-light.svg" : "store-dark.svg";
+      storeImg.setAttribute("src", "./badge/" + file);
+      if (storeDark) storeDark.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+      if (storeLight) storeLight.setAttribute("aria-pressed", t === "light" ? "true" : "false");
+      storeSnippet.textContent = "[![Discover on BloodBank](" + origin + "/badge/" + file + ")](" + origin + "/)";
+    }
+    if (storeDark && storeLight && storeCopy) {
+      var initialStoreTheme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      setStoreBadge(initialStoreTheme);
+      storeDark.addEventListener("click", function () { setStoreBadge("dark"); });
+      storeLight.addEventListener("click", function () { setStoreBadge("light"); });
+      storeCopy.addEventListener("click", function () { copyText(storeCopy, storeSnippet.textContent.trim()); });
+    }
     var badgeSnippet = document.getElementById("badge-snippet");
     var badgeCopy = document.getElementById("badge-copy");
     if (badgeSnippet && badgeCopy) {
-      var origin = (window.location && window.location.origin && window.location.origin !== "null") ? window.location.origin : ".";
       badgeSnippet.textContent = "[![Listed on BloodBank](" + origin + "/badge.svg)](" + origin + "/)";
       badgeCopy.addEventListener("click", function () { copyText(badgeCopy, badgeSnippet.textContent.trim()); });
     }
@@ -981,14 +1212,19 @@
       fetch("./api/v1/apps.json").then(function (r) { return r.json(); }),
       fetch("./api/v1/incumbents.json").then(function (r) { return r.json(); }),
       fetch("./api/v1/features.json").then(function (r) { return r.json(); }),
-      fetch("./api/v1/categories.json").then(function (r) { return r.json(); })
+      fetch("./api/v1/categories.json").then(function (r) { return r.json(); }),
+      fetch("./api/v1/orgs.json").then(function (r) { return r.json(); }),
+      fetch("./api/v1/rankings.json").then(function (r) { return r.json(); })
     ]).then(function (res) {
       state.snapshot = res[0].snapshot || "";
       state.apps = res[0].items || [];
       state.incumbents = res[1].items || [];
       state.features = res[2].items || [];
       state.categories = res[3].items || [];
+      state.orgs = res[4].items || [];
+      state.rankings = res[5] || null;
       renderKpis();
+      renderRankings();
       renderChart();
       renderTransfuseSim();
       renderFilterControls();

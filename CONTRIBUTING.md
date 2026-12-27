@@ -23,6 +23,20 @@ python3 tools/build_registry.py --write
 python3 tools/build_registry.py --check
 ```
 
+## Verifying an Organization
+
+Verified organizations (such as `Anomaly`) display their organization name and a verification seal instead of a generic label. To request verification, open a PR adding an `[[org]]` entry to `registry/orgs.toml` with one auditable proof:
+
+1. GitHub Verified Domain on the organization profile, OR
+2. PR opened or approved by a public organization owner/maintainer, OR
+3. DNS TXT record or `/.well-known/bloodbank.txt` on the organization's primary domain.
+
+Verification is always manual and recorded with `verified_source`, `verified_at`, and `verification_method` in `site/api/v1/orgs.json`.
+
+## Live Metrics Sync
+
+Dynamic GitHub metrics (`stars`, `created_at`, `pushed_at`, latest release) are stored separately from manifests in `registry/metrics.json` and daily snapshots under `registry/history/YYYY-MM-DD.json` via `.github/workflows/sync-metrics.yml` so scheduled updates never conflict with community PRs. Monorepo sub-apps are never ranked using monorepo stars.
+
 ## Validating Web Changes
 
 ```sh
