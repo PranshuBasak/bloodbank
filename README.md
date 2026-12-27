@@ -12,15 +12,15 @@
   <a href="https://github.com/pedrobrantes/bloodbank/actions/workflows/ci.yml"><img src="https://github.com/pedrobrantes/bloodbank/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/pedrobrantes/bloodbank/actions/workflows/pages.yml"><img src="https://github.com/pedrobrantes/bloodbank/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages"></a>
   <a href="https://github.com/pedrobrantes/bloodbank/releases"><img src="https://img.shields.io/github/v/release/pedrobrantes/bloodbank?include_prereleases&style=flat&labelColor=0A0A0A&color=DC1F3A" alt="Release"></a>
-  <a href="https://pedrobrantes.github.io/bloodbank/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fpedrobrantes.github.io%2Fbloodbank%2Fbadge%2Fapps.json&style=flat&labelColor=0A0A0A&color=DC1F3A" alt="Verified Blood Apps"></a>
+  <a href="https://bank.bloodpkgs.org/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fbank.bloodpkgs.org%2Fbadge%2Fapps.json&style=flat&labelColor=0A0A0A&color=DC1F3A" alt="Verified Blood Apps"></a>
   <a href="https://github.com/anomalyco/blood"><img src="https://img.shields.io/badge/Blood-v0.0.24_pre--alpha-D1BC8C?style=flat&labelColor=0A0A0A" alt="Blood v0.0.24"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-F2F2F2?style=flat&labelColor=0A0A0A" alt="MIT License"></a>
 </p>
 
 <p align="center">
-  <a href="https://pedrobrantes.github.io/bloodbank/">Live (GitHub Pages)</a> ·
-  <a href="https://bank.bloodpkgs.org/">bank.bloodpkgs.org (pending DNS PR)</a> ·
-  <a href="https://pedrobrantes.github.io/bloodbank/llms.txt">llms.txt</a> ·
+  <a href="https://bank.bloodpkgs.org/">Live (bank.bloodpkgs.org)</a> ·
+  <a href="https://pedrobrantes.github.io/bloodbank/">Mirror (GitHub Pages)</a> ·
+  <a href="https://bank.bloodpkgs.org/llms.txt">llms.txt</a> ·
   <a href="./README.pt-BR.md">Portugues (BR)</a>
 </p>
 
@@ -29,16 +29,16 @@
 ## Catalog Snapshot
 
 <p align="center">
-  <img src="./site/catalog-chart.svg" alt="BloodBank catalog breakdown: 48 apps across 9 categories" width="760">
+  <img src="./site/catalog-chart.svg" alt="BloodBank catalog breakdown: 49 apps across 9 categories" width="760">
 </p>
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  R["registry/*.toml\n(48 apps, 34 incumbents)"] --> V["tools/build_registry.py\n(stdlib validator)"]
+  R["registry/*.toml\n(49 apps, 34 incumbents)"] --> V["tools/build_registry.py\n(stdlib validator)"]
   V --> J["site/api/v1/*.json\n+ badge.svg + llms.txt"]
-  J --> W["site/\nCloudflare Workers + GH Pages"]
+  J --> W["site/\nCloudflare Pages + GH Pages"]
   J --> C["apps/bloodbank\n(100% Blood CLI via pkg/core)"]
   J --> A["AI Agents\n(schema 1, no keys)"]
 ```
@@ -46,14 +46,14 @@ flowchart LR
 ## Highlights
 
 - Discover Blood-native replacements for familiar Unix, Rust, and Go tools (`bgrep` for `grep`/`ripgrep`, `bfd` for `fd`/`find`, `bjq` for `jq`, `hemodiff` for `difftastic`, `leech` for disk exploration, and more).
-- Indexes both official `anomalyco/blood` monorepo apps (23) and verified community repositories (25) in one declarative TOML registry (48 apps, 34 incumbents, 15 features).
+- Indexes both official `anomalyco/blood` monorepo apps (23) and verified community repositories (26) in one declarative TOML registry (49 apps, 34 incumbents, 15 features).
 - Strict Blood dark/light editorial catalog adapted from `blood-lang.org` (monochrome ink + crimson + parchment), original monospace fonts, custom accessible listboxes, centered Compare modal, styled Inspect drawer, and zero-dependency `BloodSheetFX` halftone/scribble hardware diagrams.
 - Zero accounts, zero cookies, zero tracking, strict same-origin Content Security Policy (`default-src 'none'`), static schema-1 JSON APIs, `llms.txt`, and `robots.txt`.
 - Free for open-source listings. See [SPONSORING.md](./SPONSORING.md) for the transparent sustainability model.
 
-## Live Hosting Targets
+## Live Hosting
 
-- Primary (Cloudflare Workers Static Assets, full HTTP security headers via `site/_headers`): target custom domain `https://bank.bloodpkgs.org/` (via PR to `infinitytmbots/packages.blood`)
+- Primary (Cloudflare Pages `bloodbank-api`, full HTTP security headers via `site/_headers`): `https://bank.bloodpkgs.org/` (`https://bloodbank-api.pages.dev/`, custom domain via merged `infinitytmbots/packages.blood#15`)
 - Mirror (GitHub Pages, relative paths + `<meta>` CSP): `https://pedrobrantes.github.io/bloodbank/`
 - Deployment runbook: [docs/DEPLOY.md](./docs/DEPLOY.md)
 
@@ -63,7 +63,7 @@ flowchart LR
 bloodbank/
   workspace.blood          Blood workspace (pkg/core, apps/bloodbank)
   flake.nix                Hermetic Nix package and devShell via blood-nix
-  wrangler.jsonc           Cloudflare Workers Static Assets config (site/)
+  wrangler.jsonc           Cloudflare Pages config (bloodbank-api -> site/)
   devenv.nix               Local devenv shell (blood 0.0.24, clang 21.1.8, prek hooks)
   pkg/core/                Pure Blood library (caps: []): types, search, transfuse, JSON parser
   apps/bloodbank/          100% Blood CLI (list, search, info, compare, transfuse; install fail-closed)

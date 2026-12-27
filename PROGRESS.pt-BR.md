@@ -4,14 +4,14 @@ Versao em ingles: [PROGRESS.md](./PROGRESS.md)
 
 ## Status
 
-Pronto para pre-lancamento (2026-12-26). Catalogo estatico, palco halftone `BloodSheetFX`, icones MIT de apps, cabecalhos CSP estritos, templates de submissao no GitHub, politica de patrocinio e CLI nativo em Blood (`list`, `search`, `info`, `compare`, `transfuse`) estao compilados e verificados.
+Pre-alpha em producao (2026-12-27). Dominio principal `https://bank.bloodpkgs.org/` (Cloudflare Pages `bloodbank-api`, via `infinitytmbots/packages.blood#15`) e espelho GitHub Pages (`https://pedrobrantes.github.io/bloodbank/`) estao no ar, pre-release `v0.1.0-alpha` publicada e primeira submissao comunitaria (`Traylit`, PR `#2`) mesclada (49 apps verificados).
 
 ## Marcos
 
 - [x] Engenharia reversa do design system de `blood-lang.org` e paleta estrita Blood dark/light (monocromatico + carmesim + pergaminho).
 - [x] Engenharia reversa do Rustyard (`v0.53.3`): arquitetura, schema do registry, seguranca e contratos MCP/REST.
 - [x] Inicializacao do workspace e docs bilingues (`workspace.blood`, `AGENTS*.md`, `README*.md`, `PROGRESS*.md`, `HANDOFF.md`).
-- [x] Schema do registry (`incumbents.toml`, `features.toml`, `security.toml`), 48 manifests verificados de apps Blood e validador/gerador stdlib (`tools/build_registry.py`).
+- [x] Schema do registry (`incumbents.toml`, `features.toml`, `security.toml`), 49 manifests verificados de apps Blood (incluindo PR comunitario `#2`, Traylit) e validador/gerador stdlib (`tools/build_registry.py`).
 - [x] Biblioteca Blood pura (`pkg/core`: `types.blood`, `search.blood`, `transfuse.blood`, `catalog_json.blood`, testes).
 - [x] CLI Blood (`apps/bloodbank/main.blood`, bloqueio fail-closed para instalacoes remotas sem verificacao).
 - [x] Catalogo web estatico `blood-sheet` (`site/`: CSP estrita, temas Blood dark/light, fonte monospace original da home, listboxes customizados, modal centralizado de Compare, drawer estilizado de Inspect, `llms.txt`).
@@ -19,13 +19,14 @@ Pronto para pre-lancamento (2026-12-26). Catalogo estatico, palco halftone `Bloo
 - [x] Instalar Clang 21.1.8 e Blood `0.0.24` via `devenv` + `blood-nix` (`store #e480e909`), passando em `blood check`, `blood lint` (0 findings), `blood test` (5/5) e `blood build`.
 - [x] Preparacao de lancamento: `site/_headers` (Cloudflare Pages), `site/robots.txt`, templates de Issue/PR no GitHub, `SPONSORING*.md`, secao `#support` com snippet de badge e checagem de `site/blood-sheet-fx.js` no CI.
 - [x] Otimizar `bloodbank transfuse` para pular diretorios `/mnt/*` lentos no WSL2 por padrao (`BLOODBANK_SCAN_MNT=1` opcional).
-- [ ] Criar repositorio publico no GitHub, enviar `main`, publicar `site/` (Cloudflare Pages ou GitHub Pages) e adicionar `.github/FUNDING.yml` com perfil real.
-- [ ] Avisar os mantenedores dos 48 apps listados sobre a adocao opcional do `badge.svg`.
+- [x] Repositorio publico (`pedrobrantes/bloodbank`), hospedagem dupla no ar (`https://bank.bloodpkgs.org/` via `bloodbank-api.pages.dev` + `infinitytmbots/packages.blood#15`, espelho em `https://pedrobrantes.github.io/bloodbank/`), pre-release `v0.1.0-alpha` publicada, PR `#1` (Dependabot) e PR `#2` (Traylit) mesclados.
+- [ ] Adicionar `.github/FUNDING.yml` com perfil real e abrir PR em `awesome-blood`.
+- [ ] Avisar os mantenedores dos 49 apps listados sobre a adocao opcional do `badge.svg`.
 - [ ] Conectar verificacao real via `curl --proto '=https' --tlsv1.2` + `sha256sum`, desinstalacao por recibos e shims reversiveis em `~/.blood/shims`.
 - [ ] Implementar servidor MCP stdio local usando `pkg/mcp` de `anomalyco/blood` com gate de aprovacao e sanitizacao contra prompt injection.
 
 ## Questoes Abertas
 
-- Repositorio publico / organizacao alvo e dominio proprio para publicar `site/`.
 - Perfil real do GitHub Sponsors / Open Collective antes de adicionar `.github/FUNDING.yml`.
+- Converter `site/card.svg` para `site/card.png` (`1200x630`) para previews em X/Discord.
 - Quando a saida WASM do Blood estiver estavel, substituir a logica de busca em `site/app.js` por `pkg/core` compilado para WASM.

@@ -35,7 +35,7 @@ Structured from `~/projects/marketing/templates/campaign-brief.md` (`Track 2: sa
 1. Push public repo `pedrobrantes/bloodbank` and verify both hosts (`pages.dev` + `github.io/bloodbank`).
 2. Claim `bank.bloodpkgs.org` via PR to `infinitytmbots/packages.blood` (`"bank": "<project>.pages.dev"`).
 3. Submit PR to `awesome-blood` listing BloodBank.
-4. Send respectful, non-spammy verification notes to the 48 listed app authors (see [author-outreach.md](./author-outreach.md)) inviting manifest fixes and optional `badge.svg` adoption.
+4. Send respectful, non-spammy verification notes to the 49 listed app authors (see [author-outreach.md](./author-outreach.md)) inviting manifest fixes and optional `badge.svg` adoption.
 5. Publish a short technical write-up: *How BloodBank adapts Blood's pre-alpha toolchain, strict CSP, and halftone `BloodSheetFX` engine*.
 
 ## 5. Compliance & Trust Checklist

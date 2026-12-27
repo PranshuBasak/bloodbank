@@ -6,7 +6,7 @@ BloodBank publishes the static `site/` directory to **two hosts**, keeping `bank
 
 | Host | URL | Security Headers | Role |
 | --- | --- | --- | --- |
-| Cloudflare Workers Static Assets | `https://bloodbank.<subdomain>.workers.dev` + **`https://bank.bloodpkgs.org/`** | Full HTTP headers via `site/_headers` | Primary production domain (`packages.blood`) |
+| Cloudflare Pages (`bloodbank-api`) | `https://bloodbank-api.pages.dev/` + **`https://bank.bloodpkgs.org/`** | Full HTTP headers via `site/_headers` | Primary production domain (`infinitytmbots/packages.blood#15`) |
 | GitHub Pages | `https://pedrobrantes.github.io/bloodbank/` | `<meta>` CSP in `site/index.html` | Redundant mirror (no `site/CNAME`!) |
 
 Important: **do not** add a `site/CNAME` file pointing to `bank.bloodpkgs.org`, because that domain belongs to Cloudflare Pages and GitHub Pages would conflict or fail TLS issuance.

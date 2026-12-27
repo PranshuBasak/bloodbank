@@ -35,7 +35,7 @@ Estruturado a partir de `~/projects/marketing/templates/campaign-brief.md` (`Tra
 1. Subir repo publico `pedrobrantes/bloodbank` e validar os dois hosts (`pages.dev` + `github.io/bloodbank`).
 2. Reivindicar `bank.bloodpkgs.org` via PR em `infinitytmbots/packages.blood` (`"bank": "<projeto>.pages.dev"`).
 3. Abrir PR no `awesome-blood` listando o BloodBank.
-4. Enviar aviso respeitoso e sem spam aos mantenedores dos 48 apps (veja [author-outreach.pt-BR.md](./author-outreach.pt-BR.md)) convidando a revisar o manifest e opcionalmente usar o `badge.svg`.
+4. Enviar aviso respeitoso e sem spam aos mantenedores dos 49 apps (veja [author-outreach.pt-BR.md](./author-outreach.pt-BR.md)) convidando a revisar o manifest e opcionalmente usar o `badge.svg`.
 5. Publicar post tecnico curto: *Como o BloodBank combina Blood pre-alpha, CSP estrita e o motor halftone `BloodSheetFX`*.
 
 ## 5. Checklist de Compliance e Confianca
