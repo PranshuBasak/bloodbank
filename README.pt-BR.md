@@ -63,6 +63,7 @@ blood build bloodbank.main -o build/bloodbank
 - Changelog: [CHANGELOG.pt-BR.md](./CHANGELOG.pt-BR.md)
 - Patrocinio: [SPONSORING.pt-BR.md](./SPONSORING.pt-BR.md)
 - Brief de lancamento/marketing: [docs/marketing/launch-brief.pt-BR.md](./docs/marketing/launch-brief.pt-BR.md)
+- Licoes aprendidas e checklist: [docs/LESSONS_LEARNED.pt-BR.md](./docs/LESSONS_LEARNED.pt-BR.md)
 
 ## Licenca
 

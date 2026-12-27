@@ -63,6 +63,7 @@ blood build bloodbank.main -o build/bloodbank
 - Changelog: [CHANGELOG.md](./CHANGELOG.md)
 - Sponsoring: [SPONSORING.md](./SPONSORING.md)
 - Marketing launch brief: [docs/marketing/launch-brief.md](./docs/marketing/launch-brief.md)
+- Lessons learned & checklist: [docs/LESSONS_LEARNED.md](./docs/LESSONS_LEARNED.md)
 
 ## License
 
