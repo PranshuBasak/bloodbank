@@ -50,7 +50,7 @@ python3 -m http.server -d site 8080
 blood check
 blood test
 blood lint
-blood build apps/bloodbank/src/main.blood -o bloodbank
+blood build bloodbank.main -o build/bloodbank
 ```
 
 ## Licenca

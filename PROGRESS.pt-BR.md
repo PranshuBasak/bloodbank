@@ -16,7 +16,8 @@ Fundacao inicial concluida (2026-12-26). Registry, catalogo estatico, scaffold d
 - [x] Scaffold da CLI Blood (`apps/bloodbank`: `main.blood`, bloqueio fail-closed para instalacoes remotas sem verificacao).
 - [x] Catalogo web estatico `blood-sheet` (`site/`: CSP estrita, 4 paletas, busca, chips de features, contador de desconhecidos e tabela comparativa).
 - [x] Workflow CI no GitHub Actions (`.github/workflows/ci.yml`).
-- [ ] Instalar Clang 16+ e Blood `v0.0.24` (aguardando aprovacao do usuario) e rodar `blood check`, `blood test`, `blood lint` e `blood build`.
+- [x] Instalar Clang 21.1.8 e Blood `0.0.24` via `devenv` + `blood-nix` (`store #e480e909`).
+- [x] Passar em `blood check`, `blood lint`, `blood test` (3/3) e `blood build bloodbank.main`.
 - [ ] Conectar verificacao real via `curl --proto '=https' --tlsv1.2` + `sha256sum`, desinstalacao por recibos e shims reversiveis em `~/.blood/shims`.
 - [ ] Implementar servidor MCP stdio local usando `pkg/mcp` de `anomalyco/blood` com gate de aprovacao e sanitizacao contra prompt injection.
 
