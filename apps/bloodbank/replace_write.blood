@@ -1,0 +1,90 @@
+/// Atomic shim installation and `bloodbank replace` command entrypoint.
+namespace bloodbank
+
+priv fn check_shim_writable(shim_path: str, app_id: str, force: bool) -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let .Some(est) = lstat_opt(shim_path)? else { return true }
+    if !(est.kind is .File) {
+        std.sys.Stdio.eprintln("bloodbank replace: refusing to overwrite non-regular entry at $shim_path")
+        return false
+    }
+    let .Some(info) = read_shim_owner_and_target(shim_path) else {
+        std.sys.Stdio.eprintln("bloodbank replace: refusing to overwrite non-bloodbank file at $shim_path")
+        return false
+    }
+    if info.0 != app_id && !force {
+        std.sys.Stdio.eprintln("bloodbank replace: shim at $shim_path is owned by '${info.0}' (pass --force to reassign)")
+        return false
+    }
+    true
+}
+
+priv fn write_shims_batch(target: ReplaceTarget, opts: ReplaceArgs, candidates: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let is_explicit: bool = !opts.explicit_cmds.is_empty()
+    std.sys.Fs.make_dir_all(target.shims_dir)?
+    let created: Vec<str> = []
+    let skipped: Vec<str> = []
+    for cmd_name in candidates.view_of() {
+        if bloodbank_core.is_protected_cmd(cmd_name) {
+            if is_explicit { std.sys.Stdio.eprintln("bloodbank replace: refusing to shadow protected command '$cmd_name'"); return 1u8 }
+            skipped.push("$cmd_name (protected)")
+            continue
+        }
+        if bloodbank_core.is_destructive_cmd(cmd_name) && !opts.include_destructive {
+            if is_explicit { std.sys.Stdio.eprintln("bloodbank replace: '$cmd_name' is destructive; re-run with --include-destructive to opt in"); return 1u8 }
+            skipped.push("$cmd_name (destructive, pass --include-destructive)")
+            continue
+        }
+        if cmd_name == target.bin_name { std.sys.Stdio.eprintln("bloodbank replace: refusing self-shadowing shim for '$cmd_name'"); return 1u8 }
+        let shim_path: str = std.path.join(target.shims_dir, cmd_name)
+        if !check_shim_writable(shim_path, target.app_id, opts.force)? { return 1u8 }
+        let .Some(script) = bloodbank_core.render_shim_script(target.app_id, cmd_name, target.binary_path) else {
+            std.sys.Stdio.eprintln("bloodbank replace: failed to render shim for '$cmd_name'")
+            return 1u8
+        }
+        write_atomic_with_mode(shim_path, std.bytes.of_str(script).view_of(), 493u32, .Ordered)?
+        created.push(cmd_name.clone())
+    }
+    if !skipped.is_empty() { write_line("Skipped: ${std.text.join(skipped, ", ")}")? }
+    if created.is_empty() { std.sys.Stdio.eprintln("bloodbank replace: no shims created for '${target.app_id}'"); return 1u8 }
+    write_line("Activated shim(s) in ${target.shims_dir}: ${std.text.join(created, ", ")} -> ${target.binary_path}")?
+    if !path_on_path_env(target.shims_dir) {
+        write_line("Hint: prepend ${target.shims_dir} to PATH (e.g. export PATH=\"${target.shims_dir}:$$PATH\").")?
+    }
+    write_line("Revert with: bloodbank restore ${target.app_id}")?
+    0u8
+}
+
+priv fn cmd_replace(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    let .Some(opts) = parse_replace_args(args) else { return 2u8 }
+    let .Some(root) = bloodbank_home() else {
+        std.sys.Stdio.eprintln("bloodbank replace: set absolute BLOODBANK_HOME or HOME")
+        return 1u8
+    }
+    let shims_dir: str = std.path.join(root, "shims")
+    if opts.status_only { return list_active_shims(shims_dir)? }
+    if opts.app_id.is_empty() || !bloodbank_core.is_valid_id(opts.app_id) {
+        std.sys.Stdio.eprintln("bloodbank replace: missing or invalid <app-id> (or pass --status)")
+        return 2u8
+    }
+    let .Some(app) = find_app(load_apps()?, opts.app_id) else {
+        std.sys.Stdio.eprintln("bloodbank replace: app not found in catalog: ${opts.app_id}")
+        return 1u8
+    }
+    let .Some(receipt) = load_receipt(root, app.id)? else {
+        std.sys.Stdio.eprintln("bloodbank replace: '${app.id}' is not installed via bloodbank (run bloodbank install first)")
+        return 1u8
+    }
+    let app_dir: str = std.path.join(std.path.join(root, "apps"), app.id)
+    let bin_ok: bool = match lstat_opt(receipt.binary_path)? { .Some(st) => st.kind is .File, .None => false }
+    if receipt.schema != 1u64 || receipt.app_id != app.id || !bloodbank_core.is_safe_path_under(receipt.binary_path, app_dir) || !bin_ok {
+        std.sys.Stdio.eprintln("bloodbank replace: invalid receipt or missing binary for '${app.id}'")
+        return 1u8
+    }
+    let .Some(candidates) = collect_replace_candidates(app, opts.explicit_cmds, receipt.bin_name)? else { return 2u8 }
+    if candidates.is_empty() {
+        std.sys.Stdio.eprintln("bloodbank replace: no default incumbent commands for '${app.id}'; specify --cmd <name>")
+        return 1u8
+    }
+    let target: ReplaceTarget = ReplaceTarget { app_id: app.id, bin_name: receipt.bin_name, binary_path: receipt.binary_path, shims_dir: shims_dir }
+    write_shims_batch(target, opts, candidates)?
+}

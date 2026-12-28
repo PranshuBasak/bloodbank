@@ -1,0 +1,96 @@
+/// Active shim listing and reversible `bloodbank restore` command.
+namespace bloodbank
+
+priv struct RestoreArgs {
+    pub app_id: str
+    pub remove_all: bool
+    pub cmd_filters: Vec<str>
+}
+
+priv fn list_active_shims(shims_dir: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let .Some(st) = lstat_opt(shims_dir)? else {
+        write_line("No active bloodbank shims.")?
+        return 0u8
+    }
+    if !(st.kind is .Dir) {
+        write_line("No active bloodbank shims.")?
+        return 0u8
+    }
+    let entries: Vec<std.sys.DirEntry> = std.sys.Fs.list(shims_dir)?
+    entries.sort_by { a, b =>
+        if a.name < b.name { .Less } else if a.name > b.name { .Greater } else { .Equal }
+    }
+    let count: u64 = 0u64
+    for entry in entries.view_of() {
+        if !(entry.kind is .File) { continue }
+        let .Some(info) = read_shim_owner_and_target(std.path.join(shims_dir, entry.name)) else { continue }
+        write_line("${entry.name}\t-> ${info.1}\t(app: ${info.0})")?
+        count += 1u64
+    }
+    if count == 0u64 {
+        write_line("No active bloodbank shims.")?
+    } else {
+        write_line("\n$count active shim(s) in $shims_dir.")?
+    }
+    0u8
+}
+
+priv fn parse_restore_args(args: Vec<str>) -> Option<RestoreArgs> needs { std.sys.Stdio } {
+    let out: RestoreArgs = RestoreArgs { app_id: "", remove_all: false, cmd_filters: [] }
+    let idx: u64 = 1u64
+    while idx < args.len() {
+        let arg: str = args[idx]
+        if arg == "--all" {
+            out.remove_all = true
+            idx += 1u64
+        } else if arg == "--cmd" {
+            if idx + 1u64 >= args.len() {
+                std.sys.Stdio.eprintln("bloodbank restore: --cmd requires a command name")
+                return .None
+            }
+            push_unique(mut out.cmd_filters, args[idx + 1u64])
+            idx += 2u64
+        } else if arg.starts_with("-") {
+            std.sys.Stdio.eprintln("bloodbank restore: unknown option '$arg'")
+            return .None
+        } else if out.app_id.is_empty() {
+            out.app_id = arg.clone()
+            idx += 1u64
+        } else {
+            std.sys.Stdio.eprintln("bloodbank restore: unexpected argument '$arg'")
+            return .None
+        }
+    }
+    if out.remove_all && !out.app_id.is_empty() {
+        std.sys.Stdio.eprintln("bloodbank restore: pass either <app-id> or --all, not both")
+        return .None
+    }
+    if !out.remove_all && (out.app_id.is_empty() || !bloodbank_core.is_valid_id(out.app_id)) {
+        std.sys.Stdio.eprintln("bloodbank restore: missing or invalid <app-id> (or pass --all)")
+        return .None
+    }
+    for c in out.cmd_filters.view_of() {
+        if !bloodbank_core.is_valid_bin_name(c) {
+            std.sys.Stdio.eprintln("bloodbank restore: invalid command name '$c'")
+            return .None
+        }
+    }
+    .Some(out)
+}
+
+priv fn cmd_restore(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let .Some(opts) = parse_restore_args(args) else { return 2u8 }
+    let .Some(root) = bloodbank_home() else {
+        std.sys.Stdio.eprintln("bloodbank restore: set absolute BLOODBANK_HOME or HOME")
+        return 1u8
+    }
+    let shims_dir: str = std.path.join(root, "shims")
+    let removed: Vec<str> = remove_shims_matching(shims_dir, opts.app_id, opts.remove_all, opts.cmd_filters)?
+    if removed.is_empty() {
+        let scope: str = if opts.remove_all { "" } else { " for '${opts.app_id}'" }
+        write_line("No active bloodbank shims found$scope.")?
+        return 0u8
+    }
+    write_line("Removed shim(s): ${std.text.join(removed, ", ")} (installed apps kept intact).")?
+    0u8
+}

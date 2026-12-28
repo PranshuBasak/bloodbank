@@ -1,0 +1,91 @@
+/// Argument parsing and candidate command resolution for `bloodbank replace`.
+namespace bloodbank
+
+priv struct ReplaceArgs {
+    pub app_id: str
+    pub explicit_cmds: Vec<str>
+    pub include_destructive: bool
+    pub force: bool
+    pub status_only: bool
+}
+
+priv struct ReplaceTarget {
+    pub app_id: str
+    pub bin_name: str
+    pub binary_path: str
+    pub shims_dir: str
+}
+
+priv fn parse_replace_args(args: Vec<str>) -> Option<ReplaceArgs> needs { std.sys.Stdio } {
+    let out: ReplaceArgs = ReplaceArgs {
+        app_id: "", explicit_cmds: [], include_destructive: false, force: false, status_only: false,
+    }
+    let idx: u64 = 1u64
+    while idx < args.len() {
+        let arg: str = args[idx]
+        if arg == "--status" {
+            out.status_only = true
+            idx += 1u64
+        } else if arg == "--include-destructive" {
+            out.include_destructive = true
+            idx += 1u64
+        } else if arg == "--force" {
+            out.force = true
+            idx += 1u64
+        } else if arg == "--cmd" {
+            if idx + 1u64 >= args.len() {
+                std.sys.Stdio.eprintln("bloodbank replace: --cmd requires a command name")
+                return .None
+            }
+            push_unique(mut out.explicit_cmds, args[idx + 1u64])
+            idx += 2u64
+        } else if arg.starts_with("-") {
+            std.sys.Stdio.eprintln("bloodbank replace: unknown option '$arg'")
+            return .None
+        } else if out.app_id.is_empty() {
+            out.app_id = arg.clone()
+            idx += 1u64
+        } else {
+            std.sys.Stdio.eprintln("bloodbank replace: unexpected argument '$arg'")
+            return .None
+        }
+    }
+    .Some(out)
+}
+
+priv fn find_incumbent(incumbents: Vec<bloodbank_core.Incumbent>, inc_id: str) -> Option<bloodbank_core.Incumbent> {
+    for inc in incumbents.view_of() {
+        if inc.id == inc_id { return .Some(inc.clone()) }
+    }
+    .None
+}
+
+priv fn collect_replace_candidates(
+    app: bloodbank_core.AppEntry,
+    explicit_cmds: Vec<str>,
+    bin_name: str,
+) -> Option<Vec<str>> needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    let candidates: Vec<str> = []
+    if !explicit_cmds.is_empty() {
+        for c in explicit_cmds.view_of() {
+            if !bloodbank_core.is_valid_bin_name(c) {
+                std.sys.Stdio.eprintln("bloodbank replace: invalid command name '$c'")
+                return .None
+            }
+            push_unique(mut candidates, c)
+        }
+        return .Some(candidates)
+    }
+    let incumbents: Vec<bloodbank_core.Incumbent> = load_incumbents()?
+    for rep in app.replaces.view_of() {
+        if find_incumbent(incumbents, rep.id) is .Some(inc) {
+            if !inc.commands.is_empty() {
+                let primary: str = inc.commands[0u64]
+                if primary != bin_name && bloodbank_core.is_valid_bin_name(primary) {
+                    push_unique(mut candidates, primary)
+                }
+            }
+        }
+    }
+    .Some(candidates)
+}

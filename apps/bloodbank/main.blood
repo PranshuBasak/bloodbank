@@ -90,8 +90,9 @@ priv fn print_usage() needs { std.sys.Stdio } fails { std.sys.IoError } {
     write_line("  bloodbank donate          How to validate and submit a registry manifest")?
     write_line("  bloodbank install <id> [--url https://...] [--sha256 <64-hex>] [--bin <name>] [--version <ver>] [--force]")?
     write_line("  bloodbank uninstall <id>  Remove installed app, owned shims, link, and receipt")?
-    write_line("  bloodbank replace <id>    Planned reversible PATH shims under ~/.blood/shims")?
-    write_line("  bloodbank restore <id>    Planned shim removal")?
+    write_line("  bloodbank replace <id> [--cmd <name>]... [--include-destructive] [--force]")?
+    write_line("  bloodbank replace --status")?
+    write_line("  bloodbank restore <id> [--cmd <name>]... | --all")?
     write_line("  bloodbank mcp             Planned approval-gated local stdio MCP server")?
     write_line("")?
     write_line("Env: BLOODBANK_DATA_DIR (default: site/api/v1), BLOODBANK_HOME (default: ~/.blood), BLOODBANK_SCAN_MNT=1")?
@@ -349,14 +350,8 @@ pub fn dispatch(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.S
         },
         "install" => cmd_install(args)?,
         "uninstall" => cmd_uninstall(args)?,
-        "replace" => {
-            write_line("Planned: reversible POSIX shims under ~/.blood/shims.")?
-            0
-        },
-        "restore" => {
-            write_line("Planned: remove bloodbank shim while keeping app installed.")?
-            0
-        },
+        "replace" => cmd_replace(args)?,
+        "restore" => cmd_restore(args)?,
         "mcp" => {
             write_line("Planned: local stdio MCP server via anomalyco/blood pkg/mcp (approval-gated).")?
             0
