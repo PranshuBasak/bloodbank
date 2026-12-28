@@ -154,16 +154,16 @@
           "note": "Native Linux disk usage analyzer."
         },
         {
-          "id": "bdu",
-          "name": "bdu",
-          "relation": "direct",
-          "note": "Interactive and scriptable disk usage tool in anomalyco/blood."
-        },
-        {
           "id": "shinku",
           "name": "shinku",
           "relation": "partial",
           "note": "Native Windows disk explorer."
+        },
+        {
+          "id": "bdu",
+          "name": "bdu",
+          "relation": "direct",
+          "note": "Interactive and scriptable disk usage tool in anomalyco/blood."
         }
       ]
     },
