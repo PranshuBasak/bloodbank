@@ -56,14 +56,23 @@ Mantenha `site/` alinhado com:
 ```sh
 devenv shell -- check
 # ou diretamente no shell:
+bash tools/check_blood_boundaries.sh
 blood check --all-errors
 blood lint
 blood test
 blood build bloodbank.main -o build/bloodbank
+bash tests/run_cli_e2e.sh
 ```
+
+## Convencoes para Blood Pre-Alpha e Code Review
+
+- Siga [docs/BLOOD_UPGRADE.pt-BR.md](./docs/BLOOD_UPGRADE.pt-BR.md) ao atualizar `toolchain:` em `workspace.blood` ou `blood-nix` em `flake.nix`/`devenv.lock`.
+- Mantenha `pkg/core` em `caps: []` e `apps/bloodbank` com privilegio minimo (sem `.Net`, `.Db`, `.Tty`, `.Random` ou cripto/TLS nao auditados).
+- Mantenha `site/api/v1/*.json` (`schema: 1`) e recibos de instalacao (`schema: 1`) desacoplados de mudancas no compilador.
+- Mantenha modulos novos curtos e coesos (`<100` linhas sempre que pratico) e agrupe parametros `str` relacionados em structs para manter `blood lint` limpo (`0` findings).
 
 ## Estilo de Pull Request
 
-- Mantenha commits curtos, focados e legiveis com Conventional Commits (`feat(registry): ...`, `fix(web): ...`, `docs: ...`).
+- Mantenha commits curtos, atomicos, passo a passo e legiveis com Conventional Commits (`feat(registry): ...`, `fix(web): ...`, `docs: ...`).
 - Documentacao primaria em ingles com pares `*.pt-BR.md`. Sem emojis em Markdown.
 - Nunca diga que checagens passaram sem executa-las.

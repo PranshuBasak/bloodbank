@@ -8,19 +8,20 @@ O BloodBank e uma loja de apps open-source, CLI, catalogo estatico e futuro serv
 
 ## Mapa de Pastas
 
-- `workspace.blood` - Definicao do workspace Blood (`pkg/core`, `apps/bloodbank`).
+- `workspace.blood` - Definicao do workspace Blood pinando `toolchain: "0.0.24"` (`pkg/core`, `apps/bloodbank`).
 - `flake.nix` / `devenv.nix` - Pacote Nix hermetico e ambiente local pinando `blood-nix` (`0.0.24`).
-- `pkg/core/` - Biblioteca Blood pura (`caps: []`, zero unsafe) com tipos, busca deterministica, resolucao de features, `transfuse` e parser `std.json`.
-- `apps/bloodbank/` - CLI Blood com efeitos `needs`/`fails` explicitos. `transfuse` pula `/mnt/*` no WSL2 por padrao (`BLOODBANK_SCAN_MNT=1` opcional).
+- `pkg/core/` - Biblioteca Blood pura (`caps: []`, zero unsafe) com tipos, busca deterministica, resolucao de features, `transfuse`, parser `std.json`, validadores, recibos e helpers de shims.
+- `apps/bloodbank/` - CLI Blood (`caps: [.Clock, .Env, .Fs, .Process, .Stdio]`, zero `.Net`) com efeitos `needs`/`fails` explicitos. `transfuse` pula `/mnt/*` no WSL2 por padrao (`BLOODBANK_SCAN_MNT=1` opcional).
+- `tests/` - Testes E2E modulares do CLI (`run_cli_e2e.sh`).
 - `registry/` - Apenas TOML declarativo (`apps/*.toml`, `incumbents.toml`, `features.toml`, `security.toml`). Scripts ou hooks shell sao proibidos.
-- `tools/build_registry.py` - Validador stdlib Python (`tomllib`) e gerador dos JSONs estaticos/badge.
+- `tools/` - `build_registry.py` (validador/gerador stdlib) e `check_blood_boundaries.sh` (guarda de pin, `caps`, cripto/TLS e sintaxe shell).
 - `site/` - Catalogo estatico sem build e CSP estrita (`blood-sheet.css`, `blood-sheet-fx.js`, `theme.js`, `app.js`, `icons/`, `_headers`, `robots.txt`, `llms.txt`, `api/v1/*.json`).
-- `docs/` - Runbook de deploy (`DEPLOY*.md`) e kit de lancamento/marketing (`marketing/`).
+- `docs/` - Runbook de deploy (`DEPLOY*.md`), guia de upgrade Blood (`BLOOD_UPGRADE*.md`) e kit de lancamento/marketing (`marketing/`).
 - `.github/` - CI, deploy GitHub Pages, workflow de release, Dependabot, CODEOWNERS e templates de Issue/PR.
 
 ## Regras de Engenharia
 
-- Mantenha commits curtos, focados e auditaveis usando Conventional Commits.
+- Mantenha commits curtos, atomicos, passo a passo e auditaveis usando Conventional Commits. Mantenha novos modulos concisos (`<100` linhas sempre que pratico) para facilitar revisao humana.
 - Nao invente metadados, estrelas, licencas, checksums, URLs ou benchmarks. Todo app semeado deve ter fonte verificada.
 - Trate features sem claim como `unknown`, nunca como ausentes (`no`).
 - Mantenha `site/` estritamente na paleta Blood `dark`/`light` (monocromatico + carmesim + pergaminho), fonte monospace original herdada globalmente nos overlays, zero `style=` inline e zero requests externos em runtime (`default-src 'none'`).

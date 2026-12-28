@@ -56,14 +56,23 @@ Keep `site/` compliant with:
 ```sh
 devenv shell -- check
 # or directly inside the shell:
+bash tools/check_blood_boundaries.sh
 blood check --all-errors
 blood lint
 blood test
 blood build bloodbank.main -o build/bloodbank
+bash tests/run_cli_e2e.sh
 ```
+
+## Pre-Alpha Blood & Review Conventions
+
+- Follow [docs/BLOOD_UPGRADE.md](./docs/BLOOD_UPGRADE.md) when bumping `toolchain:` in `workspace.blood` or `blood-nix` in `flake.nix`/`devenv.lock`.
+- Keep `pkg/core` on `caps: []` and `apps/bloodbank` on least-privilege capabilities (no `.Net`, `.Db`, `.Tty`, `.Random`, or unaudited crypto/TLS).
+- Keep `site/api/v1/*.json` (`schema: 1`) and install receipts (`schema: 1`) decoupled from compiler changes.
+- Keep new modules short and single-purpose (`<100` lines when practical) and group related `str` parameters into structs to keep `blood lint` clean (`0` findings).
 
 ## Pull Request Style
 
-- Keep commits short, focused, and readable using Conventional Commits (`feat(registry): ...`, `fix(web): ...`, `docs: ...`).
+- Keep commits short, atomic, step-by-step, and readable using Conventional Commits (`feat(registry): ...`, `fix(web): ...`, `docs: ...`).
 - Primary documentation is written in English with paired `*.pt-BR.md` files. No emojis in Markdown docs.
 - Never claim checks passed unless you ran them.
