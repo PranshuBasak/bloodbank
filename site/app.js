@@ -966,13 +966,16 @@
     }
 
     var pre = el("pre", { class: "bs-source" });
+    var orgNote = isVerifiedOrg(app)
+      ? "  # verified org: " + app.org.name
+      : (app.org && app.org.name ? "  # org: " + app.org.name : "  # community");
     renderTokens(pre, [
       [["tk-k", "id"], ["tk-p", " = "], ["tk-s", JSON.stringify(app.id)]],
       [["tk-k", "name"], ["tk-p", " = "], ["tk-s", JSON.stringify(app.name)]],
       [["tk-k", "repository"], ["tk-p", " = "], ["tk-s", JSON.stringify(app.repository)]],
       [["tk-k", "category"], ["tk-p", " = "], ["tk-s", JSON.stringify(app.category)]],
       [["tk-k", "license"], ["tk-p", " = "], ["tk-s", JSON.stringify(app.license || "")]],
-      [["tk-k", "official"], ["tk-p", " = "], ["tk-n", String(app.official)]]
+      [["tk-k", "official"], ["tk-p", " = "], ["tk-n", String(app.official)], ["tk-c", orgNote]]
     ]);
     var det = el("details", { class: "bs-details", open: "open" });
     det.appendChild(el("summary", null, "Manifest (TOML)"));

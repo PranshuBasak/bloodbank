@@ -57,4 +57,4 @@ git push origin v0.1.0-alpha
 
 ## 5. Pre-Announcement Asset Check
 
-Before posting on social channels or Discord, convert `site/card.svg` to `site/card.png` (1200x630 PNG) if targeting link-preview crawlers that ignore SVG `og:image`.
+`site/card.png` (1200x630 PNG) is generated from `site/card.svg` and wired into `og:image` / `twitter:image` in `site/index.html`. Re-render it (e.g. via `rsvg-convert`) whenever branding or catalog headline metrics change.

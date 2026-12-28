@@ -4,7 +4,7 @@ Versao em ingles: [PROGRESS.md](./PROGRESS.md)
 
 ## Status
 
-Pre-alpha em producao (2026-12-27). Dominio principal `https://bank.bloodpkgs.org/` (Cloudflare Pages `bloodbank-api`, via `infinitytmbots/packages.blood#15`) e espelho GitHub Pages (`https://pedrobrantes.github.io/bloodbank/`) estao no ar, pre-release `v0.1.0-alpha` publicada e primeira submissao comunitaria (`Traylit`, PR `#2`) mesclada (49 apps verificados).
+Pre-alpha em producao (2026-12-28). Dominio principal `https://bank.bloodpkgs.org/` (Cloudflare Pages `bloodbank-api`, via `infinitytmbots/packages.blood#15`) e espelho GitHub Pages (`https://pedrobrantes.github.io/bloodbank/`) fazem deploy automatico em push e sync agendado, pre-release `v0.1.0-alpha` publicada e submissoes da comunidade (`Traylit` PR `#2`, `blood-bank-tools` Issue `#3`) levam o catalogo a 50 apps verificados e 42 incumbents.
 
 ## Marcos
 
@@ -24,12 +24,11 @@ Pre-alpha em producao (2026-12-27). Dominio principal `https://bank.bloodpkgs.or
 - [x] Deploy automatico no Cloudflare Pages conectado via secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (run `52139637832` verificado).
 - [x] Issue `#3` resolvida: adicionado `arxhr007/blood-bank` como `blood-bank-tools` (50 apps, 42 incumbents) e gerado `site/card.png` (`1200x630`).
 - [ ] Adicionar `.github/FUNDING.yml` com perfil real e abrir PR em `awesome-blood`.
-- [ ] Avisar os mantenedores dos 49 apps listados sobre a adocao opcional do `badge.svg`.
+- [ ] Avisar os mantenedores dos 50 apps listados sobre a adocao opcional de `badge.svg` / `/badge/apps/<id>.svg`.
 - [ ] Conectar verificacao real via `curl --proto '=https' --tlsv1.2` + `sha256sum`, desinstalacao por recibos e shims reversiveis em `~/.blood/shims`.
 - [ ] Implementar servidor MCP stdio local usando `pkg/mcp` de `anomalyco/blood` com gate de aprovacao e sanitizacao contra prompt injection.
 
 ## Questoes Abertas
 
 - Perfil real do GitHub Sponsors / Open Collective antes de adicionar `.github/FUNDING.yml`.
-- Converter `site/card.svg` para `site/card.png` (`1200x630`) para previews em X/Discord.
 - Quando a saida WASM do Blood estiver estavel, substituir a logica de busca em `site/app.js` por `pkg/core` compilado para WASM.

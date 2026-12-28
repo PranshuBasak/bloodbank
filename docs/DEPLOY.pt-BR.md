@@ -57,4 +57,4 @@ git push origin v0.1.0-alpha
 
 ## 5. Checklist de Pre-Divulgacao
 
-Antes de divulgar em redes ou Discord, converta `site/card.svg` para `site/card.png` (1200x630 PNG) caso precise de preview em plataformas que ignoram SVG em `og:image`.
+`site/card.png` (1200x630 PNG) ja foi gerado a partir de `site/card.svg` e esta ligado em `og:image` / `twitter:image` em `site/index.html`. Gere novamente (ex.: via `rsvg-convert`) sempre que a marca ou os numeros de destaque mudarem.

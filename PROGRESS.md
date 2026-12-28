@@ -4,7 +4,7 @@ Portuguese version: [PROGRESS.pt-BR.md](./PROGRESS.pt-BR.md)
 
 ## Status
 
-Live pre-alpha (2026-12-27). Primary domain `https://bank.bloodpkgs.org/` (Cloudflare Pages `bloodbank-api`, via `infinitytmbots/packages.blood#15`) and GitHub Pages mirror (`https://pedrobrantes.github.io/bloodbank/`) are live, `v0.1.0-alpha` pre-release is published, and the first community submission (`Traylit`, PR `#2`) is merged (49 verified apps).
+Live pre-alpha (2026-12-28). Primary domain `https://bank.bloodpkgs.org/` (Cloudflare Pages `bloodbank-api`, via `infinitytmbots/packages.blood#15`) and GitHub Pages mirror (`https://pedrobrantes.github.io/bloodbank/`) auto-deploy on push and scheduled metrics sync, `v0.1.0-alpha` pre-release is published, and community submissions (`Traylit` PR `#2`, `blood-bank-tools` Issue `#3`) bring the catalog to 50 verified apps and 42 incumbents.
 
 ## Milestones
 
@@ -24,12 +24,11 @@ Live pre-alpha (2026-12-27). Primary domain `https://bank.bloodpkgs.org/` (Cloud
 - [x] Automated Cloudflare Pages deploys wired via `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` GitHub secrets (verified run `52139637832`).
 - [x] Issue `#3` resolved: added `arxhr007/blood-bank` as `blood-bank-tools` (50 apps, 42 incumbents) and rendered `site/card.png` (`1200x630`).
 - [ ] Add `.github/FUNDING.yml` with real funding profile and submit PR to `awesome-blood`.
-- [ ] Contact maintainers of the 49 listed apps about optional `badge.svg` adoption.
+- [ ] Contact maintainers of the 50 listed apps about optional `badge.svg` / `/badge/apps/<id>.svg` adoption.
 - [ ] Wire real `curl --proto '=https' --tlsv1.2` + `sha256sum` download verification, receipt-tracked uninstall, and `~/.blood/shims` `replace`/`restore`.
 - [ ] Implement local stdio MCP server via `anomalyco/blood` `pkg/mcp` with approval gate and prompt-injection sanitization.
 
 ## Open Questions
 
 - Exact GitHub Sponsors / Open Collective handle before adding `.github/FUNDING.yml`.
-- Whether to convert `site/card.svg` to a `1200x630` `site/card.png` for X/Discord link previews.
 - When Blood WASM output is stable, replace `site/app.js` search logic with `pkg/core` compiled to WASM.

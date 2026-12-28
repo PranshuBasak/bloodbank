@@ -2,7 +2,7 @@
 
 > Open-source app catalog and CLI for software written in Blood (https://github.com/anomalyco/blood).
 
-Blood is early pre-alpha (v0.0.24 snapshot). Upstream warns that Blood's crypto and TLS packages are unaudited and not for production.
+Blood is early pre-alpha (v0.0.24 snapshot; upstream v0.0.25 released). Upstream warns that Blood's crypto and TLS packages are unaudited and not for production.
 
 ## Core Principles
 
@@ -28,7 +28,7 @@ Blood is early pre-alpha (v0.0.24 snapshot). Upstream warns that Blood's crypto 
 
 ## Local CLI (pre-release, source build)
 
-- `bloodbank list [--official] [--gui]`
+- `bloodbank list [--official] [--gui]` (`--official` currently filters verified-org entries such as `Anomaly`)
 - `bloodbank search <query...> [--need <feature>] [--category <cat>] [--include-unknown]`
 - `bloodbank info <app-id>`
 - `bloodbank compare <app-a> <app-b>`
