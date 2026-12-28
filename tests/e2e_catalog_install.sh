@@ -19,6 +19,11 @@ run_catalog_and_install_tests() {
   assert_ok "search grep" "$BIN" search grep
   grep -q $'\tverified\tbgrep' "$OUT_FILE"
 
+  for _ in 1 2 3 4 5; do
+    "$BIN" transfuse | head -n 1 >/dev/null
+  done
+  echo "OK: transfuse handles closed stdout pipe (no SIGPIPE)"
+
   assert_fail "install without sha256" "$BIN" install bgrep
   assert_fail "install without url" "$BIN" install bgrep --sha256 "$SHA_V1"
   assert_fail "install http url" "$BIN" install bgrep --url http://example.test/bgrep-v1 --sha256 "$SHA_V1"
