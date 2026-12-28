@@ -20,6 +20,10 @@ All notable changes to BloodBank are documented here following Keep a Changelog 
 - Aligned `--verified` and `org` metadata across `bloodbank list`, `search`, `info`, and `compare` (retaining `--official`).
 - Refactored CLI and pure core helpers into focused `<100`-line modules for human readability and review.
 
+### Fixed
+
+- Built the `bloodbank-linux-x86_64` release asset on `ubuntu-24.04` with the SHA-256-pinned official Blood `0.0.24` tarball instead of `nix build`, eliminating the hardcoded `/nix/store/.../ld-linux-x86-64.so.2` interpreter and adding portability (`readelf`/`ldd`) plus CLI E2E smoke tests before creating the draft release.
+
 ## [0.1.0-alpha] - 2026-12-27
 
 ### Added

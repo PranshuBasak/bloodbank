@@ -20,6 +20,10 @@ Todas as mudancas relevantes do BloodBank sao documentadas aqui seguindo Keep a 
 - Alinhamento de `--verified` e metadados `org` em `bloodbank list`, `search`, `info` e `compare` (mantendo `--official`).
 - Refatoracao do CLI e helpers do core em modulos curtos (`<100` linhas) para facilitar leitura e code review.
 
+### Corrigido
+
+- O asset `bloodbank-linux-x86_64` agora e compilado em `ubuntu-24.04` com o tarball oficial Blood `0.0.24` verificado por SHA-256 (em vez de `nix build`), eliminando o interpretador `/nix/store/.../ld-linux-x86-64.so.2` e adicionando verificacao de portabilidade (`readelf`/`ldd`) e smoke test E2E antes de abrir o draft da release.
+
 ## [0.1.0-alpha] - 2026-12-27
 
 ### Adicionado

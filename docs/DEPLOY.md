@@ -49,11 +49,11 @@ Run their checks (`npm run check && npm test`) with Node 24, then open the PR. A
 Tag a release after merging audited changes:
 
 ```sh
-git tag -s v0.1.0-alpha -m "BloodBank v0.1.0-alpha"
-git push origin v0.1.0-alpha
+git tag -a v0.2.0-alpha -m "BloodBank v0.2.0-alpha"
+git push origin v0.2.0-alpha
 ```
 
-`.github/workflows/release.yml` builds `bloodbank-linux-x86_64` via `flake.nix`, generates `SHA256SUMS`, and opens a **draft** GitHub Release for manual review before publishing.
+`.github/workflows/release.yml` builds a portable `bloodbank-linux-x86_64` binary on `ubuntu-24.04` using the SHA-256-pinned official Blood `0.0.24` tarball, checks `readelf`/`ldd` (no `/nix/store/` dependency), runs `tests/run_cli_e2e.sh`, generates `SHA256SUMS`, and opens a **draft** GitHub Release for manual review before publishing (`flake.nix` continues serving Nix users).
 
 ## 5. Pre-Announcement Asset Check
 

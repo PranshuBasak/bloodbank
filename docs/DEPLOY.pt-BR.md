@@ -49,11 +49,11 @@ Rode `npm run check && npm test` com Node 24 e abra o PR. Apos o merge, confira 
 Crie a tag apos revisar as mudancas:
 
 ```sh
-git tag -s v0.1.0-alpha -m "BloodBank v0.1.0-alpha"
-git push origin v0.1.0-alpha
+git tag -a v0.2.0-alpha -m "BloodBank v0.2.0-alpha"
+git push origin v0.2.0-alpha
 ```
 
-`.github/workflows/release.yml` compila `bloodbank-linux-x86_64` via `flake.nix`, gera `SHA256SUMS` e cria um **rascunho** de Release no GitHub para revisao antes de publicar.
+`.github/workflows/release.yml` compila um binario portatil `bloodbank-linux-x86_64` em `ubuntu-24.04` com o tarball oficial Blood `0.0.24` verificado por SHA-256, valida `readelf`/`ldd` (sem dependencia de `/nix/store/`), roda `tests/run_cli_e2e.sh`, gera `SHA256SUMS` e cria um **rascunho** de Release no GitHub para revisao antes de publicar (`flake.nix` continua atendendo usuarios Nix).
 
 ## 5. Checklist de Pre-Divulgacao
 

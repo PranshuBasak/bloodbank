@@ -11,6 +11,7 @@ Blood is pre-alpha and offers no backward-compatibility guarantees before `1.0`.
 | `workspace.blood` | `toolchain: "0.0.24"` (compiler version used by `blood check` / `blood rewrite --to`) |
 | `flake.nix` | `blood-nix` commit SHA (`57c3a3ced87622d27cf8a864cbf43902edcd36b0`) |
 | `devenv.lock` | Local dev shell `blood-nix` lock matching `flake.nix` |
+| `.github/workflows/release.yml` | `BLOOD_VERSION` + pinned `BLOOD_SHA256` for official portable release tarball |
 | `pkg/core/package.blood` | `caps: []` (pure library, zero host access) |
 | `apps/bloodbank/package.blood` | `caps: [.Clock, .Env, .Fs, .Process, .Stdio]` (no `.Net`, `.Db`, `.Tty`, `.Random`) |
 
