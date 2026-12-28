@@ -1,0 +1,56 @@
+/// Safe shim inspection, removal, and child `PATH` sanitization helpers.
+namespace bloodbank
+
+priv fn sanitized_child_env(shims_dir: str, bin_dir: str) -> Vec<str> needs { std.sys.Env } {
+    let out: Vec<str> = []
+    let saw_path: bool = false
+    for pair in std.sys.Env.vars().view_of() {
+        let key: str = pair.0
+        let val: str = pair.1
+        if key.is_empty() || key.contains("=") { continue }
+        if key == "PATH" {
+            out.push("PATH=${bloodbank_core.sanitize_path_env(val, shims_dir, bin_dir)}")
+            saw_path = true
+        } else {
+            out.push("$key=$val")
+        }
+    }
+    if !saw_path { out.push("PATH=/usr/local/bin:/usr/bin:/bin") }
+    out
+}
+
+priv fn read_shim_owner_and_target(shim_path: str) -> Option<(str, str)> needs { std.sys.Fs } {
+    let raw_opt: Option<std.bytes.Bytes> = try {
+        .Some(std.sys.Fs.read_regular_bounded_nofollow(shim_path, MAX_SHIM_BYTES)?)
+    } catch {
+        std.sys.IoError { .. } => .None,
+    }
+    let .Some(raw) = raw_opt else { return .None }
+    let text: str = try { raw.to_str()? } catch { std.Malformed { .. } => { return .None } }
+    let .Some(owner) = bloodbank_core.parse_shim_owner(text) else { return .None }
+    let target: str = bloodbank_core.parse_shim_target(text) ?? "(unknown)"
+    .Some((owner, target))
+}
+
+priv fn remove_shims_matching(
+    shims_dir: str,
+    owner_filter: str,
+    remove_all: bool,
+    cmd_filters: Vec<str>,
+) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let removed: Vec<str> = []
+    let .Some(st) = lstat_opt(shims_dir)? else { return removed }
+    if !(st.kind is .Dir) { return removed }
+    let entries: Vec<std.sys.DirEntry> = std.sys.Fs.list(shims_dir)?
+    for entry in entries.view_of() {
+        if !(entry.kind is .File) { continue }
+        if !cmd_filters.is_empty() && !entry_in_vec(cmd_filters, entry.name) { continue }
+        let shim_path: str = std.path.join(shims_dir, entry.name)
+        let .Some(info) = read_shim_owner_and_target(shim_path) else { continue }
+        if !remove_all && info.0 != owner_filter { continue }
+        std.sys.Fs.remove(shim_path)?
+        removed.push(entry.name.clone())
+    }
+    removed.sort()
+    removed
+}

@@ -1,0 +1,91 @@
+/// Delegated HTTPS fetch (`curl`) and digest verification (`sha256sum`) with sanitized `PATH`.
+namespace bloodbank
+
+priv const MAX_DOWNLOAD_BYTES: u64 = 134217728u64
+priv const CURL_TIMEOUT_NS: u64 = 150000000000u64
+priv const SHA_TIMEOUT_NS: u64 = 60000000000u64
+
+priv struct FetchSpec {
+    pub url: str
+    pub expected_sha: str
+    pub stage_file: str
+}
+
+priv fn is_exit_zero(status: std.sys.Exit) -> bool {
+    match status { .Code { code } => code == 0u8, _ => false }
+}
+
+priv fn run_curl(spec: FetchSpec, move env_entries: Vec<str>) -> std.sys.Output needs { std.sys.Process } fails { std.sys.IoError } {
+    let cmd: std.sys.Command = std.sys.command("curl")
+    cmd.args = [
+        "--proto", "=https", "--proto-redir", "=https", "--tlsv1.2",
+        "--fail", "--silent", "--show-error", "--location", "--max-redirs", "5",
+        "--connect-timeout", "15", "--max-time", "120", "--max-filesize", "134217728",
+        "--output", spec.stage_file.clone(), "--", spec.url.clone(),
+    ]
+    cmd.env = .Some(env_entries)
+    cmd.stdout = .Capture
+    cmd.stderr = .Capture
+    cmd.timeout_ns = CURL_TIMEOUT_NS
+    std.sys.Process.run_status(cmd)?
+}
+
+priv fn run_sha256sum(stage_file: str, move env_entries: Vec<str>) -> std.sys.Output needs { std.sys.Process } fails { std.sys.IoError } {
+    let cmd: std.sys.Command = std.sys.command("sha256sum")
+    cmd.args = ["--", stage_file.clone()]
+    cmd.env = .Some(env_entries)
+    cmd.stdout = .Capture
+    cmd.stderr = .Capture
+    cmd.timeout_ns = SHA_TIMEOUT_NS
+    std.sys.Process.run_status(cmd)?
+}
+
+priv fn verify_staged_file(spec: FetchSpec, paths: InstallPaths) -> bool needs { std.sys.Env, std.sys.Fs, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError } {
+    let .Some(st) = lstat_opt(spec.stage_file)? else {
+        std.sys.Stdio.eprintln("bloodbank install: downloaded file missing after curl exited 0")
+        return false
+    }
+    if !(st.kind is .File) || st.len == 0u64 || st.len > MAX_DOWNLOAD_BYTES {
+        std.sys.Stdio.eprintln("bloodbank install: downloaded artifact rejected (invalid kind or size)")
+        return false
+    }
+    let out: std.sys.Output = try {
+        run_sha256sum(spec.stage_file, move sanitized_child_env(paths.shims_dir, paths.bin_dir))?
+    } catch {
+        std.sys.IoError { kind, path: ep } => {
+            std.sys.Stdio.eprintln("bloodbank install: failed to run sha256sum ($kind: $ep)")
+            return false
+        },
+    }
+    if out.timed_out || !is_exit_zero(out.status) {
+        std.sys.Stdio.eprintln("bloodbank install: sha256sum failed on staged download")
+        return false
+    }
+    let .Some(actual) = bloodbank_core.parse_sha256sum_output(out.stdout) else {
+        std.sys.Stdio.eprintln("bloodbank install: could not parse sha256sum output")
+        return false
+    }
+    if actual != spec.expected_sha {
+        std.sys.Stdio.eprintln("bloodbank install: SHA-256 mismatch!\n  expected: ${spec.expected_sha}\n  actual:   $actual")
+        return false
+    }
+    true
+}
+
+priv fn download_and_verify(spec: FetchSpec, paths: InstallPaths) -> bool needs { std.sys.Env, std.sys.Fs, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError } {
+    let dl: std.sys.Output = try {
+        run_curl(spec, move sanitized_child_env(paths.shims_dir, paths.bin_dir))?
+    } catch {
+        std.sys.IoError { kind, path: ep } => {
+            std.sys.Stdio.eprintln("bloodbank install: failed to run curl ($kind: $ep)")
+            return false
+        },
+    }
+    if dl.timed_out || !is_exit_zero(dl.status) {
+        let msg: str = dl.stderr.trim()
+        let detail: str = if dl.timed_out { "timed out" } else if msg.is_empty() { "nonzero exit" } else { msg }
+        std.sys.Stdio.eprintln("bloodbank install: curl failed ($detail): ${spec.url}")
+        return false
+    }
+    verify_staged_file(spec, paths)?
+}

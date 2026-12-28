@@ -1,0 +1,84 @@
+/// Verified remote install workflow using atomic staging and durable `0600` receipts.
+namespace bloodbank
+
+priv fn check_existing_install(paths: InstallPaths, sha: str, force: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    if force { return 2u8 }
+    let .Some(prev) = load_receipt(paths.root, paths.app_id)? else { return 2u8 }
+    let exists: bool = match lstat_opt(prev.binary_path)? {
+        .Some(st) => st.kind is .File,
+        .None => false,
+    }
+    if prev.schema == 1u64 && prev.app_id == paths.app_id && prev.sha256 == sha && prev.bin_name == paths.bin_name && exists {
+        write_line("${paths.app_id} is already installed (sha256: $sha).")?
+        return 0u8
+    }
+    std.sys.Stdio.eprintln("bloodbank install: '${paths.app_id}' is already installed (pass --force to replace)")
+    1u8
+}
+
+priv fn finalize_install(paths: InstallPaths, opts: InstallArgs, sha: str, stage_file: str, stage_dir: str) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError } {
+    chmod_nofollow(stage_file, 493u32)?
+    std.sys.Fs.make_dir_all(paths.app_dir)?
+    std.sys.Fs.make_dir_all(paths.bin_dir)?
+    std.sys.Fs.make_dir_all(paths.receipts_dir)?
+    std.sys.Fs.rename(stage_file, paths.dest_bin)?
+    try_remove_staging(stage_dir)
+    atomic_symlink(paths.dest_bin, paths.bin_link)?
+    let receipt: bloodbank_core.InstallReceipt = bloodbank_core.InstallReceipt {
+        schema: 1u64, app_id: paths.app_id.clone(), version: opts.version.clone(),
+        bin_name: paths.bin_name.clone(), url: opts.url.clone(), sha256: sha.clone(),
+        installed_at_unix: std.sys.Clock.wall().ns / 1000000000i64,
+        install_dir: paths.app_dir.clone(), binary_path: paths.dest_bin.clone(),
+        bin_link: paths.bin_link.clone(),
+    }
+    let encoded: str = bloodbank_core.encode_receipt_json(receipt)
+    write_atomic_with_mode(paths.receipt_path, std.bytes.of_str(encoded).view_of(), 384u32, .Stable)?
+    write_line("Installed ${paths.app_id} (${paths.bin_name})\n  binary:  ${paths.dest_bin}\n  link:    ${paths.bin_link}\n  sha256:  $sha (verified)\n  receipt: ${paths.receipt_path}")?
+    if !path_on_path_env(paths.bin_dir) {
+        write_line("Hint: add ${paths.bin_dir} to PATH to invoke '${paths.bin_name}' directly.")?
+    }
+    0u8
+}
+
+priv fn cmd_install(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio, std.sys.Process, std.sys.Clock } fails { std.sys.IoError, std.json.Bad } {
+    let .Some(opts) = parse_install_args(args) else { return 2u8 }
+    let .Some(root) = bloodbank_home() else {
+        std.sys.Stdio.eprintln("bloodbank install: set absolute BLOODBANK_HOME or HOME")
+        return 1u8
+    }
+    let .Some(app) = find_app(load_apps()?, opts.app_id) else {
+        std.sys.Stdio.eprintln("bloodbank install: app not found in catalog: ${opts.app_id}")
+        return 1u8
+    }
+    let .Some(sha) = resolve_expected_sha(app, opts, load_security_blocks()?) else { return 1u8 }
+    let bin_name: str = if !opts.bin_name.is_empty() {
+        opts.bin_name.clone()
+    } else if !app.binaries.is_empty() {
+        app.binaries[0u64].clone()
+    } else {
+        app.id.clone()
+    }
+    if !bloodbank_core.is_valid_bin_name(bin_name) {
+        std.sys.Stdio.eprintln("bloodbank install: invalid binary name '$bin_name'")
+        return 2u8
+    }
+    let paths: InstallPaths = build_install_paths(root, app.id, bin_name)
+    let existing: u8 = check_existing_install(paths, sha, opts.force)?
+    if existing != 2u8 { return existing }
+    if check_bin_link_available(paths.bin_link, paths.app_dir, paths.apps_root)? is .Some(msg) {
+        std.sys.Stdio.eprintln("bloodbank install: $msg")
+        return 1u8
+    }
+    let staging_root: str = std.path.join(root, "staging")
+    std.sys.Fs.make_dir_all(staging_root)?
+    let (pid, nonce): (i32, u64) = std.sys.Fs.temp_seed("inst")
+    let stage_dir: str = std.path.join(staging_root, "${app.id}-$pid-$nonce")
+    std.sys.Fs.create_dir_mode(stage_dir, 448u32)?
+    let stage_file: str = std.path.join(stage_dir, "$bin_name.part")
+    let spec: FetchSpec = FetchSpec { url: opts.url.clone(), expected_sha: sha.clone(), stage_file: stage_file.clone() }
+    if !download_and_verify(spec, paths)? {
+        try_remove_staging(stage_dir)
+        return 1u8
+    }
+    finalize_install(paths, opts, sha, stage_file, stage_dir)?
+}

@@ -88,13 +88,13 @@ priv fn print_usage() needs { std.sys.Stdio } fails { std.sys.IoError } {
     write_line("  bloodbank compare <app-a> <app-b>")?
     write_line("  bloodbank transfuse       Scan PATH for incumbents with Blood replacements")?
     write_line("  bloodbank donate          How to validate and submit a registry manifest")?
-    write_line("  bloodbank install <id>    Refuses unverified remote install until curl/sha256sum wired")?
-    write_line("  bloodbank uninstall <id>  Planned receipt-based removal")?
+    write_line("  bloodbank install <id> [--url https://...] [--sha256 <64-hex>] [--bin <name>] [--version <ver>] [--force]")?
+    write_line("  bloodbank uninstall <id>  Remove installed app, owned shims, link, and receipt")?
     write_line("  bloodbank replace <id>    Planned reversible PATH shims under ~/.blood/shims")?
     write_line("  bloodbank restore <id>    Planned shim removal")?
     write_line("  bloodbank mcp             Planned approval-gated local stdio MCP server")?
     write_line("")?
-    write_line("Env: BLOODBANK_DATA_DIR (default: site/api/v1), BLOODBANK_SCAN_MNT=1 (include /mnt/* in transfuse)")?
+    write_line("Env: BLOODBANK_DATA_DIR (default: site/api/v1), BLOODBANK_HOME (default: ~/.blood), BLOODBANK_SCAN_MNT=1")?
     write_line("Security notice: Blood crypto/TLS is pre-alpha and unaudited.")?
 }
 
@@ -315,7 +315,7 @@ priv fn cmd_transfuse() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } f
     0
 }
 
-pub fn dispatch(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+pub fn dispatch(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio, std.sys.Process, std.sys.Clock } fails { std.sys.IoError, std.json.Bad } {
     if args.is_empty() {
         print_usage()?
         return 0
@@ -347,14 +347,8 @@ pub fn dispatch(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.S
             write_line("Add registry/apps/<id>.toml and run: python3 tools/build_registry.py --write && python3 tools/build_registry.py --check")?
             0
         },
-        "install" => {
-            write_line("Refusing unverified remote install until SHA-256 pinning and system curl verifier are wired.")?
-            1
-        },
-        "uninstall" => {
-            write_line("Planned: receipt-tracked uninstall under bloodbank-owned directories.")?
-            0
-        },
+        "install" => cmd_install(args)?,
+        "uninstall" => cmd_uninstall(args)?,
         "replace" => {
             write_line("Planned: reversible POSIX shims under ~/.blood/shims.")?
             0

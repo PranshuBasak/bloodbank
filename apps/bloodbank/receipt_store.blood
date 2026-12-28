@@ -1,0 +1,69 @@
+/// Receipt storage, security blocklist loading, and bin-link conflict checks.
+namespace bloodbank
+
+priv const MAX_RECEIPT_BYTES: u64 = 65536u64
+
+priv struct InstallPaths {
+    pub root: str
+    pub app_id: str
+    pub bin_name: str
+    pub apps_root: str
+    pub app_dir: str
+    pub dest_bin: str
+    pub bin_dir: str
+    pub bin_link: str
+    pub shims_dir: str
+    pub receipts_dir: str
+    pub receipt_path: str
+}
+
+priv fn build_install_paths(root: str, app_id: str, bin_name: str) -> InstallPaths {
+    let apps_root: str = std.path.join(root, "apps")
+    let app_dir: str = std.path.join(apps_root, app_id)
+    let bin_dir: str = std.path.join(root, "bin")
+    let receipts_dir: str = std.path.join(root, "receipts")
+    InstallPaths {
+        root: root.clone(),
+        app_id: app_id.clone(),
+        bin_name: bin_name.clone(),
+        apps_root: apps_root,
+        app_dir: app_dir.clone(),
+        dest_bin: std.path.join(app_dir, bin_name),
+        bin_dir: bin_dir.clone(),
+        bin_link: std.path.join(bin_dir, bin_name),
+        shims_dir: std.path.join(root, "shims"),
+        receipts_dir: receipts_dir.clone(),
+        receipt_path: std.path.join(receipts_dir, "$app_id.json"),
+    }
+}
+
+priv fn load_security_blocks() -> Vec<bloodbank_core.BlockEntry> needs { std.sys.Env, std.sys.Fs } fails { std.sys.IoError, std.json.Bad } {
+    let path: str = std.path.join(catalog_dir(), "security.json")
+    let raw: std.bytes.Bytes = std.sys.Fs.read_regular_bounded(path, 1048576u64)?
+    bloodbank_core.decode_security_blocks_json(raw.view_of())?
+}
+
+priv fn load_receipt(root: str, app_id: str) -> Option<bloodbank_core.InstallReceipt> needs { std.sys.Fs } fails { std.sys.IoError, std.json.Bad } {
+    let receipt_path: str = std.path.join(std.path.join(root, "receipts"), "$app_id.json")
+    let .Some(st) = lstat_opt(receipt_path)? else { return .None }
+    if !(st.kind is .File) {
+        fail std.sys.IoError { kind: .Invalid, path: receipt_path }
+    }
+    let raw: std.bytes.Bytes = std.sys.Fs.read_regular_bounded_nofollow(receipt_path, MAX_RECEIPT_BYTES)?
+    .Some(bloodbank_core.decode_receipt_json(raw.view_of())?)
+}
+
+priv fn check_bin_link_available(link_path: str, app_dir: str, apps_root: str) -> Option<str> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let .Some(st) = lstat_opt(link_path)? else { return .None }
+    if !(st.kind is .Symlink) {
+        return .Some("refusing to overwrite non-symlink at $link_path")
+    }
+    let target: str = std.sys.Fs.read_link(link_path)?
+    if bloodbank_core.is_safe_path_under(target, app_dir) {
+        return .None
+    }
+    if bloodbank_core.is_safe_path_under(target, apps_root) {
+        return .Some("bin link $link_path is already owned by $target")
+    }
+    .Some("refusing to overwrite foreign symlink $link_path -> $target")
+}

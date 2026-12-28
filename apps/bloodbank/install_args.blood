@@ -1,0 +1,92 @@
+/// Argument parsing and fail-closed pin validation for `bloodbank install`.
+namespace bloodbank
+
+priv struct InstallArgs {
+    pub app_id: str
+    pub url: str
+    pub sha256: str
+    pub bin_name: str
+    pub version: str
+    pub force: bool
+}
+
+priv fn take_flag_value(args: Vec<str>, idx: u64, flag: str) -> Option<str> needs { std.sys.Stdio } {
+    if idx + 1u64 >= args.len() {
+        std.sys.Stdio.eprintln("bloodbank install: $flag requires a value")
+        return .None
+    }
+    .Some(args[idx + 1u64].clone())
+}
+
+priv fn parse_install_args(args: Vec<str>) -> Option<InstallArgs> needs { std.sys.Stdio } {
+    let out: InstallArgs = InstallArgs {
+        app_id: "", url: "", sha256: "", bin_name: "", version: "", force: false,
+    }
+    let idx: u64 = 1u64
+    while idx < args.len() {
+        let arg: str = args[idx]
+        if arg == "--url" {
+            let .Some(v) = take_flag_value(args, idx, arg) else { return .None }
+            out.url = v
+            idx += 2u64
+        } else if arg == "--sha256" {
+            let .Some(v) = take_flag_value(args, idx, arg) else { return .None }
+            out.sha256 = v
+            idx += 2u64
+        } else if arg == "--bin" {
+            let .Some(v) = take_flag_value(args, idx, arg) else { return .None }
+            out.bin_name = v
+            idx += 2u64
+        } else if arg == "--version" {
+            let .Some(v) = take_flag_value(args, idx, arg) else { return .None }
+            out.version = v
+            idx += 2u64
+        } else if arg == "--force" {
+            out.force = true
+            idx += 1u64
+        } else if arg.starts_with("-") {
+            std.sys.Stdio.eprintln("bloodbank install: unknown option '$arg'")
+            return .None
+        } else if out.app_id.is_empty() {
+            out.app_id = arg.clone()
+            idx += 1u64
+        } else {
+            std.sys.Stdio.eprintln("bloodbank install: unexpected argument '$arg'")
+            return .None
+        }
+    }
+    if out.app_id.is_empty() || !bloodbank_core.is_valid_id(out.app_id) {
+        std.sys.Stdio.eprintln("bloodbank install: missing or invalid <app-id>")
+        return .None
+    }
+    if !bloodbank_core.is_valid_version(out.version) {
+        std.sys.Stdio.eprintln("bloodbank install: invalid version '${out.version}'")
+        return .None
+    }
+    .Some(out)
+}
+
+priv fn resolve_expected_sha(
+    app: bloodbank_core.AppEntry,
+    opts: InstallArgs,
+    blocks: Vec<bloodbank_core.BlockEntry>,
+) -> Option<str> needs { std.sys.Stdio } {
+    let raw: str = if !opts.sha256.is_empty() { opts.sha256 } else { app.sha256 }
+    if raw.is_empty() {
+        std.sys.Stdio.eprintln("bloodbank install: refusing unverified install of '${app.id}' (pass --url https://... --sha256 <64-hex>).")
+        return .None
+    }
+    let .Some(sha) = bloodbank_core.normalize_sha256(raw) else {
+        std.sys.Stdio.eprintln("bloodbank install: invalid SHA-256 digest (expected 64 hex characters)")
+        return .None
+    }
+    if bloodbank_core.check_security_block(blocks, app.id, sha, opts.version) is .Some(reason) {
+        std.sys.Stdio.eprintln("bloodbank install: refused by security policy: $reason")
+        return .None
+    }
+    if opts.url.is_empty() || !bloodbank_core.is_valid_https_url(opts.url) {
+        std.sys.Stdio.eprintln("bloodbank install: refusing missing, non-HTTPS, or invalid URL '${opts.url}'")
+        return .None
+    }
+    .Some(sha)
+}
