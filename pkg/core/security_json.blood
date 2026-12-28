@@ -1,0 +1,87 @@
+/// Pure decoder and evaluator for `registry/security.toml` (`site/api/v1/security.json`).
+namespace bloodbank_core
+
+pub struct BlockEntry {
+    pub app: str
+    pub sha256: str
+    pub versions: Vec<str>
+    pub reason: str
+}
+
+priv fn vec_contains_str(items: Vec<str>, needle: str) -> bool {
+    for item in items.view_of() {
+        if item == needle {
+            return true
+        }
+    }
+    false
+}
+
+pub fn decode_security_blocks_json(bytes: [u8]) -> Vec<BlockEntry> fails { std.json.Bad } {
+    let root: std.json.Cursor = std.json.Cursor.new(bytes)
+    let out: Vec<BlockEntry> = []
+    let .Some(policy) = root.get_field("policy")? else {
+        return out
+    }
+    let .Some(arr) = policy.get_field("block")? else {
+        return out
+    }
+    let cur: std.json.Cursor = arr
+    loop {
+        let .Some(elem) = cur.next_elem()? else {
+            break
+        }
+        out.push(BlockEntry {
+            app: elem.str_or("app", "")?,
+            sha256: elem.str_or("sha256", "")?,
+            versions: read_str_array(elem, "versions")?,
+            reason: elem.str_or("reason", "blocked by registry/security.toml")?,
+        })
+    }
+    out
+}
+
+priv fn block_matches(b: BlockEntry, app_id: str, norm_sha: str, version: str) -> bool {
+    let has_app: bool = !b.app.is_empty()
+    let has_sha: bool = !b.sha256.is_empty()
+    let has_vers: bool = !b.versions.is_empty()
+    if has_app && b.app != app_id {
+        return false
+    }
+    if !has_app && !has_sha {
+        return false
+    }
+    let sha_hit: bool = has_sha && !norm_sha.is_empty() && ascii_lower_str(b.sha256) == norm_sha
+    let ver_hit: bool = has_vers && !version.is_empty() && vec_contains_str(b.versions, version)
+    if has_sha && has_vers {
+        return sha_hit || ver_hit
+    }
+    if has_sha {
+        return sha_hit
+    }
+    if has_vers {
+        return ver_hit
+    }
+    has_app
+}
+
+/// Evaluates `registry/security.toml` block rules against an install candidate.
+pub fn check_security_block(
+    blocks: Vec<BlockEntry>,
+    app_id: str,
+    sha256: str,
+    version: str,
+) -> Option<str> {
+    let norm_sha: str = ascii_lower_str(sha256)
+    for b in blocks.view_of() {
+        if block_matches(b, app_id, norm_sha, version) {
+            let reason: str = if b.reason.is_empty() {
+                "blocked by registry/security.toml"
+            } else {
+                b.reason.clone()
+            }
+            return .Some(reason)
+        }
+    }
+    .None
+}

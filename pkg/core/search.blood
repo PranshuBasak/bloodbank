@@ -93,7 +93,7 @@ pub fn search_apps(apps: Vec<AppEntry>, query: SearchQuery) -> Vec<SearchResult>
         if !tokens.is_empty() && !matched_all {
             continue
         }
-        if app.official {
+        if app.org.verified || app.official {
             total += 10
         }
         if app.stars > 0 {
@@ -104,11 +104,18 @@ pub fn search_apps(apps: Vec<AppEntry>, query: SearchQuery) -> Vec<SearchResult>
                 total = total - 1
             }
         }
+        let hint: str = if app.org.verified {
+            "verified"
+        } else if app.official {
+            "official"
+        } else {
+            "community"
+        }
         hits.push(SearchResult {
             id: app.id.clone(),
             name: app.name.clone(),
             score: total,
-            relation_hint: if app.official { "official" } else { "community" },
+            relation_hint: hint,
         })
     }
 

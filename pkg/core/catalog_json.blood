@@ -49,6 +49,25 @@ priv fn read_replacements(c: std.json.Cursor) -> Vec<Replacement> fails { std.js
     out
 }
 
+priv fn read_org(c: std.json.Cursor, official: bool) -> OrgInfo fails { std.json.Bad } {
+    let .Some(org_cur) = c.get_field("org")? else {
+        return OrgInfo {
+            id: "",
+            name: "",
+            url: "",
+            verified: official,
+            kind: if official { "official" } else { "community" },
+        }
+    }
+    OrgInfo {
+        id: org_cur.str_or("id", "")?,
+        name: org_cur.str_or("name", "")?,
+        url: org_cur.str_or("url", "")?,
+        verified: org_cur.bool_or("verified", false)?,
+        kind: org_cur.str_or("kind", "community")?,
+    }
+}
+
 pub fn decode_apps_json(bytes: [u8]) -> Vec<AppEntry> fails { std.json.Bad } {
     let root: std.json.Cursor = std.json.Cursor.new(bytes)
     let items: std.json.Cursor = root.field("items")?
@@ -57,6 +76,7 @@ pub fn decode_apps_json(bytes: [u8]) -> Vec<AppEntry> fails { std.json.Bad } {
         let .Some(elem) = items.next_elem()? else {
             break
         }
+        let official: bool = elem.bool_or("official", false)?
         out.push(AppEntry {
             id: elem.str_or("id", "")?,
             name: elem.str_or("name", "")?,
@@ -66,12 +86,14 @@ pub fn decode_apps_json(bytes: [u8]) -> Vec<AppEntry> fails { std.json.Bad } {
             description: elem.str_or("description", "")?,
             license: elem.str_or("license", "")?,
             stars: elem.u64_or("stars", 0)?,
-            official: elem.bool_or("official", false)?,
+            official: official,
+            org: read_org(elem, official)?,
             gui: elem.bool_or("gui", false)?,
             binaries: read_str_array(elem, "binaries")?,
             features: read_str_array(elem, "features")?,
             replaces: read_replacements(elem)?,
             checksum_verified: elem.bool_or("checksum_verified", false)?,
+            sha256: elem.str_or("sha256", "")?,
         })
     }
     out

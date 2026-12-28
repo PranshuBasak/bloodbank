@@ -1,0 +1,61 @@
+/// Pure SHA-256 digest normalization, `sha256sum` parsing, and ASCII case folding.
+namespace bloodbank_core
+
+priv fn is_ascii_hex(b: u8) -> bool {
+    (b >= 48u8 && b <= 57u8)
+        || (b >= 97u8 && b <= 102u8)
+        || (b >= 65u8 && b <= 70u8)
+}
+
+pub fn ascii_lower_str(raw: str) -> str {
+    let buf: std.bytes.Bytes = std.bytes.Bytes.with_capacity(raw.len())
+    for i in 0u64..raw.len() {
+        let b: u8 = raw.byte(i)
+        if b >= 65u8 && b <= 90u8 {
+            buf.push_byte(b + 32u8)
+        } else {
+            buf.push_byte(b)
+        }
+    }
+    try {
+        buf.to_str()?
+    } catch {
+        std.Malformed { .. } => raw.clone()
+    }
+}
+
+/// Accepts only strict 64-character ASCII hex SHA-256 digests and normalizes to lowercase.
+pub fn normalize_sha256(raw: str) -> Option<str> {
+    let trimmed: str = raw.trim()
+    if trimmed.len() != 64u64 {
+        return .None
+    }
+    let buf: std.bytes.Bytes = std.bytes.Bytes.with_capacity(64u64)
+    for i in 0u64..64u64 {
+        let b: u8 = trimmed.byte(i)
+        if !is_ascii_hex(b) {
+            return .None
+        }
+        buf.push_byte(if b >= 65u8 && b <= 70u8 { b + 32u8 } else { b })
+    }
+    try {
+        .Some(buf.to_str()?)
+    } catch {
+        std.Malformed { .. } => .None
+    }
+}
+
+/// Parses the leading 64-hex digest emitted by `sha256sum -- <file>`.
+pub fn parse_sha256sum_output(stdout: str) -> Option<str> {
+    let trimmed: str = stdout.trim()
+    if trimmed.len() < 66u64 {
+        return .None
+    }
+    let sep1: u8 = trimmed.byte(64u64)
+    let sep2: u8 = trimmed.byte(65u64)
+    if sep1 != 32u8 || (sep2 != 32u8 && sep2 != 42u8) {
+        return .None
+    }
+    let digest: view str = trimmed[0u64..64u64]
+    normalize_sha256(digest.clone())
+}

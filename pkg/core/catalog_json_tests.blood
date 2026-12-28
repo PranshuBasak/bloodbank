@@ -3,16 +3,32 @@ namespace bloodbank_core
 
 test "decode_apps_json parses schema-1 items and feeds search_apps" {
     let raw: str = """
-        {"schema":1,"snapshot":"2026-12-26","items":[{"id":"bgrep","name":"bgrep","repository":"https://github.com/anomalyco/blood","category":"terminal","kind":"application","description":"Recursive searcher.","license":"MIT","stars":0,"official":true,"gui":false,"binaries":["bgrep"],"features":["simd","pure-blood"],"replaces":[{"id":"grep","relation":"direct","note":"ripgrep compatible"}],"checksum_verified":false}]}
+        {"schema":1,"snapshot":"2026-12-26","items":[{"id":"bgrep","name":"bgrep","repository":"https://github.com/anomalyco/blood","category":"terminal","kind":"application","description":"Recursive searcher.","license":"MIT","stars":0,"official":true,"org":{"id":"anomalyco","name":"Anomaly","url":"https://github.com/anomalyco","verified":true,"kind":"language-creator"},"gui":false,"binaries":["bgrep"],"features":["simd","pure-blood"],"replaces":[{"id":"grep","relation":"direct","note":"ripgrep compatible"}],"checksum_verified":false}]}
         """
     let apps: Vec<AppEntry> = decode_apps_json(std.bytes.of_str(raw).view_of())?
     assert apps.len() == 1
     assert apps[0].id == "bgrep"
     assert apps[0].official
+    assert is_verified_org(apps[0])
+    assert apps[0].org.name == "Anomaly"
     assert app_has_feature(apps[0], "simd")
     let hits: Vec<SearchResult> = search_apps(apps, empty_query("grep"))
     assert hits.len() == 1
     assert hits[0].id == "bgrep"
+    assert hits[0].relation_hint == "verified"
+}
+
+test "decode_security_blocks_json enforces app, version, and sha256 blocks" {
+    let raw: str = """
+        {"schema":1,"snapshot":"2026-12-28","policy":{"block":[{"app":"bad-app","reason":"compromised"},{"app":"pin-app","versions":["1.0.0"],"reason":"yanked"},{"sha256":"AABBCCDD00112233445566778899AABBCCDDEEFF00112233445566778899AABB","reason":"bad hash"}]}}
+        """
+    let blocks: Vec<BlockEntry> = decode_security_blocks_json(std.bytes.of_str(raw).view_of())?
+    assert blocks.len() == 3
+    assert check_security_block(blocks, "bad-app", "", "").is_some()
+    assert check_security_block(blocks, "pin-app", "", "1.0.0").is_some()
+    assert check_security_block(blocks, "pin-app", "", "1.0.1").is_none()
+    assert check_security_block(blocks, "other", "aabbccdd00112233445566778899aabbccddeeff00112233445566778899aabb", "").is_some()
+    assert check_security_block(blocks, "clean", "0000000000000000000000000000000000000000000000000000000000000000", "2.0.0").is_none()
 }
 
 test "decode_incumbents_json feeds transfuse matcher" {

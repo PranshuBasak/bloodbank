@@ -23,6 +23,14 @@ pub struct Replacement {
     pub note: str
 }
 
+pub struct OrgInfo {
+    pub id: str
+    pub name: str
+    pub url: str
+    pub verified: bool
+    pub kind: str
+}
+
 pub struct AppEntry {
     pub id: str
     pub name: str
@@ -33,11 +41,27 @@ pub struct AppEntry {
     pub license: str
     pub stars: u64
     pub official: bool
+    pub org: OrgInfo
     pub gui: bool
     pub binaries: Vec<str>
     pub features: Vec<str>
     pub replaces: Vec<Replacement>
     pub checksum_verified: bool
+    pub sha256: str
+}
+
+pub fn empty_org() -> OrgInfo {
+    OrgInfo {
+        id: "",
+        name: "",
+        url: "",
+        verified: false,
+        kind: "community",
+    }
+}
+
+pub fn is_verified_org(app: AppEntry) -> bool {
+    app.org.verified
 }
 
 pub struct Incumbent {

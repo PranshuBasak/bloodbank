@@ -14,11 +14,19 @@ priv fn sample_apps() -> Vec<AppEntry> {
             license: "MIT",
             stars: 0,
             official: true,
+            org: OrgInfo {
+                id: "anomalyco",
+                name: "Anomaly",
+                url: "https://github.com/anomalyco",
+                verified: true,
+                kind: "language-creator",
+            },
             gui: false,
             binaries: ["bgrep"],
             features: ["gitignore-aware", "json-output", "pure-blood", "simd"],
             replaces: [Replacement { id: "grep", relation: .Direct, note: "ripgrep compatible" }],
             checksum_verified: false,
+            sha256: "",
         },
         AppEntry {
             id: "leech",
@@ -30,11 +38,13 @@ priv fn sample_apps() -> Vec<AppEntry> {
             license: "MIT",
             stars: 391,
             official: false,
+            org: empty_org(),
             gui: true,
             binaries: [],
             features: ["gui", "gpu"],
             replaces: [Replacement { id: "du", relation: .Partial, note: "macOS Metal UI" }],
             checksum_verified: false,
+            sha256: "",
         },
     ]
 }
