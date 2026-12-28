@@ -50,11 +50,39 @@ priv fn write_line(line: str) needs { std.sys.Stdio } fails { std.sys.IoError } 
     std.sys.Stdio.write_out(out)?
 }
 
+priv fn format_org(app: bloodbank_core.AppEntry) -> str {
+    let label: str = if !app.org.name.is_empty() {
+        app.org.name.clone()
+    } else if !app.org.id.is_empty() {
+        app.org.id.clone()
+    } else if app.official {
+        "anomalyco"
+    } else {
+        "community"
+    }
+    if app.org.verified {
+        "$label (verified)"
+    } else {
+        label
+    }
+}
+
+priv fn origin_tag(app: bloodbank_core.AppEntry) -> str {
+    if app.org.verified {
+        let oid: str = if app.org.id.is_empty() { "org" } else { app.org.id }
+        "verified:$oid"
+    } else if app.official {
+        "official"
+    } else {
+        "community"
+    }
+}
+
 priv fn print_usage() needs { std.sys.Stdio } fails { std.sys.IoError } {
     write_line("bloodbank - App store & CLI for software written in Blood (pre-alpha)")?
     write_line("")?
     write_line("Usage:")?
-    write_line("  bloodbank list [--official] [--gui]")?
+    write_line("  bloodbank list [--verified] [--official] [--gui]")?
     write_line("  bloodbank search <query...> [--need <feature>] [--category <cat>] [--include-unknown]")?
     write_line("  bloodbank info <app-id>")?
     write_line("  bloodbank compare <app-a> <app-b>")?
@@ -71,11 +99,14 @@ priv fn print_usage() needs { std.sys.Stdio } fails { std.sys.IoError } {
 }
 
 priv fn cmd_list(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    let verified_only: bool = false
     let official_only: bool = false
     let gui_only: bool = false
     for i in 1..args.len() {
         let arg: str = args[i]
-        if arg == "--official" {
+        if arg == "--verified" {
+            verified_only = true
+        } else if arg == "--official" {
             official_only = true
         } else if arg == "--gui" {
             gui_only = true
@@ -84,13 +115,16 @@ priv fn cmd_list(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.
     let apps: Vec<bloodbank_core.AppEntry> = load_apps()?
     let shown: u64 = 0
     for app in apps.view_of() {
+        if verified_only && !bloodbank_core.is_verified_org(app) {
+            continue
+        }
         if official_only && !app.official {
             continue
         }
         if gui_only && !app.gui {
             continue
         }
-        let origin: str = if app.official { "official" } else { "community" }
+        let origin: str = origin_tag(app)
         let rep: str = replaces_summary(app)
         write_line("${app.id}\t${app.category}\t$origin\treplaces: $rep")?
         shown += 1
@@ -153,14 +187,22 @@ priv fn cmd_info(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.
         return 1
     }
     let origin: str = if app.official { "official (anomalyco/blood)" } else { "community" }
+    let org_label: str = format_org(app)
     let feats: str = if app.features.is_empty() { "unknown (no claims yet)" } else { std.text.join(app.features, ", ") }
     let rep: str = replaces_summary(app)
     let lic: str = if app.license.is_empty() { "none declared" } else { app.license }
-    let verified: str = if app.checksum_verified { "pinned" } else { "unverified" }
+    let verified: str = if !app.sha256.is_empty() {
+        "pinned (${app.sha256})"
+    } else if app.checksum_verified {
+        "pinned"
+    } else {
+        "unverified"
+    }
     write_line("id:          ${app.id}")?
     write_line("name:        ${app.name}")?
     write_line("repository:  ${app.repository}")?
     write_line("category:    ${app.category}")?
+    write_line("org:         $org_label")?
     write_line("origin:      $origin")?
     write_line("stars:       ${app.stars}")?
     write_line("license:     $lic")?
@@ -204,6 +246,7 @@ priv fn cmd_compare(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Fs, std.s
         return 1
     }
     write_line("field\t${a.id}\t${b.id}")?
+    write_line("org\t${format_org(a)}\t${format_org(b)}")?
     write_line("category\t${a.category}\t${b.category}")?
     write_line("stars\t${a.stars}\t${b.stars}")?
     write_line("replaces\t${replaces_summary(a)}\t${replaces_summary(b)}")?
