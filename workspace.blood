@@ -1,5 +1,6 @@
 /// BloodBank workspace: pure core library and CLI/MCP entrypoint written in Blood.
 /// Validate with `blood check`, `blood test`, and `blood lint` once Blood 0.0.24+ is installed.
 Workspace {
+    toolchain: "0.0.24"
     members: ["pkg/core", "apps/bloodbank"]
 }

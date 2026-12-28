@@ -2,7 +2,9 @@
 /// Model B manifest: authority flows strictly from explicit `needs { ... }` effects.
 Package {
     name: "bloodbank"
+    version: "0.1.0-alpha"
     src: "."
     entry: "bloodbank.main"
-    deps: [Dep { name: "bloodbank_core" }]
+    caps: [.Clock, .Env, .Fs, .Process, .Stdio]
+    deps: [Dep { name: "bloodbank_core", caps: [] }]
 }
