@@ -324,16 +324,16 @@
       ],
       "alternatives": [
         {
-          "id": "bjq",
-          "name": "bjq",
-          "relation": "direct",
-          "note": "Official Blood monorepo jq-style processor."
-        },
-        {
           "id": "bq",
           "name": "bq",
           "relation": "direct",
           "note": "Community jq implementation in Blood."
+        },
+        {
+          "id": "bjq",
+          "name": "bjq",
+          "relation": "direct",
+          "note": "Official Blood monorepo jq-style processor."
         }
       ]
     },
