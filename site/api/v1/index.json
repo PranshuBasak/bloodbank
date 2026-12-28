@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "snapshot": "2026-12-27",
-  "metrics_snapshot": "2026-12-27",
-  "history_days": 1,
+  "snapshot": "2026-12-28",
+  "metrics_snapshot": "2026-12-28",
+  "history_days": 2,
   "counts": {
-    "apps": 49,
-    "incumbents": 34,
+    "apps": 50,
+    "incumbents": 42,
     "features": 15,
     "categories": 9,
     "verified_orgs": 1

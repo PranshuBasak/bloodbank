@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "snapshot": "2026-12-27",
+  "snapshot": "2026-12-28",
   "items": [
     {
       "id": "awk",
@@ -41,6 +41,22 @@
           "name": "bbat",
           "relation": "partial",
           "note": "Syntax highlighting and git marks; inspect upstream flags vs bat."
+        }
+      ]
+    },
+    {
+      "id": "cp",
+      "name": "cp",
+      "aliases": [],
+      "commands": [
+        "cp"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-bank-tools",
+          "name": "blood-bank",
+          "relation": "partial",
+          "note": "Copies files and directories (bcp; opt-in on switch)."
         }
       ]
     },
@@ -263,6 +279,22 @@
       ]
     },
     {
+      "id": "head",
+      "name": "head",
+      "aliases": [],
+      "commands": [
+        "head"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-bank-tools",
+          "name": "blood-bank",
+          "relation": "partial",
+          "note": "Outputs leading lines (bhead)."
+        }
+      ]
+    },
+    {
       "id": "hyperfine",
       "name": "hyperfine",
       "aliases": [
@@ -338,6 +370,12 @@
       ],
       "alternatives": [
         {
+          "id": "blood-bank-tools",
+          "name": "blood-bank",
+          "relation": "partial",
+          "note": "Terminal pager included in the suite."
+        },
+        {
           "id": "bless",
           "name": "bless",
           "relation": "partial",
@@ -386,6 +424,44 @@
           "name": "llama.blood",
           "relation": "direct",
           "note": "Apple Metal and NVIDIA CUDA inference rebuild."
+        }
+      ]
+    },
+    {
+      "id": "ls",
+      "name": "ls / eza",
+      "aliases": [
+        "eza",
+        "exa",
+        "dir"
+      ],
+      "commands": [
+        "ls",
+        "eza",
+        "exa"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-bank-tools",
+          "name": "blood-bank",
+          "relation": "partial",
+          "note": "Directory lister (bls)."
+        }
+      ]
+    },
+    {
+      "id": "mv",
+      "name": "mv",
+      "aliases": [],
+      "commands": [
+        "mv"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-bank-tools",
+          "name": "blood-bank",
+          "relation": "partial",
+          "note": "Moves files and directories (opt-in on switch)."
         }
       ]
     },
@@ -499,6 +575,22 @@
           "name": "Bloodcast",
           "relation": "partial",
           "note": "Lightweight macOS launcher."
+        }
+      ]
+    },
+    {
+      "id": "rm",
+      "name": "rm",
+      "aliases": [],
+      "commands": [
+        "rm"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-bank-tools",
+          "name": "blood-bank",
+          "relation": "partial",
+          "note": "Removes files and directories (opt-in on switch)."
         }
       ]
     },
@@ -624,6 +716,38 @@
       ]
     },
     {
+      "id": "tac",
+      "name": "tac",
+      "aliases": [],
+      "commands": [
+        "tac"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-bank-tools",
+          "name": "blood-bank",
+          "relation": "partial",
+          "note": "Concatenates and prints files in reverse."
+        }
+      ]
+    },
+    {
+      "id": "tail",
+      "name": "tail",
+      "aliases": [],
+      "commands": [
+        "tail"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-bank-tools",
+          "name": "blood-bank",
+          "relation": "partial",
+          "note": "Outputs trailing lines (btail)."
+        }
+      ]
+    },
+    {
       "id": "taplo",
       "name": "taplo",
       "aliases": [
@@ -705,6 +829,22 @@
           "name": "blood-transfusion",
           "relation": "direct",
           "note": "Review Blood pre-alpha crypto caveat before sensitive transfers."
+        }
+      ]
+    },
+    {
+      "id": "xargs",
+      "name": "xargs",
+      "aliases": [],
+      "commands": [
+        "xargs"
+      ],
+      "alternatives": [
+        {
+          "id": "blood-bank-tools",
+          "name": "blood-bank",
+          "relation": "partial",
+          "note": "Builds and executes command lines from stdin."
         }
       ]
     },

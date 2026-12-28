@@ -1,102 +1,137 @@
 {
   "schema": 1,
-  "snapshot": "2026-12-27",
-  "days": 1,
+  "snapshot": "2026-12-28",
+  "days": 2,
   "dates": [
-    "2026-12-27"
+    "2026-12-27",
+    "2026-12-28"
   ],
   "total_standalone_stars": [
-    4669
+    4669,
+    5179
   ],
   "standalone_repos": {
     "0xkernveil/blooddb": [
-      119
+      119,
+      139
     ],
     "adonm/blood-just": [
+      0,
       0
     ],
     "anomalyco/thermite": [
-      71
+      71,
+      75
     ],
     "anomalyco/thorn": [
-      143
+      143,
+      146
+    ],
+    "arxhr007/blood-bank": [
+      null,
+      6
     ],
     "ashaney/eda": [
+      0,
       0
     ],
     "bikinmotion/bloodmotion": [
-      112
+      112,
+      139
     ],
     "chloevpin/bloodcast": [
-      70
+      70,
+      72
     ],
     "context-dot-dev/blood-browser": [
-      2967
+      2967,
+      3358
     ],
     "cyriltovena/leech": [
-      418
+      418,
+      428
     ],
     "denizguzel/shinku": [
+      0,
       0
     ],
     "drobson03/hemocount": [
+      0,
       0
     ],
     "drobson03/hemodiff": [
+      0,
       0
     ],
     "heman10x-ngu/llama.blood": [
-      211
+      211,
+      241
     ],
     "hyein-cbio/bless": [
+      0,
       0
     ],
     "isthisben/clot": [
-      131
+      131,
+      139
     ],
     "kllymx/firecrawl-blood": [
-      185
+      185,
+      187
     ],
     "maria-rcks/bq": [
+      0,
       0
     ],
     "maria-rcks/burl": [
+      3,
       3
     ],
     "matsilva/bloodlings": [
+      9,
       9
     ],
     "mcncl/bloodlings": [
+      6,
       6
     ],
     "oieduardorabelo/blood-dotenv": [
+      0,
       0
     ],
     "orhun/batatui": [
-      98
+      98,
+      101
     ],
     "pranshubasak/traylit": [
+      1,
       1
     ],
     "robzilla1738/blood-transfusion": [
-      51
+      51,
+      53
     ],
     "rtzll/sap": [
-      66
+      66,
+      68
     ],
     "siemko/zoxide-blood": [
+      0,
       0
     ],
     "tibixdev/blooddisk": [
+      8,
       8
     ],
     "weskor/bite": [
+      0,
       0
     ]
   },
   "monorepo_repos": {
     "anomalyco/blood": [
-      15369
+      15369,
+      16681
     ]
   }
 }

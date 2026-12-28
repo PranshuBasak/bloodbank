@@ -204,3 +204,51 @@ id = "rustlings"
 name = "rustlings"
 aliases = ["exercises", "tutorial"]
 commands = ["rustlings"]
+
+[[incumbent]]
+id = "ls"
+name = "ls / eza"
+aliases = ["eza", "exa", "dir"]
+commands = ["ls", "eza", "exa"]
+
+[[incumbent]]
+id = "head"
+name = "head"
+aliases = []
+commands = ["head"]
+
+[[incumbent]]
+id = "tail"
+name = "tail"
+aliases = []
+commands = ["tail"]
+
+[[incumbent]]
+id = "xargs"
+name = "xargs"
+aliases = []
+commands = ["xargs"]
+
+[[incumbent]]
+id = "tac"
+name = "tac"
+aliases = []
+commands = ["tac"]
+
+[[incumbent]]
+id = "cp"
+name = "cp"
+aliases = []
+commands = ["cp"]
+
+[[incumbent]]
+id = "mv"
+name = "mv"
+aliases = []
+commands = ["mv"]
+
+[[incumbent]]
+id = "rm"
+name = "rm"
+aliases = []
+commands = ["rm"]

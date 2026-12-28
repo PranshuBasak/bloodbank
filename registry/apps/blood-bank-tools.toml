@@ -1,0 +1,60 @@
+id = "blood-bank-tools"
+name = "blood-bank"
+repository = "https://github.com/arxhr007/blood-bank"
+homepage = "https://arxhr007.github.io/blood-bank/"
+category = "terminal"
+kind = "tool"
+description = "Everyday CLI tools written in Blood for Linux and Windows (29 own tools plus 19 unchanged from anomalyco/blood) with reversible command switching."
+license = "MIT"
+stars = 6
+official = false
+gui = false
+platforms = ["linux", "windows"]
+features = ["offline"]
+verified_source = "github-arxhr007-blood-bank-2026-12-27"
+verified_at = "2026-12-27"
+
+[[alternatives_to]]
+id = "less"
+relation = "partial"
+note = "Terminal pager included in the suite."
+
+[[alternatives_to]]
+id = "ls"
+relation = "partial"
+note = "Directory lister (bls)."
+
+[[alternatives_to]]
+id = "head"
+relation = "partial"
+note = "Outputs leading lines (bhead)."
+
+[[alternatives_to]]
+id = "tail"
+relation = "partial"
+note = "Outputs trailing lines (btail)."
+
+[[alternatives_to]]
+id = "xargs"
+relation = "partial"
+note = "Builds and executes command lines from stdin."
+
+[[alternatives_to]]
+id = "tac"
+relation = "partial"
+note = "Concatenates and prints files in reverse."
+
+[[alternatives_to]]
+id = "cp"
+relation = "partial"
+note = "Copies files and directories (bcp; opt-in on switch)."
+
+[[alternatives_to]]
+id = "mv"
+relation = "partial"
+note = "Moves files and directories (opt-in on switch)."
+
+[[alternatives_to]]
+id = "rm"
+relation = "partial"
+note = "Removes files and directories (opt-in on switch)."
