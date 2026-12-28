@@ -4,7 +4,23 @@ Versao em ingles: [CHANGELOG.md](./CHANGELOG.md)
 
 Todas as mudancas relevantes do BloodBank sao documentadas aqui seguindo Keep a Changelog e Conventional Commits.
 
-## [0.1.0-alpha] - Nao lancado (Pre-lancamento)
+## [0.2.0-alpha] - 2026-12-28
+
+### Adicionado
+
+- `bloodbank install` verificado delegando downloads HTTPS e verificacao SHA-256 ao `curl --proto '=https' --proto-redir '=https' --tlsv1.2` e `sha256sum` do sistema, com bloqueio via `security.json`, `PATH` sanitizado para processos filhos, staging atomico `0700` e recibos duraveis `0600` em `BLOODBANK_HOME` (padrao `~/.blood`).
+- `bloodbank uninstall` baseado em recibos, recusando symlinks e arquivos de terceiros ao remover shims do app, symlink em `bin/`, binario, diretorio vazio e recibo.
+- `bloodbank replace` (`--cmd`, `--include-destructive`, `--force`, `--status`) e `bloodbank restore` (`<id>`, `--cmd`, `--all`) reversiveis usando marcadores `# bloodbank-shim:` em `~/.blood/shims`, com opt-in para comandos destrutivos e protecao de comandos criticos (`bloodbank`, `sh`, `sudo`, `curl`, `sha256sum`).
+- Modulos puros em `pkg/core` (`digest`, `security_json`, `validate`, `receipt`, `shims`, `safety_tests`) elevando os testes unitarios para `10/10` (`blood lint`: `0` findings).
+- Medidas future-proof para Blood pre-alpha: pin `toolchain: "0.0.24"` em `workspace.blood`, `caps: [.Clock, .Env, .Fs, .Process, .Stdio]` minimos em `apps/bloodbank/package.blood`, `tools/check_blood_boundaries.sh` no CI e `devenv.nix`, suite modular `tests/run_cli_e2e.sh` e guia bilingue `docs/BLOOD_UPGRADE*.md`.
+- Atualizacoes do catalogo/metricas levando o BloodBank a 50 apps, 42 incumbents, sync diario de estrelas e `Blood %`, selo de org verificada `Anomaly` e `site/card.png` (`1200x630`).
+
+### Alterado
+
+- Alinhamento de `--verified` e metadados `org` em `bloodbank list`, `search`, `info` e `compare` (mantendo `--official`).
+- Refatoracao do CLI e helpers do core em modulos curtos (`<100` linhas) para facilitar leitura e code review.
+
+## [0.1.0-alpha] - 2026-12-27
 
 ### Adicionado
 

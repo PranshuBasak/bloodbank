@@ -4,7 +4,23 @@ Portuguese version: [CHANGELOG.pt-BR.md](./CHANGELOG.pt-BR.md)
 
 All notable changes to BloodBank are documented here following Keep a Changelog and Conventional Commits.
 
-## [0.1.0-alpha] - Unreleased (Pre-Launch)
+## [0.2.0-alpha] - 2026-12-28
+
+### Added
+
+- Verified `bloodbank install` delegating HTTPS fetches and SHA-256 verification to system `curl --proto '=https' --proto-redir '=https' --tlsv1.2` and `sha256sum`, enforcing `security.json` blocklists, sanitized child `PATH`, `0700` atomic staging, and durable `0600` receipts under `BLOODBANK_HOME` (default `~/.blood`).
+- Receipt-tracked `bloodbank uninstall` refusing symlinks and foreign files while cleaning owned shims, bin symlink, binary, empty app directory, and receipt.
+- Reversible `bloodbank replace` (`--cmd`, `--include-destructive`, `--force`, `--status`) and `bloodbank restore` (`<id>`, `--cmd`, `--all`) using `# bloodbank-shim:` markers under `~/.blood/shims`, with opt-in required for destructive commands and protected-command guards (`bloodbank`, `sh`, `sudo`, `curl`, `sha256sum`).
+- Pure core modules (`pkg/core`: `digest`, `security_json`, `validate`, `receipt`, `shims`, `safety_tests`) raising unit test coverage to `10/10` (`blood lint`: `0` findings).
+- Pre-alpha future-proofing: `toolchain: "0.0.24"` pin in `workspace.blood`, least-privilege `caps: [.Clock, .Env, .Fs, .Process, .Stdio]` in `apps/bloodbank/package.blood`, `tools/check_blood_boundaries.sh` enforced in CI and `devenv.nix`, modular `tests/run_cli_e2e.sh`, and bilingual `docs/BLOOD_UPGRADE*.md`.
+- Catalog/metrics updates bringing BloodBank to 50 apps, 42 incumbents, live GitHub stars & `Blood %` sync, verified `Anomaly` org seal, and `site/card.png` (`1200x630`).
+
+### Changed
+
+- Aligned `--verified` and `org` metadata across `bloodbank list`, `search`, `info`, and `compare` (retaining `--official`).
+- Refactored CLI and pure core helpers into focused `<100`-line modules for human readability and review.
+
+## [0.1.0-alpha] - 2026-12-27
 
 ### Added
 
