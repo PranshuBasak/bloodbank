@@ -21,6 +21,8 @@ jobs:
         run: python3 tools/build_registry.py --check
       - name: Check web script syntax
         run: node --check site/theme.js && node --check site/blood-sheet-fx.js && node --check site/app.js
+      - name: Enforce Blood pre-alpha boundaries and shell syntax
+        run: bash tools/check_blood_boundaries.sh
       - name: Enforce strict CSP (no inline style attributes)
         run: |
           if grep -rnE 'style=|style[[:space:]]*:' site/index.html site/app.js site/blood-sheet-fx.js site/theme.js; then

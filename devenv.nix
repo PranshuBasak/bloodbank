@@ -20,9 +20,10 @@
   scripts = {
     registry.exec = "python3 tools/build_registry.py --check";
     web-check.exec = "node --check site/theme.js && node --check site/blood-sheet-fx.js && node --check site/app.js";
+    boundaries.exec = "bash tools/check_blood_boundaries.sh";
     lint.exec = "blood lint";
     test.exec = "blood test";
-    check.exec = "registry && web-check && blood check && lint && test";
+    check.exec = "registry && web-check && boundaries && blood check && lint && test";
   };
 
   git-hooks.excludes = [ ".devenv" "site/api" ];
