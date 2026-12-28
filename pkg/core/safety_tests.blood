@@ -1,0 +1,95 @@
+/// Unit tests for pure validators, digest parsing, receipt JSON, and shim helpers.
+namespace bloodbank_core
+
+test "validators reject traversal, bad urls, and bad sha256 digests" {
+    assert is_valid_id("bgrep")
+    assert is_valid_id("blood-bank-tools")
+    assert !is_valid_id("../evil")
+    assert !is_valid_id("-flag")
+    assert !is_valid_id("Upper")
+    assert !is_valid_id("")
+
+    assert is_valid_bin_name("bgrep")
+    assert is_valid_bin_name("llama-cli")
+    assert !is_valid_bin_name("a/b")
+    assert !is_valid_bin_name("-x")
+    assert !is_valid_bin_name("..")
+
+    assert is_valid_https_url("https://github.com/anomalyco/blood/releases/download/v1/bgrep")
+    assert !is_valid_https_url("http://example.com/bgrep")
+    assert !is_valid_https_url("file:///etc/passwd")
+    assert !is_valid_https_url("https:///nohost")
+    assert !is_valid_https_url("https://user@example.com/bin")
+    assert !is_valid_https_url("https://example.com/a b")
+
+    let upper: str = "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    let lower: str = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    assert (normalize_sha256(upper) ?? "") == lower
+    assert normalize_sha256("not-a-hash").is_none()
+    assert normalize_sha256("e3b0c442").is_none()
+    assert (parse_sha256sum_output("$upper  /tmp/stage/bgrep.part\n") ?? "") == lower
+    assert (parse_sha256sum_output("$lower */tmp/stage/bgrep.part\n") ?? "") == lower
+    assert parse_sha256sum_output("bad output").is_none()
+}
+
+test "path containment and destructive/protected command guards" {
+    assert is_safe_path_under("/home/u/.blood/apps/bgrep/bgrep", "/home/u/.blood/apps/bgrep")
+    assert !is_safe_path_under("/home/u/.blood/apps/bgrep", "/home/u/.blood/apps/bgrep")
+    assert !is_safe_path_under("/home/u/.blood/apps/bgrep/../other/x", "/home/u/.blood/apps/bgrep")
+    assert !is_safe_path_under("relative/path", "/home/u/.blood")
+
+    assert is_destructive_cmd("cp")
+    assert is_destructive_cmd("mv")
+    assert is_destructive_cmd("rm")
+    assert !is_destructive_cmd("grep")
+
+    assert is_protected_cmd("curl")
+    assert is_protected_cmd("sha256sum")
+    assert is_protected_cmd("bloodbank")
+    assert !is_protected_cmd("jq")
+}
+
+test "shim script renders safely, quotes apostrophes, and parses owner/target" {
+    let .Some(script) = render_shim_script("bgrep", "grep", "/home/o'brien/.blood/apps/bgrep/bgrep") else {
+        assert false
+        return
+    }
+    assert (parse_shim_owner(script) ?? "") == "bgrep"
+    assert (parse_shim_target(script) ?? "") == "/home/o'brien/.blood/apps/bgrep/bgrep"
+    assert parse_shim_owner("#!/bin/sh\necho custom user script\n").is_none()
+    assert render_shim_script("../bad", "grep", "/tmp/bin").is_none()
+    assert render_shim_script("bgrep", "grep", "relative/bin").is_none()
+    assert render_shim_script("bgrep", "grep", "/tmp/bad\nline").is_none()
+}
+
+test "receipt json round-trips and sanitize_path_env strips shims/bin" {
+    let orig: InstallReceipt = InstallReceipt {
+        schema: 1u64,
+        app_id: "bgrep",
+        version: "v0.1.0",
+        bin_name: "bgrep",
+        url: "https://github.com/anomalyco/blood/releases/download/v0.1.0/bgrep",
+        sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        installed_at_unix: 1798460000i64,
+        install_dir: "/home/u/.blood/apps/bgrep",
+        binary_path: "/home/u/.blood/apps/bgrep/bgrep",
+        bin_link: "/home/u/.blood/bin/bgrep",
+    }
+    let encoded: str = encode_receipt_json(orig)
+    let decoded: InstallReceipt = decode_receipt_json(std.bytes.of_str(encoded).view_of())?
+    assert decoded.schema == 1u64
+    assert decoded.app_id == "bgrep"
+    assert decoded.version == "v0.1.0"
+    assert decoded.bin_name == "bgrep"
+    assert decoded.sha256 == orig.sha256
+    assert decoded.installed_at_unix == 1798460000i64
+    assert decoded.binary_path == orig.binary_path
+    assert decoded.bin_link == orig.bin_link
+
+    let clean_path: str = sanitize_path_env(
+        "/home/u/.blood/shims:/usr/local/bin:/home/u/.blood/bin:/usr/bin:",
+        "/home/u/.blood/shims",
+        "/home/u/.blood/bin",
+    )
+    assert clean_path == "/usr/local/bin:/usr/bin"
+}

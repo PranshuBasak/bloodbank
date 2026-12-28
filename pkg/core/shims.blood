@@ -1,0 +1,92 @@
+/// Pure POSIX shim rendering, ownership marker parsing, command guards, and PATH sanitization.
+namespace bloodbank_core
+
+/// Destructive file-altering commands require explicit `--include-destructive` opt-in.
+pub fn is_destructive_cmd(cmd: str) -> bool {
+    cmd == "cp" || cmd == "mv" || cmd == "rm" || cmd == "dd"
+        || cmd == "chmod" || cmd == "chown" || cmd == "truncate" || cmd == "shred"
+}
+
+/// Commands that BloodBank refuses to shadow because shells or install verification depend on them.
+pub fn is_protected_cmd(cmd: str) -> bool {
+    cmd == "bloodbank" || cmd == "sh" || cmd == "sudo" || cmd == "curl" || cmd == "sha256sum"
+}
+
+priv fn has_ctl(s: str) -> bool {
+    for i in 0u64..s.len() {
+        let b: u8 = s.byte(i)
+        if b < 32u8 || b == 127u8 {
+            return true
+        }
+    }
+    false
+}
+
+/// Quotes a single POSIX shell argument using single quotes.
+pub fn shell_single_quote(s: str) -> str {
+    let out: std.bytes.Bytes = std.bytes.Bytes.with_capacity(s.len() + 2u64)
+    out.push_byte(39u8)
+    for i in 0u64..s.len() {
+        let b: u8 = s.byte(i)
+        if b == 39u8 { out.push_str("'\\''") } else { out.push_byte(b) }
+    }
+    out.push_byte(39u8)
+    try { out.to_str()? } catch { std.Malformed { .. } => "''" }
+}
+
+/// Renders a minimal, self-identifying POSIX shim executable for `~/.blood/shims/<cmd>`.
+pub fn render_shim_script(app_id: str, cmd_name: str, target_bin: str) -> Option<str> {
+    if !is_valid_id(app_id) || !is_valid_bin_name(cmd_name) {
+        return .None
+    }
+    if !target_bin.starts_with("/") || has_ctl(target_bin) {
+        return .None
+    }
+    let quoted: str = shell_single_quote(target_bin)
+    .Some("#!/bin/sh\n# bloodbank-shim: app=$app_id cmd=$cmd_name\nexec $quoted \"$@\"\n")
+}
+
+/// Parses the owning `app_id` from a BloodBank-managed shim script.
+pub fn parse_shim_owner(content: str) -> Option<str> {
+    let lines: Vec<str> = content.lines()
+    let prefix: str = "# bloodbank-shim: app="
+    if lines.len() < 2u64 || lines[0u64] != "#!/bin/sh" || !lines[1u64].starts_with(prefix) {
+        return .None
+    }
+    let header: str = lines[1u64]
+    let rest: str = header[prefix.len()..header.len()].clone()
+    let sep: u64 = try { rest.find(" cmd=")? } catch { std.NotFound { .. } => { return .None } }
+    let owner: str = rest[0u64..sep].clone()
+    let cmd_part: str = rest[sep + 5u64..rest.len()].clone()
+    if is_valid_id(owner) && is_valid_bin_name(cmd_part) { .Some(owner) } else { .None }
+}
+
+/// Extracts the `exec '<target>' "$@"` path from a BloodBank-managed shim script.
+pub fn parse_shim_target(content: str) -> Option<str> {
+    let lines: Vec<str> = content.lines()
+    if lines.len() < 3u64 {
+        return .None
+    }
+    let line: str = lines[2u64]
+    if !line.starts_with("exec '") || !line.ends_with("' \"$@\"") || line.len() <= 12u64 {
+        return .None
+    }
+    let inner: str = line[6u64..line.len() - 6u64].clone()
+    .Some(inner.replace("'\\''", "'"))
+}
+
+/// Strips `exclude_a`/`exclude_b` (and subpaths) from `PATH` for child verification tools.
+pub fn sanitize_path_env(path_value: str, exclude_a: str, exclude_b: str) -> str {
+    let fl: std.path.PathFlavor = std.path.host_flavor()
+    let na: str = if exclude_a.is_empty() { "" } else { std.path.normalize_in(fl, exclude_a) }
+    let nb: str = if exclude_b.is_empty() { "" } else { std.path.normalize_in(fl, exclude_b) }
+    let kept: Vec<str> = []
+    for part in path_value.split(":").view_of() {
+        if part.is_empty() { continue }
+        let np: str = std.path.normalize_in(fl, part)
+        let hit_a: bool = !na.is_empty() && (np == na || std.path.is_under_in(fl, np, na))
+        let hit_b: bool = !nb.is_empty() && (np == nb || std.path.is_under_in(fl, np, nb))
+        if !hit_a && !hit_b { kept.push(part.clone()) }
+    }
+    std.text.join(kept, ":")
+}

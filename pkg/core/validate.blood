@@ -1,0 +1,100 @@
+/// Pure input validators for app IDs, binary names, versions, HTTPS URLs, and paths.
+namespace bloodbank_core
+
+priv fn is_ascii_alnum_lower(b: u8) -> bool {
+    (b >= 97u8 && b <= 122u8) || (b >= 48u8 && b <= 57u8)
+}
+
+priv fn is_ascii_ident_char(b: u8) -> bool {
+    is_ascii_alnum_lower(b) || (b >= 65u8 && b <= 90u8) || b == 95u8
+}
+
+/// Validates a registry app ID: `^[a-z0-9][a-z0-9._-]{0,63}$`.
+pub fn is_valid_id(raw: str) -> bool {
+    let n: u64 = raw.len()
+    if n == 0u64 || n > 64u64 || raw == "." || raw.contains("..") {
+        return false
+    }
+    if !is_ascii_alnum_lower(raw.byte(0u64)) {
+        return false
+    }
+    for i in 1u64..n {
+        let b: u8 = raw.byte(i)
+        if !is_ascii_alnum_lower(b) && b != 46u8 && b != 95u8 && b != 45u8 {
+            return false
+        }
+    }
+    true
+}
+
+/// Validates a single executable or shim filename without slashes or option prefixes.
+pub fn is_valid_bin_name(raw: str) -> bool {
+    let n: u64 = raw.len()
+    if n == 0u64 || n > 64u64 || !is_ascii_ident_char(raw.byte(0u64)) {
+        return false
+    }
+    for i in 1u64..n {
+        let b: u8 = raw.byte(i)
+        if !is_ascii_ident_char(b) && b != 46u8 && b != 45u8 {
+            return false
+        }
+    }
+    true
+}
+
+/// Validates an optional release version tag string.
+pub fn is_valid_version(raw: str) -> bool {
+    let n: u64 = raw.len()
+    if n == 0u64 {
+        return true
+    }
+    if n > 64u64 || raw.starts_with("-") || raw.contains("..") {
+        return false
+    }
+    for i in 0u64..n {
+        let b: u8 = raw.byte(i)
+        if !is_ascii_ident_char(b) && b != 46u8 && b != 45u8 && b != 43u8 {
+            return false
+        }
+    }
+    true
+}
+
+/// Rejects non-HTTPS schemes, empty hosts, userinfo `@`, whitespace, quotes, and control bytes.
+pub fn is_valid_https_url(url: str) -> bool {
+    let n: u64 = url.len()
+    if !url.starts_with("https://") || n <= 8u64 || n > 2048u64 {
+        return false
+    }
+    let auth_end: u64 = n
+    for i in 8u64..n {
+        let b: u8 = url.byte(i)
+        if b <= 32u8 || b == 127u8 || b == 92u8 || b == 34u8 || b == 39u8 || b == 96u8 {
+            return false
+        }
+        if auth_end == n && (b == 47u8 || b == 63u8 || b == 35u8) {
+            auth_end = i
+        }
+    }
+    let first: u8 = url.byte(8u64)
+    if auth_end <= 8u64 || first == 46u8 || first == 45u8 || first == 58u8 {
+        return false
+    }
+    for j in 8u64..auth_end {
+        if url.byte(j) == 64u8 {
+            return false
+        }
+    }
+    true
+}
+
+/// Checks that `path` resolves strictly underneath `base_dir` without escaping via `..`.
+pub fn is_safe_path_under(path: str, base_dir: str) -> bool {
+    let flavor: std.path.PathFlavor = std.path.host_flavor()
+    if !std.path.is_abs_in(flavor, path) || !std.path.is_abs_in(flavor, base_dir) {
+        return false
+    }
+    let norm_path: str = std.path.normalize_in(flavor, path)
+    let norm_base: str = std.path.normalize_in(flavor, base_dir)
+    norm_path != norm_base && std.path.is_under_in(flavor, norm_path, norm_base)
+}

@@ -1,0 +1,65 @@
+/// Schema-1 install receipt representation and JSON codec.
+namespace bloodbank_core
+
+pub struct InstallReceipt {
+    pub schema: u64
+    pub app_id: str
+    pub version: str
+    pub bin_name: str
+    pub url: str
+    pub sha256: str
+    pub installed_at_unix: i64
+    pub install_dir: str
+    pub binary_path: str
+    pub bin_link: str
+}
+
+priv fn push_json_kv_str(mut out: std.bytes.Bytes, key: str, value: str, comma: bool) {
+    out.push_str("  ")
+    std.json.push_str(mut out, key)
+    out.push_str(": ")
+    std.json.push_str(mut out, value)
+    out.push_str(if comma { ",\n" } else { "\n" })
+}
+
+/// Serializes an install receipt as schema-1 JSON for `<root>/receipts/<app-id>.json`.
+pub fn encode_receipt_json(r: InstallReceipt) -> str {
+    let out: std.bytes.Bytes = std.bytes.Bytes.with_capacity(512u64)
+    out.push_str("{\n  \"schema\": ")
+    out.push_u64(r.schema)
+    out.push_str(",\n")
+    push_json_kv_str(mut out, "app_id", r.app_id, true)
+    push_json_kv_str(mut out, "version", r.version, true)
+    push_json_kv_str(mut out, "bin_name", r.bin_name, true)
+    push_json_kv_str(mut out, "url", r.url, true)
+    push_json_kv_str(mut out, "sha256", r.sha256, true)
+    out.push_str("  \"installed_at_unix\": ")
+    out.push_i64(r.installed_at_unix)
+    out.push_str(",\n")
+    push_json_kv_str(mut out, "install_dir", r.install_dir, true)
+    push_json_kv_str(mut out, "binary_path", r.binary_path, true)
+    push_json_kv_str(mut out, "bin_link", r.bin_link, false)
+    out.push_str("}\n")
+    try {
+        out.to_str()?
+    } catch {
+        std.Malformed { .. } => "{}\n"
+    }
+}
+
+/// Decodes a schema-1 install receipt from JSON bytes.
+pub fn decode_receipt_json(bytes: [u8]) -> InstallReceipt fails { std.json.Bad } {
+    let root: std.json.Cursor = std.json.Cursor.new(bytes)
+    InstallReceipt {
+        schema: root.u64_or("schema", 0u64)?,
+        app_id: root.field("app_id")?.as_str()?,
+        version: root.str_or("version", "")?,
+        bin_name: root.field("bin_name")?.as_str()?,
+        url: root.str_or("url", "")?,
+        sha256: root.field("sha256")?.as_str()?,
+        installed_at_unix: root.i64_or("installed_at_unix", 0i64)?,
+        install_dir: root.field("install_dir")?.as_str()?,
+        binary_path: root.field("binary_path")?.as_str()?,
+        bin_link: root.str_or("bin_link", "")?,
+    }
+}
