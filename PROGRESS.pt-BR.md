@@ -23,9 +23,9 @@ Pre-alpha em producao (2026-12-28). Dominio principal `https://bank.bloodpkgs.or
 - [x] Sincronizacao dinamica do GitHub (`tools/sync_metrics.py`, `registry/metrics.json`, historico diario `registry/history/`, `.github/workflows/sync-metrics.yml`), registry de orgs verificadas (`registry/orgs.toml`, selo `Anomaly`), `rankings.json`, `history.json`, `Blood %` por bytes de codigo-fonte, filtros por plataforma, badges estilo Product Hunt (`site/badge/store-*.svg`, `site/badge/apps/*.svg`) e secao `#rankings`.
 - [x] Deploy automatico no Cloudflare Pages conectado via secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (run `52139637832` verificado).
 - [x] Issue `#3` resolvida: adicionado `arxhr007/blood-bank` como `blood-bank-tools` (50 apps, 42 incumbents) e gerado `site/card.png` (`1200x630`).
+- [x] Implementados `install`/`uninstall` verificados (`curl --proto '=https' --proto-redir '=https' --tlsv1.2` + `sha256sum`, bloqueio via `security.json`, `PATH` sanitizado para filhos, staging atomico, recibos `0600`), `replace`/`restore` com shims reversiveis em `~/.blood/shims` (opt-in para comandos destrutivos e protecao de comandos criticos) e alinhamento de `--verified`/`org` em modulos curtos (`<100` linhas) em `pkg/core` e `apps/bloodbank` (`blood check`, `blood lint` 0 findings, `blood test` 10/10, `blood build` e script E2E passaram).
 - [ ] Adicionar `.github/FUNDING.yml` com perfil real e abrir PR em `awesome-blood`.
 - [ ] Avisar os mantenedores dos 50 apps listados sobre a adocao opcional de `badge.svg` / `/badge/apps/<id>.svg`.
-- [ ] Conectar verificacao real via `curl --proto '=https' --tlsv1.2` + `sha256sum`, desinstalacao por recibos e shims reversiveis em `~/.blood/shims`.
 - [ ] Implementar servidor MCP stdio local usando `pkg/mcp` de `anomalyco/blood` com gate de aprovacao e sanitizacao contra prompt injection.
 
 ## Questoes Abertas

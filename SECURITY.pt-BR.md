@@ -8,7 +8,8 @@ Blood (snapshot `v0.0.24`) esta em pre-alpha inicial. O upstream avisa que a cri
 
 O BloodBank impoe estes limites:
 
-- `bloodbank install` falha fechado (`exit 1`) ate que checksums SHA-256 pinados e verificacao via `curl --proto '=https' --tlsv1.2` + `sha256sum` do sistema estejam ligados.
+- `bloodbank install` falha fechado (`exit 1`) sem um digest SHA-256 de 64 hex pinado e URL HTTPS valida nao bloqueada por `security.json`, delegando download e verificacao ao `curl --proto '=https' --proto-redir '=https' --tlsv1.2` e `sha256sum` do sistema com os diretorios `shims/` e `bin/` do BloodBank removidos do `PATH` do processo filho.
+- `bloodbank uninstall` e `bloodbank restore` recusam symlinks e arquivos de terceiros, removendo apenas binarios/links rastreados por recibo dentro de `BLOODBANK_HOME` (`~/.blood`) e shims marcados com `# bloodbank-shim: app=<id> cmd=<cmd>`. Shims para comandos destrutivos (`cp`, `mv`, `rm`, `dd`, `chmod`, `chown`, `truncate`, `shred`) exigem `--include-destructive`, e `bloodbank`/`sh`/`sudo`/`curl`/`sha256sum` sao protegidos.
 - `registry/` aceita apenas TOML declarativo (sem hooks de instalacao, comandos shell ou codigo executavel).
 - `site/` roda sem contas, sem cookies, sem telemetria, sem `style=` inline e com CSP estrita same-origin (`default-src 'none'`).
 - SVGs de terceiros em `site/icons/` sao inspecionados contra scripts, handlers, `foreignObject` e URLs externas, e servidos apenas via `<img>`.

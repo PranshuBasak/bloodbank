@@ -8,7 +8,8 @@ Blood (`v0.0.24` snapshot) is early pre-alpha software. Upstream warns that Bloo
 
 BloodBank enforces these boundaries:
 
-- `bloodbank install` fails closed (`exit 1`) until pinned SHA-256 checksums and system `curl --proto '=https' --tlsv1.2` + `sha256sum` verification are wired.
+- `bloodbank install` fails closed (`exit 1`) unless a pinned 64-hex SHA-256 digest and valid HTTPS URL are provided and not blocked by `security.json`, delegating fetches and digest checks to system `curl --proto '=https' --proto-redir '=https' --tlsv1.2` and `sha256sum` with BloodBank's `shims/` and `bin/` directories stripped from child `PATH`.
+- `bloodbank uninstall` and `bloodbank restore` refuse symlinks and foreign files, deleting only receipt-tracked binaries/links under `BLOODBANK_HOME` (`~/.blood`) and shims carrying the `# bloodbank-shim: app=<id> cmd=<cmd>` header. Destructive command shims (`cp`, `mv`, `rm`, `dd`, `chmod`, `chown`, `truncate`, `shred`) require `--include-destructive`, and `bloodbank`/`sh`/`sudo`/`curl`/`sha256sum` are protected.
 - `registry/` accepts declarative TOML data only (no install hooks, shell commands, or executable code).
 - `site/` runs with zero accounts, zero cookies, zero tracking, zero inline `style=` attributes, and a strict same-origin CSP (`default-src 'none'`).
 - Third-party SVGs added to `site/icons/` are inspected for scripts, event handlers, `foreignObject`, and external URLs, and served only via `<img>`.
