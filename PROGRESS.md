@@ -20,8 +20,9 @@ Live pre-alpha (2026-12-27). Primary domain `https://bank.bloodpkgs.org/` (Cloud
 - [x] Launch readiness: Cloudflare Pages `_headers`, `robots.txt`, GitHub Issue/PR templates, `SPONSORING*.md`, `#support` badge kit, and CI JS checks (`site/blood-sheet-fx.js` included).
 - [x] Optimize `bloodbank transfuse` to skip slow WSL2 `/mnt/*` directories by default (`BLOODBANK_SCAN_MNT=1` opt-in).
 - [x] Public GitHub repo (`pedrobrantes/bloodbank`), dual hosting live (`https://bank.bloodpkgs.org/` via `bloodbank-api.pages.dev` + `infinitytmbots/packages.blood#15`, mirror at `https://pedrobrantes.github.io/bloodbank/`), `v0.1.0-alpha` pre-release published, Dependabot PR `#1` and community PR `#2` merged.
-- [x] Live GitHub metrics sync (`tools/sync_metrics.py`, `registry/metrics.json`, daily `registry/history/`, `.github/workflows/sync-metrics.yml`), verified orgs registry (`registry/orgs.toml`, `Anomaly` verified seal), `rankings.json`, Product Hunt-style store/app badges (`site/badge/store-*.svg`, `site/badge/apps/*.svg`), and `#rankings` UI band.
-- [ ] Configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub Actions secrets so `sync-metrics.yml` auto-deploys `bloodbank-api` (`bank.bloodpkgs.org`).
+- [x] Live GitHub metrics sync (`tools/sync_metrics.py`, `registry/metrics.json`, daily `registry/history/`, `.github/workflows/sync-metrics.yml`), verified orgs registry (`registry/orgs.toml`, `Anomaly` verified seal), `rankings.json`, `history.json`, Blood % by source bytes, platform filters, Product Hunt-style store/app badges (`site/badge/store-*.svg`, `site/badge/apps/*.svg`), and `#rankings` UI band.
+- [x] Automated Cloudflare Pages deploys wired via `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` GitHub secrets (verified run `52139637832`).
+- [x] Issue `#3` resolved: added `arxhr007/blood-bank` as `blood-bank-tools` (50 apps, 42 incumbents) and rendered `site/card.png` (`1200x630`).
 - [ ] Add `.github/FUNDING.yml` with real funding profile and submit PR to `awesome-blood`.
 - [ ] Contact maintainers of the 49 listed apps about optional `badge.svg` adoption.
 - [ ] Wire real `curl --proto '=https' --tlsv1.2` + `sha256sum` download verification, receipt-tracked uninstall, and `~/.blood/shims` `replace`/`restore`.

@@ -29,14 +29,14 @@
 ## Catalog Snapshot
 
 <p align="center">
-  <img src="./site/catalog-chart.svg" alt="BloodBank catalog breakdown: 49 apps across 9 categories" width="760">
+  <img src="./site/catalog-chart.svg" alt="BloodBank catalog breakdown: 50 apps across 9 categories" width="760">
 </p>
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  R["registry/*.toml\n(49 apps, 34 incumbents)"] --> V["tools/build_registry.py\n(stdlib validator)"]
+  R["registry/*.toml\n(50 apps, 42 incumbents)"] --> V["tools/build_registry.py\n(stdlib validator)"]
   V --> J["site/api/v1/*.json\n+ badge.svg + llms.txt"]
   J --> W["site/\nCloudflare Pages + GH Pages"]
   J --> C["apps/bloodbank\n(100% Blood CLI via pkg/core)"]
@@ -46,7 +46,7 @@ flowchart LR
 ## Highlights
 
 - Discover Blood-native replacements for familiar Unix, Rust, and Go tools (`bgrep` for `grep`/`ripgrep`, `bfd` for `fd`/`find`, `bjq` for `jq`, `hemodiff` for `difftastic`, `leech` for disk exploration, and more).
-- Indexes both official `anomalyco/blood` monorepo apps (23) and verified community repositories (26) in one declarative TOML registry (49 apps, 34 incumbents, 15 features).
+- Indexes both verified `Anomaly` (`anomalyco`) apps (23: 21 monorepo + `thorn` + `thermite`) and community repositories (27) in one declarative TOML registry (50 apps, 42 incumbents, 15 features).
 - Strict Blood dark/light editorial catalog adapted from `blood-lang.org` (monochrome ink + crimson + parchment), original monospace fonts, custom accessible listboxes, centered Compare modal, styled Inspect drawer, and zero-dependency `BloodSheetFX` halftone/scribble hardware diagrams.
 - Zero accounts, zero cookies, zero tracking, strict same-origin Content Security Policy (`default-src 'none'`), static schema-1 JSON APIs, `llms.txt`, and `robots.txt`.
 - Free for open-source listings. See [SPONSORING.md](./SPONSORING.md) for the transparent sustainability model.

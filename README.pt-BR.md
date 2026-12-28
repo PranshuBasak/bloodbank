@@ -29,14 +29,14 @@
 ## Snapshot do Catalogo
 
 <p align="center">
-  <img src="./site/catalog-chart.svg" alt="Distribuicao do catalogo BloodBank: 49 apps em 9 categorias" width="760">
+  <img src="./site/catalog-chart.svg" alt="Distribuicao do catalogo BloodBank: 50 apps em 9 categorias" width="760">
 </p>
 
 ## Arquitetura
 
 ```mermaid
 flowchart LR
-  R["registry/*.toml\n(49 apps, 34 incumbents)"] --> V["tools/build_registry.py\n(validador stdlib)"]
+  R["registry/*.toml\n(50 apps, 42 incumbents)"] --> V["tools/build_registry.py\n(validador stdlib)"]
   V --> J["site/api/v1/*.json\n+ badge.svg + llms.txt"]
   J --> W["site/\nCloudflare Pages + GH Pages"]
   J --> C["apps/bloodbank\n(CLI 100% Blood via pkg/core)"]
@@ -46,7 +46,7 @@ flowchart LR
 ## Destaques
 
 - Descubra substitutos escritos em Blood para ferramentas conhecidas de Unix, Rust e Go (`bgrep` para `grep`/`ripgrep`, `bfd` para `fd`/`find`, `bjq` para `jq`, `hemodiff` para `difftastic`, `leech` para analise de disco e mais).
-- Indexa tanto apps oficiais de `anomalyco/blood` (23) quanto repositorios comunitarios verificados (26) em um unico registry TOML declarativo (49 apps, 34 ferramentas comparadas, 15 features).
+- Indexa tanto apps verificados da `Anomaly` (`anomalyco`, 23: 21 monorepo + `thorn` + `thermite`) quanto repositorios comunitarios verificados (27) em um unico registry TOML declarativo (50 apps, 42 ferramentas comparadas, 15 features).
 - Catalogo web no tema estrito Blood dark/light adaptado de `blood-lang.org` (tinta monocromatica + carmesim + pergaminho), fonte monospace original, listboxes customizados acessiveis, modal centralizado de Compare, drawer estilizado de Inspect e diagramas halftone/scribble via `BloodSheetFX` (zero dependencias).
 - Zero contas, zero cookies, zero rastreamento, CSP estrita same-origin (`default-src 'none'`), APIs JSON estaticas schema 1, `llms.txt` e `robots.txt`.
 - Listagens open source sempre gratuitas. Veja [SPONSORING.pt-BR.md](./SPONSORING.pt-BR.md) para o modelo transparente de sustentabilidade.
