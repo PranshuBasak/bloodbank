@@ -6,25 +6,60 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Version tag (e.g. v0.1.0-alpha)"
+        description: "Version tag (e.g. v0.2.0-alpha)"
         required: true
 
 permissions:
   contents: write
 
+env:
+  BLOOD_VERSION: "0.0.24"
+  BLOOD_SHA256: "e17a873659d8efbc8b772a50fdfda5d4caa34918f03d69b7bbc519028aceda94"
+
 jobs:
   linux-x86_64:
-    name: Build Linux x86_64 binary via Nix flake
-    runs-on: ubuntu-latest
+    name: Build portable Linux x86_64 binary
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: DeterminateSystems/nix-installer-action@v23
-      - name: Build BloodBank binary
+      - name: Ensure Clang 16+ is available
         run: |
-          nix build .#default
+          if ! command -v clang >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends clang lld
+          fi
+          clang --version | head -n 1
+      - name: Download and verify official Blood toolchain
+        run: |
+          ARCHIVE="$RUNNER_TEMP/blood-${BLOOD_VERSION}-linux-x86_64.tar.gz"
+          URL="https://github.com/anomalyco/blood/releases/download/v${BLOOD_VERSION}/blood-${BLOOD_VERSION}-linux-x86_64.tar.gz"
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 \
+            --fail --silent --show-error --location --output "$ARCHIVE" -- "$URL"
+          echo "${BLOOD_SHA256}  ${ARCHIVE}" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/blood-tc"
+          tar -xzf "$ARCHIVE" -C "$RUNNER_TEMP/blood-tc"
+          BLOOD_BIN="$(find "$RUNNER_TEMP/blood-tc" -maxdepth 4 -type f -name blood -perm -u+x | head -n 1)"
+          test -n "$BLOOD_BIN"
+          echo "$(dirname "$BLOOD_BIN")" >> "$GITHUB_PATH"
+          "$BLOOD_BIN" --version
+      - name: Check, lint, test, and build release binary
+        run: |
+          bash tools/check_blood_boundaries.sh
+          BLOOD_CC="$(command -v clang)" blood check --all-errors
+          BLOOD_CC="$(command -v clang)" blood lint
+          BLOOD_CC="$(command -v clang)" blood test
           mkdir -p dist
-          cp result/bin/bloodbank dist/bloodbank-linux-x86_64
+          BLOOD_CC="$(command -v clang)" blood build bloodbank.main --release -o dist/bloodbank-linux-x86_64
           chmod +x dist/bloodbank-linux-x86_64
+      - name: Verify portability and run CLI E2E smoke test
+        run: |
+          INTERP="$(readelf -p .interp dist/bloodbank-linux-x86_64 | awk '/\[/{print $NF}')"
+          echo "PT_INTERP=$INTERP"
+          test -n "$INTERP"
+          ! echo "$INTERP" | grep -q '/nix/store/'
+          ldd dist/bloodbank-linux-x86_64
+          ! ldd dist/bloodbank-linux-x86_64 | grep -qE 'not found|/nix/store/'
+          readelf --version-info dist/bloodbank-linux-x86_64 | grep -oE 'GLIBC_[0-9.]+' | sort -Vu | tail -n 5 || true
+          BLOODBANK_BIN="$PWD/dist/bloodbank-linux-x86_64" bash tests/run_cli_e2e.sh
           (cd dist && sha256sum bloodbank-linux-x86_64 > SHA256SUMS)
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
@@ -35,7 +70,7 @@ jobs:
   publish:
     name: Draft GitHub Release
     needs: linux-x86_64
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -47,8 +82,13 @@ jobs:
           TAG: ${{ inputs.tag || github.ref_name }}
           REPO: ${{ github.repository }}
         run: |
+          EXTRA_FLAGS=()
+          if [[ "$TAG" == *-* ]]; then
+            EXTRA_FLAGS+=(--prerelease)
+          fi
           gh release create "$TAG" dist/bloodbank-linux-x86_64 dist/SHA256SUMS \
             --repo "$REPO" \
             --draft \
+            "${EXTRA_FLAGS[@]}" \
             --generate-notes \
             --title "BloodBank $TAG"
