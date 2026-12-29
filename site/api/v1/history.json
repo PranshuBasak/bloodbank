@@ -10,13 +10,13 @@
   "total_standalone_stars": [
     4669,
     6166,
-    6448
+    6928
   ],
   "standalone_repos": {
     "0xkernveil/blooddb": [
       119,
       148,
-      148
+      151
     ],
     "adonm/blood-just": [
       0,
@@ -26,17 +26,17 @@
     "anomalyco/thermite": [
       71,
       78,
-      79
+      80
     ],
     "anomalyco/thorn": [
       143,
       148,
-      148
+      150
     ],
     "arxhr007/blood-bank": [
       null,
       15,
-      19
+      23
     ],
     "ashaney/eda": [
       0,
@@ -46,22 +46,22 @@
     "bikinmotion/bloodmotion": [
       112,
       184,
-      203
+      236
     ],
     "chloevpin/bloodcast": [
       70,
       76,
-      75
+      92
     ],
     "context-dot-dev/blood-browser": [
       2967,
       4216,
-      4454
+      4852
     ],
     "cyriltovena/leech": [
       418,
       436,
-      441
+      448
     ],
     "denizguzel/shinku": [
       0,
@@ -81,7 +81,7 @@
     "heman10x-ngu/llama.blood": [
       211,
       264,
-      268
+      274
     ],
     "hyein-cbio/bless": [
       0,
@@ -91,12 +91,12 @@
     "isthisben/clot": [
       131,
       149,
-      152
+      155
     ],
     "kllymx/firecrawl-blood": [
       185,
       188,
-      192
+      195
     ],
     "maria-rcks/bq": [
       0,
@@ -141,7 +141,7 @@
     "rtzll/sap": [
       66,
       70,
-      70
+      73
     ],
     "siemko/zoxide-blood": [
       0,
@@ -163,7 +163,7 @@
     "anomalyco/blood": [
       15369,
       19845,
-      20732
+      22339
     ]
   }
 }
